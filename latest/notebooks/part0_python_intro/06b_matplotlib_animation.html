@@ -124,7 +124,7 @@
   <section id="06a:-Using-Matplotlib-to-Create-Animation">
 <h1>06a: Using Matplotlib to Create Animation<a class="headerlink" href="#06a:-Using-Matplotlib-to-Create-Animation" title="Link to this heading"></a></h1>
 <p>This notebooks shows how to create an animation that will run and play inside a notebook. The animation can also be written to a video file.</p>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
@@ -137,24 +137,6 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">cartopy.crs</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ccrs</span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">ModuleNotFoundError</span>                       Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[1]</span><span class="ansi-green-fg">, line 6</span>
-<span class="ansi-green-fg">      2</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> numpy <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> np
-<span class="ansi-green-fg">      3</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> matplotlib.animation <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> animation
-<span class="ansi-green-fg">      4</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span> IPython.display <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> HTML
-<span class="ansi-green-fg">      5</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">6</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> cartopy
-<span class="ansi-green-fg">      7</span> <span class="ansi-bold" style="color: rgb(0,135,0)">import</span> cartopy.crs <span class="ansi-bold" style="color: rgb(0,135,0)">as</span> ccrs
-
-<span class="ansi-red-fg">ModuleNotFoundError</span>: No module named &#39;cartopy&#39;
-</pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -173,12 +155,12 @@
 <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">y0</span> <span class="o">=</span> <span class="n">get_y</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
 
-<span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="s1">&#39;b-&#39;</span><span class="p">,</span> <span class="n">clip_on</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">clip_on</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="n">xd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
 <span class="n">yd</span> <span class="o">=</span> <span class="n">get_y</span><span class="p">(</span><span class="n">xd</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
-<span class="n">dot</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="s1">&#39;ro&#39;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">clip_on</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">dot</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="s1">'ro'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">clip_on</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">dot</span> <span class="o">=</span> <span class="n">dot</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
@@ -398,42 +380,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_img2c77030a09374c9aaeabb4f8f3bf506b">
+  <img id="_anim_img7d479b9f4f8f452c9bd81ec9bb746cba">
   <div class="anim-controls">
-    <input id="_anim_slider2c77030a09374c9aaeabb4f8f3bf506b" type="range" class="anim-slider"
+    <input id="_anim_slider7d479b9f4f8f452c9bd81ec9bb746cba" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="anim2c77030a09374c9aaeabb4f8f3bf506b.set_frame(parseInt(this.value));">
+           oninput="anim7d479b9f4f8f452c9bd81ec9bb746cba.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.play_animation()">
+      <button title="Play" aria-label="Play" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="anim2c77030a09374c9aaeabb4f8f3bf506b.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="anim7d479b9f4f8f452c9bd81ec9bb746cba.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select2c77030a09374c9aaeabb4f8f3bf506b"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select7d479b9f4f8f452c9bd81ec9bb746cba"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_2c77030a09374c9aaeabb4f8f3bf506b"
+      <input type="radio" name="state" value="once" id="_anim_radio1_7d479b9f4f8f452c9bd81ec9bb746cba"
              >
-      <label for="_anim_radio1_2c77030a09374c9aaeabb4f8f3bf506b">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_2c77030a09374c9aaeabb4f8f3bf506b"
+      <label for="_anim_radio1_7d479b9f4f8f452c9bd81ec9bb746cba">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_7d479b9f4f8f452c9bd81ec9bb746cba"
              checked>
-      <label for="_anim_radio2_2c77030a09374c9aaeabb4f8f3bf506b">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_2c77030a09374c9aaeabb4f8f3bf506b"
+      <label for="_anim_radio2_7d479b9f4f8f452c9bd81ec9bb746cba">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_7d479b9f4f8f452c9bd81ec9bb746cba"
              >
-      <label for="_anim_radio3_2c77030a09374c9aaeabb4f8f3bf506b">Reflect</label>
+      <label for="_anim_radio3_7d479b9f4f8f452c9bd81ec9bb746cba">Reflect</label>
     </form>
   </div>
 </div>
@@ -443,13 +425,13 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_img2c77030a09374c9aaeabb4f8f3bf506b";
-    var slider_id = "_anim_slider2c77030a09374c9aaeabb4f8f3bf506b";
-    var loop_select_id = "_anim_loop_select2c77030a09374c9aaeabb4f8f3bf506b";
+    var img_id = "_anim_img7d479b9f4f8f452c9bd81ec9bb746cba";
+    var slider_id = "_anim_slider7d479b9f4f8f452c9bd81ec9bb746cba";
+    var loop_select_id = "_anim_loop_select7d479b9f4f8f452c9bd81ec9bb746cba";
     var frames = new Array(50);
 
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUW1JREFUeJzt3Qm4VdP/x/FP86hJRHMRShpUhIQMCX+kUpRokFKRkDKPJRlK\
 JWlGMsXP0E/lZx4KJQ2EpHmQSt1KGu//+e7l3KHx3HvPvXufs9+v5znP2We8666z1z3fu4bvypWc\
 nJwsAAAAhEZuvwsAAACAnEUACAAAEDIEgAAAACFDAAgAABAyBIAAAAAhQwAIAAAQMgSAAAAAIUMA\
@@ -819,7 +801,7 @@ BIAAAAAhQwAIAAAQMgSAAAAAIUMACAAAEDIEgAAAACFDAAgAABAyBIAAAAAhQwAIAACgcPl/MbnS\
 jM0ARdkAAAAASUVORK5CYII=\
 "
   frames[1] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUZhJREFUeJzt3QmYjeX/x/GPfTe2oiJLFCpblFaiH2kXomxZkorSnhbttKgU\
 2iRSUn60IUv/Fm0oSyi0iBCSdbJknf/1fe7fmcV6Zuacec45z/t1Xec6z5w5c9zuGeZz7uV750pJ\
 SUkRAAAAAiO33w0AAABAziIAAgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAAAEDAEAABAAAChgAI\
@@ -1190,7 +1172,7 @@ AAQAAAgYAiAAAEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAAKFj+H1/ZEqz5tyZHAAAAAElFTkSu\
 QmCC\
 "
   frames[2] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUfJJREFUeJzt3QmYzWX/x/GPfd+VfX1SSIoIraJNPZGsRdl3SkRpX0mLeCwl\
 SZSoP09PTyR6KkmhlES0iRCyG2Q3/+t77s4s1plxZn6/c37v13Wd6/xm5syZ2z1j5nPu5Xtnio+P\
 jxcAAAACI7PXDQAAAEDGIgACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgA\
@@ -1562,7 +1544,7 @@ GAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABA\
 wBAAAQAAAoYACAAAoGD5f05tvQBET4FgAAAAAElFTkSuQmCC\
 "
   frames[3] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUalJREFUeJzt3QmYjeX/x/GPJVsYW8kaIrSQUCpFq9BmKyHZkiwlWmhfaU+h\
 kijhrwX9fiHRRqUoslWE4meniEGyzv/6ntuZxTLOrM9zzvN+Xde5zjMzZ467e6Y5n3Mv3ztHQkJC\
 ggAAABAYOb1uAAAAALIXARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAA\
@@ -1933,7 +1915,7 @@ AAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAABAwfL/\
 eUK/wcusu04AAAAASUVORK5CYII=\
 "
   frames[4] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUS9JREFUeJzt3QmYjeX/x/GPfd+VFrKELG22UqmkUrRIiFJkSdYSJVq00x5J\
 JQmplGj5SaJNy78iKksIRcmSIjNI1vlf3+fuzMIYs5wzzznneb+u61znmZkzZ273jJnPuZfvnScp\
 KSlJAAAACIy8fjcAAAAAuYsACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIg\
@@ -2302,7 +2284,7 @@ AAFDAAQAAAgYAiAAAEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAABAwBEAAAQMHy/0WzCahJPTrU\
 AAAAAElFTkSuQmCC\
 "
   frames[5] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUOhJREFUeJzt3QmYjeX/x/GPJTtjK3uWyFJZilJaFCX1SwlRRJaEKBGlRTtp\
 EVlKhVR+Sql/i2y/NloICYlClKxlG2Q3/+v73J1ZLGP255zzvF/Xda7zzJkzxz33jJnP3Mv3zhYX\
 FxcnAAAABEZ2vxsAAACArEUABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQ\
@@ -2669,7 +2651,7 @@ BEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICA\
 IQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAgILl/wFRd6zj4ZsXJwAAAABJRU5ErkJggg==\
 "
   frames[6] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUV5JREFUeJzt3QmYjeX/x/GPfQmDRMqW7JUiolJJRbTaQkSWSqGERIvSQlqU\
 LClJSj9S2iTRv31TUUllS2QJyTJjX+d/fc/dmYXBzDgzz3PO835d17nmmTNnjts92+fcy/fOkZiY\
 mCgAAAAERk6vGwAAAIDsRQAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAA\
@@ -3039,7 +3021,7 @@ IAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAABAwfL/TP/1xVOZi7gAAAAASUVORK5C\
 YII=\
 "
   frames[7] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUShJREFUeJzt3QWYlNX7xvGbkJYSpAVUVFBBSkEMRAVRfyIlKggSImkABgY2\
 GBhIGEgKf1DBRgQLCwtEQkARRVA6l879X897nA3Yrndm3u/nuubad3dnZw9nl517TjwnV2xsbKwA\
 AAAQGLn9bgAAAAByFgEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICA\
@@ -3408,7 +3390,7 @@ YAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAAAFy/8Db3/LzKpkYkYAAAAASUVO\
 RK5CYII=\
 "
   frames[8] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUVxJREFUeJzt3QmYjeX/x/GPJXvGVlrIEoXKEkqlEpVokaKN7JUsv0SJFu38\
 pE2WFlkqS5tWsvQvSyX1I6RQiJAlS4x9nf/1fe7ObAZj5sw855zn/bquc51nZs4ct3u2z7mX750j\
 ISEhQQAAAAiMnH43AAAAANmLAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgC\
@@ -3777,7 +3759,7 @@ AAgYAiAAAEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAA\
 AEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAABAwBEAAAQMHy/2R98TodfxK0AAAAAElFTkSuQmCC\
 "
   frames[9] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUWtJREFUeJzt3QmczWX7x/Hv2LdsiWyFUiopW6mEooWeJ4Qo+5IQJUlpUVpI\
 T5tQf5WKkhJ6ComeQlpUWlDZKvsSEWPLOv/Xde7OLJh9+f3O+X3er9d5nd+cOXPcc8+Yc93Ldd0x\
 cXFxcQIAAEBg5PK6AQAAAMhZBIAAAAABQwAIAAAQMASAAAAAAUMACAAAEDAEgAAAAAFDAAgAABAw\
@@ -4147,7 +4129,7 @@ AAAAAUMACAAAEDAEgAAAAAFDAAgAABAwBIAAAAABQwAIAAAQMASAAAAAAUMACAAAoGD5f72GrM0C\
 6n5xAAAAAElFTkSuQmCC\
 "
   frames[10] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUSZJREFUeJzt3QmYjWUfx/Hf2PexlexUSlqJUmlBJeqthFJEliRLiTYt2ml7\
 S2VJSETKGy0otKCyhWQpihDZs00k67zX/7k7szCY/TnnPN/PdZ1rnjlz5rjdM5zfuZf/HRMfHx8v\
 AAAABEYOvxsAAACA7EUABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAAAg\
@@ -4516,7 +4498,7 @@ AiAAAEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAABAwBEAAAQMHyf2lu39UbdXj0AAAAAElFTkSu\
 QmCC\
 "
   frames[11] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUTlJREFUeJzt3QmYzWX/x/GPfc2WLCFLSVJChFalSE8pZStlJ4pSSrRoT6qn\
 KEuSLCXVE57CY+nfJoUiWUpI9qVkG/s6/+t7bmcWZsaZ9XfO+b1f13Wu85uZM8ftnu1z7uV7Z4uN\
 jY0VAAAAfCO71w0AAABA1iIAAgAA+AwBEAAAwGcIgAAAAD5DAAQAAPAZAiAAAIDPEAABAAB8hgAI\
@@ -4885,7 +4867,7 @@ AAgAAOAzBEAAAACfIQACAAD4DAEQAADAZwiAAAAAPkMABAAA8BkCIAAAgM8QAAEAAHyGAAgAACB/\
 +X8T58ryygJ5jAAAAABJRU5ErkJggg==\
 "
   frames[12] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUZJREFUeJzt3QmYzWX/x/GPfc0ga0iUorQIoUXCQzw9la2U7JK1LG3Ko520\
 iCylkiUeUlr+yPI8LVKWUgqhJPuebZCs87++53ZmYcxmZn7nnN/7dV3nmt+cOXPc7tk+516+d5aY\
 mJgYAQAAwDeyet0AAAAAZC4CIAAAgM8QAAEAAHyGAAgAAOAzBEAAAACfIQACAAD4DAEQAADAZwiA\
@@ -5254,7 +5236,7 @@ gAAAAD5DAAQAAPAZAiAAAIDPEAABAAB8hgAIAADgMwRAAAAAnyEAAgAA+AwBEAAAwGcIgAAAAD5D\
 AAQAAPAZAiAAAID85f8B1zfwM1+GBeYAAAAASUVORK5CYII=\
 "
   frames[13] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUS9JREFUeJzt3QfczeX/x/G3PXMjZWeUWYkQTSEV/RpWibIrM6MppU2ahIrK\
 Kg2lhcTv31IZv7QQSjKzyrqR7f4/Pufq3EPGuef3e8739Xw8zuP+3uc+93G57vU+1/hc2RISEhIE\
 AACAwMjudQMAAACQtQiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAE\
@@ -5623,7 +5605,7 @@ gIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAoGD5f49k6T/hl49y\
 AAAAAElFTkSuQmCC\
 "
   frames[14] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUVpJREFUeJzt3QmYzWX/x/GPfc0gZc9ShEoJoT31V1oUskTZQ0UppbRoRTsV\
 FZKlpHqSFh7xtGlD0UKLNbJLlhlbY5v/9f3dziyM2cw5v7O8X9d1rvObmTPH7Z7tc+7le+dJSkpK\
 EgAAAGJGXr8bAAAAgNAiAAIAAMQYAiAAAECMIQACAADEGAIgAABAjCEAAgAAxBgCIAAAQIwhAAIA\
@@ -5992,7 +5974,7 @@ gAAAADGGAAgAABBjCIAAAAAxhgAIAAAQYwiAAAAAMYYACAAAEGMIgAAAADGGAAgAABBjCIAAAAAx\
 hgAIAAAQYwiAAAAAMYYACAAAEGMIgAAAADGGAAgAAKDY8v+NtducWYcdUQAAAABJRU5ErkJggg==\
 "
   frames[15] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUNtJREFUeJzt3Qm8ldP+x/Fv8zxHUmkgDWigKIoUDa5/RBFRGtBIpsiQuUyX\
 UqESSt1wxaXScC8yNYmkUqSBqJRSp3k8/9fvWfYZGvcZn2fv5/N+vfZrP+ecfXardabvXsNv5UhM\
 TEwUAAAAQiOn3w0AAABA9iIAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAI\
@@ -6359,7 +6341,7 @@ EAABAABChgAIAAAQMgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABC\
 hgAIAAAQMgRAAACAkCEAAgAAKFz+H5mh9BOWhve5AAAAAElFTkSuQmCC\
 "
   frames[16] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUWxJREFUeJzt3QmcjeX7x/Hv2Em2lL20CFFZS6US/RL9IkVkK1shSkK0aE9a\
 lNAmiZQW6l/I0q9FiyiSpaxFZCnZJpJ1/q/ruTuzMGYzc55zzvN5v17ndZ5z5syZ2z3jPNdzL9cV\
 l5CQkCAAAAAERi6/GwAAAIDwIgAEAAAIGAJAAACAgCEABAAACBgCQAAAgIAhAAQAAAgYAkAAAICA\
@@ -6729,7 +6711,7 @@ gAAAAAFDAAgAABAwBIAAAAABQwAIAAAQMASAAAAAAUMACAAAEDAEgAAAAAFDAAgAAKBg+X+ufaBR\
 xj0QnAAAAABJRU5ErkJggg==\
 "
   frames[17] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUTlJREFUeJzt3QmYleP/x/FPizbVVCLRTmiRopQlIiJ+IspSlBaEUkLqj+xl\
 FxWSFirZQtRP5WcpS6HQQiii0iJt06Z1/tf3uZ1ZWmc5M8/znOf9uq5znWdmzpzu7qY5n3Mv3ztf\
 SkpKigAAABAZ+f1uAAAAAPIWARAAACBiCIAAAAARQwAEAACIGAIgAABAxBAAAQAAIoYACAAAEDEE\
@@ -7098,7 +7080,7 @@ AAgAABAxBEAAAICIIQACAABEDAEQAAAgYgiAAAAAEUMABAAAiBgCIAAAQMQQAAEAACKGAAgAAKBo\
 +X/7zec1LoyGowAAAABJRU5ErkJggg==\
 "
   frames[18] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUSVJREFUeJzt3QmY1WP/x/FPi6Z9J21KjyRLKkUqZM320B5StEgrKSJLeFAP\
 sqSFJC1KifhTPSlbtmwVFYrQqn2d9nX+1/fczizVTGfW3++c3/t1Xeea35w5c+bunmnmc+7le+dK\
 SEhIEAAAAAIjt9cNAAAAQM4iAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYA\
@@ -7467,7 +7449,7 @@ AACAgCEAAgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAAAICC5f8BTzbVhV3ZDicAAAAASUVORK5C\
 YII=\
 "
   frames[19] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUZ9JREFUeJzt3QmYjeX/x/GPJVsySKmQJYoWWUulshTRIqEUyVYppFDRop32\
 yFJCokSLdol+/dtJkVCpKKKQLTNIY5v/9X3uziwMxsyZeZ5znvfrus51npk5c9zu2T7nXr53vpSU\
 lBQBAAAgNPL73QAAAADkLQIgAABAyBAAAQAAQoYACAAAEDIEQAAAgJAhAAIAAIQMARAAACBkCIAA\
@@ -7838,7 +7820,7 @@ AiAAAEDIEAABAABChgAIAAAQMgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAAAqX/wdpwwR+6IndjQAA\
 AABJRU5ErkJggg==\
 "
   frames[20] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUXNJREFUeJzt3QmcjWX/x/GvJXu2lJAsUaiIKFpFJXoeJUuFyFJJZE1p0c7T\
 TqEkoZL4p54WiTalRFGhEHlS1pRtkKzzf/3uqzOLmDmz3vc59+f9ep3XuWfmzJnLNWPme67ld+VJ\
 TExMFAAAAEIjr98NAAAAQO4iAAIAAIQMARAAACBkCIAAAAAhQwAEAAAIGQIgAABAyBAAAQAAQoYA\
@@ -8208,7 +8190,7 @@ IQACAACEDAEQAAAgZAiAAAAAIUMABAAACBkCIAAAQMgQAAEAAEKGAAgAABAyBEAAAICQIQACAAAo\
 XP4fXgDJL+nXs34AAAAASUVORK5CYII=\
 "
   frames[21] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUdJREFUeJzt3QmYjeX/x/GPfV8jFbKULJWSJZUWKqJ+ytZGZEnWEm1S2mkV\
 oU3W8lNK/VtkaUObRIX8bBXZKTJjX+d/fZ/bMTMMZjkzzznneb+u61znmZkzZ273jJnPuZfvnS0h\
 ISFBAAAACIzsfjcAAAAAWYsACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIg\
@@ -8577,7 +8559,7 @@ CIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAAB\
 QwAEAAAIGAIgAACAguX/AUVmWO1h+lOgAAAAAElFTkSuQmCC\
 "
   frames[22] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUQtJREFUeJzt3QmYzWX/x/GPdeyDlCUipageURSRpCJtsiXZI1lLtNCmlfb0\
 oMIjS8kS9S9kaUOyFEkUkZQ9IsaWdf7X99ydWTDMjDPzO+f83q/rOtf5zcyZ4+6eac7n3Mv3zhIf\
 Hx8vAAAA+EZWrxsAAACAzEUABAAA8BkCIAAAgM8QAAEAAHyGAAgAAOAzBEAAAACfIQACAAD4DAEQ\
@@ -8945,7 +8927,7 @@ AAD4DAEQAADAZwiAAAAAPkMABAAA8BkCIAAAgM8QAAEAAHyGAAgAAOAzBEAAAACfIQACAAD4DAEQ\
 AADAZwiAAAAA8pf/B/T6xg5jPm9hAAAAAElFTkSuQmCC\
 "
   frames[23] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUYZJREFUeJzt3QmYjeX/x/GPJXu2RLYspVAp2dvTItWfbGWLLMlaUiktSgtp\
 ESEhifKjRStZWmmjqJBoESFEtkF287++z92ZxTJmOTPPOed5v67rXOeZM2fO3O4ZM5+5l++dLT4+\
 Pl4AAAAIjOx+NwAAAABZiwAIAAAQMARAAACAgCEAAgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAA\
@@ -9315,7 +9297,7 @@ IQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAE\
 DAEQAAAgYAiAAAAAAUMABAAAULD8P4Y4yr3W61AVAAAAAElFTkSuQmCC\
 "
   frames[24] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUeZJREFUeJzt3QmYjeX/x/GPfc3YIkWWUlHZorSpKEq/kiKiyFIRldDiV2lR\
 VFqUpUUUJS208hP/VhUqEioqO1myT5as87++5+7MwhhnZs7M85zzvF/Xda7zzMyZ43bP9jn38r3z\
 JCUlJQkAAACBkdfrBgAAACB3EQABAAAChgAIAAAQMARAAACAgCEAAgAABAwBEAAAIGAIgAAAAAFD\
@@ -9687,7 +9669,7 @@ AUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMABAAA\
 ULD8P0QtE6QCJIf2AAAAAElFTkSuQmCC\
 "
   frames[25] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUYNJREFUeJzt3QmcjXX7x/Gvfc2WUpYspaKyJoo29STVPwkllEgiPEmIFu2k\
 JLK0okTatDyUeJ4W1VN6IolS9uwJMUjW+b+u+9eZxTJmxplz3+fcn/frdV7nnjNnzvzmd+575prf\
 cl25kpOTkwUAAIDQyO13AwAAABBbBIAAAAAhQwAIAAAQMgSAAAAAIUMACAAAEDIEgAAAACFDAAgA\
@@ -10057,7 +10039,7 @@ AEKGABAAACBkCAABAABChgAQAAAgZAgAAQAAQoYAEAAAIGQIAAEAAEKGABAAACBkCAABAABChgAQ\
 AAAgZAgAAQAAQoYAEAAAQOHy/x+64P6Of+0mAAAAAElFTkSuQmCC\
 "
   frames[26] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUbdJREFUeJzt3QmYjeX/x/GPfc0gEpElKiq7qFRSERUposiWJFRCixbtSauy\
 pZIUkVL6S6J9VSFZflGSfUnWyZJ1/tf3uTuz2WY5M88553m/rutc88zMOae7e8acz7mX750jISEh\
 QQAAAAiMnH43AAAAANmLAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAA\
@@ -10428,7 +10410,7 @@ QAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAh\
 AAIAAAQMARAAAEDB8v+cYRZvoCmwbQAAAABJRU5ErkJggg==\
 "
   frames[27] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUdBJREFUeJzt3QmYleP/x/FPi/Z9kdJOlKVNKWQrW/xIKqGUFtqJFMm+lGSL\
 irQThZY/SQtRSYoWLYS0p5C20d7U/K/vuZ1ZWmemmXmec57367rOdZ6ZOXPm7p5pzmfu5XtniouL\
 ixMAAAACI7PXDQAAAEDGIgACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgA\
@@ -10800,7 +10782,7 @@ AgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAAAEDAEAABAAAULP8P67DYLfh7DX8AAAAASUVORK5C\
 YII=\
 "
   frames[28] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUBJREFUeJzt3QmclWP/x/HvtO9TKUlFi6hQUj0iS4QUShtRSgvSopQtS/bi\
 4bG1kCRF//CIh0rKg+x5lLRQhGinRU0lrfN//e7LaWZapjMzZ+a+z7k/79frvOaemTOna66Z5nzP\
 tfyupNTU1FQBAAAgNPL53QAAAADkLQIgAABAyBAAAQAAQoYACAAAEDIEQAAAgJAhAAIAAIQMARAA\
@@ -11169,7 +11151,7 @@ ARAAACBkCIAAAAAhQwAEAAAIGQIgAABAyBAAAQAAQoYACAAAEDIEQAAAgJAhAAIAAIQMARAAACBk\
 CIAAAAAKl/8H/4C3mtnO17gAAAAASUVORK5CYII=\
 "
   frames[29] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUWVJREFUeJzt3Qd0VNXaxvGH3nsTqaKoYEVAUCyICmKhCIhKk6JSLwhKsWAH\
 K6gURaVaUAS9ikjxUxG82FBBFBBUUJQighB6zbfes50USkjCTM7MnP9vrVk5mUwmO5uQPLPLu7Ml\
 JiYmCgAAAIGR3e8GAAAAIGsRAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMA\
@@ -11539,7 +11521,7 @@ QAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAFCz/D6PIxcyZg3d2AAAA\
 AElFTkSuQmCC\
 "
   frames[30] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUXpJREFUeJzt3QmclWP/x/Fv+yJt0h4VoRBRT6GHFKV4JJVKCUValSJ6kL1k\
 LS2ENiR6ZPknKUKWhLK1UimlRbSNFq3zf/3uy5mlZTqz3vc59+f9ep3XuWfmzJmra6aZ77mW35Ur\
 MTExUQAAAAiN3H43AAAAADmLAAgAABAyBEAAAICQIQACAACEDAEQAAAgZAiAAAAAIUMABAAACBkC\
@@ -11909,7 +11891,7 @@ MgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQMgRAAACA\
 kCEAAgAAKFz+H5ygzLM69A2zAAAAAElFTkSuQmCC\
 "
   frames[31] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUtJREFUeJzt3QmYjeX/x/GPfc3YSooskbRIljYqaRG/IqEUkaXIUlKJFu20\
 p1CpEPGjRZtk+f/atEqSqERS9ogYZDf/6/vcziy22c7M85zzvF/Xda555syZ43bP9jn38r3zJCUl\
 JQkAAAChkdfvBgAAACB3EQABAABChgAIAAAQMgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQA\
@@ -12278,7 +12260,7 @@ BAAACBkCIAAAQMgQAAEAAEKGAAgAABAyBEAAAICQIQACAACEDAEQAAAgZAiAAAAAIUMABAAACBkC\
 IAAAQMgQAAEAAEKGAAgAAKBw+X/BMwNSENr0DgAAAABJRU5ErkJggg==\
 "
   frames[32] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAURtJREFUeJzt3QmYleP/x/FP+6qdtGlRlGiPELJm+0k7SrTQTpKUJXuJEJUl\
 kiL16y9+VFLWLNkKKYqktGtv2rTO//o+tzNLyzT785zzvF/Xda555syZM3f3TDOfcy/fO0d8fHy8\
 AAAAEBo5/W4AAAAAshcBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQMgRAAACA\
@@ -12646,7 +12628,7 @@ MgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQMgRAAACA\
 kCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAFC4/D+qpaHwxHHE6gAAAABJRU5ErkJggg==\
 "
   frames[33] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUbVJREFUeJzt3QmclWP/x/Fvi/aaSkpIC1GhRBFCihIepCKV0vKQEsmaJXtZ\
 006RhJSeJx6UFn9LiUQkRbakhUrrTJvW+b9+9+XMUtM0y5m573Puz/v1Oq9zz8yZ0zXXTDPfcy2/\
 q0BycnKyAAAAEBoF/W4AAAAA8hcBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQ\
@@ -13017,7 +12999,7 @@ AAgZAiAAAEDIEAABAABChgAIAAAQMgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAA\
 AEDIEAABAAAULv8P3l/7ZtLxxjMAAAAASUVORK5CYII=\
 "
   frames[34] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUThJREFUeJzt3Qm8TPX/x/G3fQkXKdmlFCW7UiSViPonWduIJESkUlq0ibSS\
 KEkkS5tfCb/Qr5IWEkmEUllDibjZt/t/fM63uQuuu98zM+f1fDzmMWdmzozv/c4453O+y+ebIy4u\
 Lk4AAAAIjJx+FwAAAADZiwAQAAAgYAgAAQAAAoYAEAAAIGAIAAEAAAKGABAAACBgCAABAAAChgAQ\
@@ -13386,7 +13368,7 @@ AAAgYAgAAQAAAoYAEAAAIGAIAAEAAAKGABAAACBgCAABAAAChgAQAAAgYAgAAQAAAoYAEAAAQMHy\
 /4wTzl5e/ozTAAAAAElFTkSuQmCC\
 "
   frames[35] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUSlJREFUeJzt3QmYzWX/x/GPJTtjKymylCxFFFH602qpHiWUkL2SKG2iRXva\
 N1Eqa0SLVPKEp5JUKBIqhVIhIjJjyzr/6/u7HTPDDGdmzszvnPN7v67rXOfMmTPH7Z7lfM69fO88\
 ycnJyQIAAEBg5PW7AQAAAMhdBEAAAICAIQACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQ\
@@ -13755,7 +13737,7 @@ QMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAACpb/B5J6K2PJvqppAAAAAElF\
 TkSuQmCC\
 "
   frames[36] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUTdJREFUeJzt3QmYjeX/x/GPJVsytuxCkaW9KEolLVL9+NmihEKWpGwtWrQn\
 JS22VqKFFvkXsvzaCYVkKaJQKiTbIFnnf33P3ZmFMXNmfZ5znvfrus41z5w5c9zu2T7nXr53noSE\
 hAQBAAAgMPJ63QAAAADkLgIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAA\
@@ -14124,7 +14106,7 @@ AAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAAKlv8H\
 8FXuKfZGcBYAAAAASUVORK5CYII=\
 "
   frames[37] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUbZJREFUeJzt3Qe8zuX/x/G3kZ0tWRnZDVmhNJXQkFWKJKMQJZXSnqRhZFQK\
 KVKifv2R8fs1NIwiGYUQZZasg2Se/+PzvbrPMM857nO+931/X8/H4+58z33uc3e5znrf1/hcmeLj\
 4+MFAACAwMjsdwMAAACQsQiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQAC\
@@ -14495,7 +14477,7 @@ AAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIg\
 AABAwBAAAQAAFCz/D0bP/WBvszvcAAAAAElFTkSuQmCC\
 "
   frames[38] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUc5JREFUeJzt3QmYzWX/x/HP2LeMNXuhCPUUIkrbox4e6iFFlCK7ikgo1aOd\
 pESoVELxV0obEj0t2qhoUyFkX1K2sWWd//U9d2cWMc6sv985v/frus41v5k5c9zuWc7n3Mv3jktM\
 TEwUAAAAAiOX1w0AAABAziIAAgAABAwBEAAAIGAIgAAAAAFDAAQAAAgYAiAAAEDAEAABAAAChgAI\
@@ -14866,7 +14848,7 @@ gIAhAAIAAAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIA\
 AAQMARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAFCz/D1BUDJ5g5+jDAAAAAElFTkSuQmCC\
 "
   frames[39] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUWpJREFUeJzt3QmYjeX/x/GPfc3YsmWXSvwVEdKmRal+ZIsislSEElJ+lXZS\
 KkK7RIr80oZEqzYSLchaUbJnmUGyzv/6ntuZxTJzZsyc55zzvF9X55pnzpw53e7ZPudevneOxMTE\
 RAEAAMA3cnrdAAAAAIQXARAAAMBnCIAAAAA+QwAEAADwGQIgAACAzxAAAQAAfIYACAAA4DMEQAAA\
@@ -15236,7 +15218,7 @@ AAB8hgAIAADgMwRAAAAAnyEAAgAA+AwBEAAAwGcIgAAAAD5DAAQAAPAZAiAAAID85f8Bza7fSaNK\
 dYIAAAAASUVORK5CYII=\
 "
   frames[40] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUS5JREFUeJzt3QmYjeX/x/GPJTtjKxUikfiFFEVKpSItoqhE9qSipFVKO/82\
 LagkRET9kgpZ+lVSQlFJRSFblrLEIFnnf32fuzOLDGfGzDzPOc/7dV3nmmdmzhy32zjnc+7le+dK\
 SkpKEgAAAEIjt98NAAAAQM4iAAIAAIQMARAAACBkCIAAAAAhQwAEAAAIGQIgAABAyBAAAQAAQoYA\
@@ -15605,7 +15587,7 @@ MgRAAACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAAAULv8P3MkVf95mhr8A\
 AAAASUVORK5CYII=\
 "
   frames[41] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUTJJREFUeJzt3Qm8jGUbx/G/JVs4dtkipZKSNUSlVKL3VbIv2UIUkSRalBba\
 I6kkaSGlVEKW3hbai2QpW0X2EnGQrOf9XHM3Z8E5Z876zMzz+34+85ln5szMuc99zpm5nnu5rhxx\
 cXFxAgAAgG/k9LoBAAAAyF4EgAAAAD5DAAgAAOAzBIAAAAA+QwAIAADgMwSAAAAAPkMACAAA4DME\
@@ -15974,7 +15956,7 @@ AADwGQJAAAAAnyEABAAA8BkCQAAAAJ8hAAQAAPAZAkAAAACfIQAEAADwGQJAAAAA+cv/AercubdB\
 yddyAAAAAElFTkSuQmCC\
 "
   frames[42] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUJJREFUeJzt3Qm8VdP7x/Fvg+a5aNA8UCGSyBARUfxKhGgeUCoSUobMMkYS\
 JUmpX/iJnyENvz9SZhlSFM1zhqbbpPH+X89ezh0ab7dz79777M/79Tqvs++9555W607PWet5npUj\
 OTk5WQAAAIiMnH4PAAAAANmLABAAACBiCAABAAAihgAQAAAgYggAAQAAIoYAEAAAIGIIAAEAACKG\
@@ -16343,7 +16325,7 @@ GAJAAACAiCEABAAAiBgCQAAAgIghAAQAAIgYAkAAAICIIQAEAACIGAJAAACAiCEABAAAiBgCQAAA\
 gIghAAQAAFC0/D+jts8wvORLcgAAAABJRU5ErkJggg==\
 "
   frames[43] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUtJREFUeJzt3QmYleP/x/FPi/Z1pH0nFNKqkC1E/P60Kkq0oCiSRJbsJVvS\
 QtJG/ZKf7KFs2cpSaCEkRWlTqWlf5399n9uZpWU6M83M85zzvF/Xda555syZM3f3TDOfcy/fO1dS\
 UlKSAAAAEBq5/W4AAAAAchYBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQMgRA\
@@ -16712,7 +16694,7 @@ AACAkCEAAgAAhAwBEAAAIGQIgAAAACFDAAQAAAgZAiAAAEDIEAABAABChgAIAAAQMgRAAACAkCEA\
 AgAAhAwBEAAAIGQIgAAAAAqX/wcU3KatxyazEwAAAABJRU5ErkJggg==\
 "
   frames[44] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUZxJREFUeJzt3QmYjeX/x/GPfTdIichSCkkRpVJJRVRKUUL2JFGSivaVtIhQ\
 SRIlJdpL6v8rUaIoUZE9EtkNspv/9X3uzizWWc6Z55zzvF/XdZpnzpw5c3fPOPOZe/neOZKSkpIE\
 AACAwMjpdwMAAACQvQiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAE\
@@ -17083,7 +17065,7 @@ AAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAChY/h/Y/u42xfGdygAAAABJ\
 RU5ErkJggg==\
 "
   frames[45] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUWxJREFUeJzt3QmcjWX/x/Gvfc2W7LKUQhLhSaWSetL2V7ZspceSZClLiafS\
 TntkqQjRopR2iTZaaKEeESKRvcU2yG7+r999ObMwmP2+z7k/79frvM49M2fOXF0zOd9zLb8rR3x8\
 fLwAAAAQGjn9bgAAAACyFwEQAAAgZAiAAAAAIUMABAAACBkCIAAAQMgQAAEAAEKGAAgAABAyBEAA\
@@ -17453,7 +17435,7 @@ CIAAAAAhQwAEAAAIGQIgAABAyBAAAQAAQoYACAAAEDIEQAAAgJAhAAIAAIQMARAAAEDh8v+Hxco7\
 IG2EQwAAAABJRU5ErkJggg==\
 "
   frames[46] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUXlJREFUeJzt3QmYjeX/x/GPfTeSiIgUJSVE0SpKqX5kiyJlyRYtlKh+2tMq\
 haSSKGmh/hWJNtQvFBUqhMheIgbJOv/re25nFttsZ87znPO8X9d1rnlm5syZ2z1jzufcy/fOlZSU\
 lCQAAAAERm6vGwAAAIDoIgACAAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgA\
@@ -17823,7 +17805,7 @@ CIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAAB\
 QwAEAABQsPw/RoeuAQ0kbloAAAAASUVORK5CYII=\
 "
   frames[47] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUUpJREFUeJzt3QmYzWX/x/GPJTsTKSmylEI9IhRRKSrUQ7YWOyFrWVpo0U49\
 bQqVJJQeKtVTkuV5Klr5p8VSlEhkS8Qgu/lf39/tzMKY9cz8zjm/9+u6znV+M3PmuLtnmvM59/K9\
 8yQkJCQIAAAAgZHX7wYAAAAgdxEAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBgCIAAAAAB\
@@ -18192,7 +18174,7 @@ AAAEDAEQAAAgYAiAAAAAAUMABAAACBgCIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQ\
 AAAgYAiAAAAAAUMABAAAULD8P4D9zXnGG+o1AAAAAElFTkSuQmCC\
 "
   frames[48] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUZJJREFUeJzt3Qm4jOX/x/GPfV8je6S0SGQr7dIi6qeEVEiWhIgU0aKd9hJS\
 SQg/8kv9S7K0KYVKZMmSsmYp+4lkPf/r+9zNWTiYsz4z87xf1zXXPGfOnDm32+F85l6+d7b4+Ph4\
 AQAAIDCy+90AAAAAZC0CIAAAQMAQAAEAAAKGAAgAABAwBEAAAICAIQACAAAEDAEQAAAgYAiAAAAA\
@@ -18562,7 +18544,7 @@ ARAAACBgCIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAEDAEQAAAgIAhAAIAAAQMARAAACBg\
 CIAAAAABQwAEAAAIGAIgAABAwBAAAQAAAoYACAAAoGD5f1v+n0y+x/JvAAAAAElFTkSuQmCC\
 "
   frames[49] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAUblJREFUeJzt3QmYzWX/x/GPfc2WkuyiLGUrpV30V9JC0ka2VLJEKqVFiyLl\
 KT2WtEjIQx5aHiRatVGhUFkiRMhukKzzv77n7szCmDmz/n7n/N6v6zrX/GbmzJnbPWPO59zL984V\
 Hx8fLwAAAARGbq8bAAAAgJxFAAQAAAgYAiAAAEDAEAABAAAChgAIAAAQMARAAACAgCEAAgAABAwB\
@@ -18937,7 +18919,7 @@ GAIgAABAwBAAAQAAFCz/D8lb/di5HnquAAAAAElFTkSuQmCC\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        anim2c77030a09374c9aaeabb4f8f3bf506b = new Animation(frames, img_id, slider_id, 200.0,
+        anim7d479b9f4f8f452c9bd81ec9bb746cba = new Animation(frames, img_id, slider_id, 200.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -18948,9 +18930,9 @@ GAIgAABAwBAAAQAAFCz/D8lb/di5HnquAAAAAElFTkSuQmCC\
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the following can be used to save the animation to a file</span>
-<span class="n">ext</span> <span class="o">=</span> <span class="s2">&quot;mp4&quot;</span> <span class="c1"># mac mp4</span>
-<span class="c1"># ext = &quot;avi&quot; # windows avi</span>
-<span class="n">ani</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;sin_animation.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">ext</span> <span class="o">=</span> <span class="s2">"mp4"</span> <span class="c1"># mac mp4</span>
+<span class="c1"># ext = "avi" # windows avi</span>
+<span class="n">ani</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sin_animation.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -18977,7 +18959,7 @@ GAIgAABAwBAAAQAAFCz/D8lb/di5HnquAAAAAElFTkSuQmCC\
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># let&#39;s check the first time step</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># let's check the first time step</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">();</span>
 </pre></div>
@@ -18997,12 +18979,12 @@ GAIgAABAwBAAAQAAFCz/D8lb/di5HnquAAAAAElFTkSuQmCC\
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="n">mesh</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">&#39;vertical&#39;</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">'vertical'</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">animate</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
     <span class="n">h</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
     <span class="n">mesh</span><span class="o">.</span><span class="n">set_array</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
-    <span class="n">title</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Year </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Year </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">mesh</span>
 
 <span class="n">ani</span> <span class="o">=</span> <span class="n">animation</span><span class="o">.</span><span class="n">FuncAnimation</span><span class="p">(</span>
@@ -19207,42 +19189,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_imgc4cb031f19324829a112333b5da3abec">
+  <img id="_anim_imge1c58f7b8aca4bbcacb21a2979f83879">
   <div class="anim-controls">
-    <input id="_anim_sliderc4cb031f19324829a112333b5da3abec" type="range" class="anim-slider"
+    <input id="_anim_slidere1c58f7b8aca4bbcacb21a2979f83879" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="animc4cb031f19324829a112333b5da3abec.set_frame(parseInt(this.value));">
+           oninput="anime1c58f7b8aca4bbcacb21a2979f83879.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="animc4cb031f19324829a112333b5da3abec.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="animc4cb031f19324829a112333b5da3abec.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="animc4cb031f19324829a112333b5da3abec.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="animc4cb031f19324829a112333b5da3abec.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="animc4cb031f19324829a112333b5da3abec.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="animc4cb031f19324829a112333b5da3abec.play_animation()">
+      <button title="Play" aria-label="Play" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="animc4cb031f19324829a112333b5da3abec.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="animc4cb031f19324829a112333b5da3abec.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="animc4cb031f19324829a112333b5da3abec.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="anime1c58f7b8aca4bbcacb21a2979f83879.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selectc4cb031f19324829a112333b5da3abec"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selecte1c58f7b8aca4bbcacb21a2979f83879"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_c4cb031f19324829a112333b5da3abec"
+      <input type="radio" name="state" value="once" id="_anim_radio1_e1c58f7b8aca4bbcacb21a2979f83879"
              >
-      <label for="_anim_radio1_c4cb031f19324829a112333b5da3abec">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_c4cb031f19324829a112333b5da3abec"
+      <label for="_anim_radio1_e1c58f7b8aca4bbcacb21a2979f83879">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_e1c58f7b8aca4bbcacb21a2979f83879"
              checked>
-      <label for="_anim_radio2_c4cb031f19324829a112333b5da3abec">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_c4cb031f19324829a112333b5da3abec"
+      <label for="_anim_radio2_e1c58f7b8aca4bbcacb21a2979f83879">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_e1c58f7b8aca4bbcacb21a2979f83879"
              >
-      <label for="_anim_radio3_c4cb031f19324829a112333b5da3abec">Reflect</label>
+      <label for="_anim_radio3_e1c58f7b8aca4bbcacb21a2979f83879">Reflect</label>
     </form>
   </div>
 </div>
@@ -19252,13 +19234,13 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_imgc4cb031f19324829a112333b5da3abec";
-    var slider_id = "_anim_sliderc4cb031f19324829a112333b5da3abec";
-    var loop_select_id = "_anim_loop_selectc4cb031f19324829a112333b5da3abec";
+    var img_id = "_anim_imge1c58f7b8aca4bbcacb21a2979f83879";
+    var slider_id = "_anim_slidere1c58f7b8aca4bbcacb21a2979f83879";
+    var loop_select_id = "_anim_loop_selecte1c58f7b8aca4bbcacb21a2979f83879";
     var frames = new Array(45);
 
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA60xJREFUeJztvQmcNFdV/n+reuZ9EwIkECEhEBAChB1BZBdkMcgiiyAgshMR\
 lDWikA9/heCSH6uC4AYIAgKyiqhssmPY1wSQXcBABNlCAnlnpqv+n3PuPbfOvV1V97wz9c7M2/M8\
 +XS6qrq6u5bv9FvPqXPOrdq2bR0EQRAEQRC0Z1Tv9AZAEARBEARB2ytcAEIQBEEQBO0x4QIQgiAI\
@@ -20319,7 +20301,7 @@ oD0mXABCEARBEATtMeECEIIgCIIgaI8JF4AQBEEQBEF7TLgAhCAIgiAI2mPCBSAEQRAEQZDbW/r/\
 AY7mQWCWQ01WAAAAAElFTkSuQmCC\
 "
   frames[1] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6/hJREFUeJztvQmcNFdV/n+reuZ9EwIkECEhEBAChB1BZBdkEWSRRRCQfYkI\
 yBpRyIe/QnDJj1VBcQMEAQHZEWVVdsO+JoDsAgYiyBYSyDszXfX/nHPvuXXu7aq6552pd2benufJ\
 p9NV1dXV1VXf6beeU+ecW7Vt2zoIgiAIgiBoz6je6R2AIAiCIAiCtle4AIQgCIIgCNpjwgUgBEEQ\
@@ -21383,7 +21365,7 @@ EATtMeECEIIgCIIgaI8JF4AQBEEQBEF7TLgAhCAIgiAI2mPCBSAEQRAEQdAeEy4AIQiCIAiC3N7S\
 /w9cVDt77Rv0PwAAAABJRU5ErkJggg==\
 "
   frames[2] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6plJREFUeJztvQmULVdV/3+qbvd7GSAJREgIBISAIRBAkBkEGQQZZBBE5smI\
 iIwRhSz+CsEhi1HhJ06AzIPMiMooIGDCPCWAzAIGIsgUEsjr7lv1X3ufs0/tc25Vnf266/Xrd/v7\
 Xeu+W1W3bt26VZ++r7679t6natu2dRAEQRAEQdCuUX2wdwCCIAiCIAjaXuECEIIgCIIgaJcJF4AQ\
@@ -22441,7 +22423,7 @@ giAIgnaZcAEIQRAEQRC0y4QLQAiCIAiCoF0mXABCEARBEATtMuECEIIgCIIgyO0u/f8wDSAjAayz\
 XgAAAABJRU5ErkJggg==\
 "
   frames[3] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6PVJREFUeJztvQm4LFdV/r2r+px7AwESiBCmgBAwDAEEmUGQQZBBBkUEZDYq\
 ImNAIQ9/heCQh1HhEydAZBCQUURlUkDAMI9hkHmIAQQZDARy7zld9T1r7b12rb27uva65+x77rl9\
 3jdPp6urqqurq36nb72r1lq76fu+dxAEQRAEQdCeUXukdwCCIAiCIAjaWeECEIIgCIIgaI8JF4AQ\
@@ -23491,7 +23473,7 @@ giAI2mPCBSAEQRAEQdAeEy4AIQiCIAiC9phwAQhBEARBELTHhAtACIIgCIKgPSZcAEIQBEEQBO0x\
 BEEQtMeEC0AIgiAIgqA9JlwAQhAEQRAEub2l/x/RX5XcKyweAwAAAABJRU5ErkJggg==\
 "
   frames[4] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6S5JREFUeJztvQm4LFdV9r+r+px7AwESiJAQCAgBQyCMMsMHMggyyKCIiMxG\
 RGSMKOTjrwwOPIwKn4gKyCggM6IyDwImzFMCyDzJIMgUCOTec7rq/6y199q19u6q2uueU/ecc7vf\
 FzpdXVVdXV31O33rXbXW2lXbtq2DIAiCIAiCVkb1bu8ABEEQBEEQtLPCBSAEQRAEQdCKCReAEARB\
@@ -24542,7 +24524,7 @@ Ey4AIQiCIAiCVky4AIQgCIIgCFox4QIQgiAIgiBoxYQLQAiCIAiCoBUTLgAhCIIgCIJWTLgAhCAI\
 giAIWjHhAhCCIAiCIGjFhAtACIIgCIIgt1r6/wFUZcDPKgoitwAAAABJRU5ErkJggg==\
 "
   frames[5] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6G5JREFUeJztvQm4LFdVPX6q+t73EgIkECEhEBAChJAAMo+izDLIIIjMkxFR\
 GSMI+fgUgkM+ZuEngn9ARgEZRVQmZTbMYwLILMRABJkSAnnv3q76f3ufs0/tU11VZ797z73vvr5r\
 fV+/rqm7q6vW7Vdr1dr7VG3btg4AAAAAAADYNagP9g4AAAAAAAAA2wtcAAIAAAAAAOwy4AIQAAAA\
@@ -25590,7 +25572,7 @@ XAACAAAAAADsMuACEAAAAAAAYJcBF4AAAAAAAAC7DLgABAAAAAAA2GXABSAAAAAAAMAuAy4AAQAA\
 AAAA3O7C/w9OyRo9DNilfgAAAABJRU5ErkJggg==\
 "
   frames[6] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6cxJREFUeJztnQm0LFdV909V3/teQoAEIiQEAkKAMIQZmQWZZZBBEBCZiQjI\
 GEHIx1IIDlnMwieiHyAICMgoojIps2EeE0BmIQYiyBSSkPfu7apv7X3OPrXP6ao6+71b7777uv//\
 tfp1dXV1d3XV7/Y7/11771O1bds6CIIgCIIgaGVUH+wdgCAIgiAIgrZXGABCEARBEAStmDAAhCAI\
@@ -26644,7 +26626,7 @@ BoAQBEEQBEErJgwAIQiCIAiCVkwYAEIQBEEQBK2YMACEIAiCIAhaMWEACEEQBEEQtGLCABCCIAiC\
 IGjFhAEgBEEQBEGQWy39fx8zxza9ULZpAAAAAElFTkSuQmCC\
 "
   frames[7] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6zNJREFUeJztnQecLFdx7k/37N4rIZAEMkgEgUGACAJMjsZkTDDBxiaYjIyx\
 TZTBoMfPBuGgRzY84wQYEwyYaIxtkk1G5CgBJhtkgQwmKaF7d6f7/arOqdN1znT3qbvbd3fv7PfB\
 aHp6emZ6uv8793zVVXWqtm1bB0EQBEEQBO0a1du9AxAEQRAEQdDWCgNACIIgCIKgXSYMACEIgiAI\
@@ -27704,7 +27686,7 @@ CIIgaJcJA0AIgiAIgqBdJgwAIQiCIAiCdpkwAIQgCIIgCNplwgAQgiAIgiBolwkDQAiCIAiCoF0m\
 DAAhCIIgCIJ2mTAAhCAIgiAI2mXCABCCIAiCIMjtLv1/pfVMkGNsjPYAAAAASUVORK5CYII=\
 "
   frames[8] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA62tJREFUeJztnQeYLFdxtk/37N4rIUACGSQEAoMAEUQ0JhsbRDDBBINJJiNj\
 sIkCDPp5bBAO+ok2/MYJMJhsojG2STbZIkcJMDlZIINJEhK6d3e6/6fqnDpd50x3n7q7fXf3zn6f\
 ntH09PTM9HS/O7e/OlV1qrZtWwdBEARBEATtGtXbvQMQBEEQBEHQ1goXgBAEQRAEQbtMuACEIAiC\
@@ -28765,7 +28747,7 @@ ELTLhAtACIIgCIKgXSZcAEIQBEEQBO0y4QIQgiAIgiBolwkXgBAEQRAEQbtMuACEIAiCIAjaZcIF\
 IARBEARB0C4TLgAhCIIgCIJ2mXABCEEQBEEQ5HaX/j95KFL5WS0YCwAAAABJRU5ErkJggg==\
 "
   frames[9] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA7LRJREFUeJztvQm4LFdV9r+r+px7AwESiBAIBISAISSAgMzIYBBkkEGQeRCI\
 CMhkQCF//ITgkI9R4VPBDxAEBGQUUeZJhjDKGERmIQYifAwGCLn3nK76P2vtvXatvbuq9jrn1D3n\
 3D7vm6fT1dXV3dVVv9N3v6vWWrtq27Z1EARBEARB0J5RvdM7AEEQBEEQBG2vMACEIAiCIAjaY8IA\
@@ -29832,7 +29814,7 @@ PSYMACEIgiAIgvaYMACEIAiCIAjaY8IAEIIgCIIgaI8JA0AIgiAIgqA9JgwAIQiCIAiC9pgwAIQg\
 CIIgCNpjwgAQgiAIgiDI7S39/yDbLxAVRVqnAAAAAElFTkSuQmCC\
 "
   frames[10] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6uhJREFUeJztvQmcNFdV93+re+Z5AoEkgBAIBISAISSggOzIYhBkkUVQFlkE\
 ogKyGVHIHwWCS17ZBF4VVBAEBGQVUfZNhLDKGkR2IQYivGwhCXmema76f86599w699Zyz8zUMzNP\
 z++XT6erq6u7q6u+08/9nTrn3KppmsZBEARBEARBe0aznd4BCIIgCIIgaHuFASAEQRAEQdAeEwaA\
@@ -30891,7 +30873,7 @@ QRAEQRC0x4QBIARBEARB0B4TBoAQBEEQBEF7TBgAQhAEQRAE7TFhAAhBEARBELTHhAEgBEEQBEHQ\
 HhMGgBAEQRAEQW5v6f8HoPdvBcjS1OoAAAAASUVORK5CYII=\
 "
   frames[11] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6stJREFUeJztvQe8LWdV9//M7HNuAgESQFogIM0QmhTpSBEEKVIE6UUgKiDN\
 iEL+KM3CKx1eFRSQXqSKKL2J9A4JIl2IgQgvLRDIvefsmf9nredZz6znmfKse8/cc87d5/fLZ2fP\
 zJ49e/bM9+w7vzVrradq27Z1EARBEARB0J5RvdM7AEEQBEEQBG2vcAEIQRAEQRC0x4QLQAiCIAiC\
@@ -31950,7 +31932,7 @@ AQhBEARBELTHhAtACIIgCIKgPSZcAEIQBEEQBO0x4QIQgiAIgiDI7S39/+4o12J+VhgBAAAAAElF\
 TkSuQmCC\
 "
   frames[12] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6jFJREFUeJztvQmYLVdV9r+rTve9gQAJIAQCASFgCAkoIDMyGAQZZBCUQQaB\
 iIBMRhTyR4XgkE8mgQ8EFQQBARlFlHkSIWGSMYjMQgxE+JgCCbm3+1T9n7X2XrvW3qeq9rrd1X27\
 T79vnpNTVadOnTpVvz633lVrrV21bds6CIIgCIIgaM+oPtw7AEEQBEEQBG2vcAEIQRAEQRC0x4QL\
@@ -33006,7 +32988,7 @@ CIKgPSZcAEIQBEEQBO0x4QIQgiAIgiBojwkXgBAEQRAEQXtMuACEIAiCIAjaY8IFIARBEARBkNtb\
 +v8BRaozssCS/78AAAAASUVORK5CYII=\
 "
   frames[13] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6JtJREFUeJztvQm8JVdVNX6q7uvuQIAEIoQpIAQMIQEFZEYGgyCDDIJMMghE\
 BWQyopA/CgSHfIwCHwIKCDLLKKLMkwhhlDGIzEIMRPiYAoF0v3er/r+9z9mn9jm3bp3d/U6/fn3f\
 Wvnd3Jpu3RrWu33WrrX3bvq+7x0AAAAAAACwY9Ae6gMAAAAAAAAAthYYAAIAAAAAAOwwYAAIAAAA\
@@ -34055,7 +34037,7 @@ AAgAAAAAALDDgAEgAAAAAADADgMGgAAAAAAAADsMGAACAAAAAADsMGAACAAAAAAA4HYW/n9DAL5B\
 jYAlpwAAAABJRU5ErkJggg==\
 "
   frames[14] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6U9JREFUeJztvQm4LFdV9r+r+pybQIAEEAKBgBAwhASUefxABEEGGQSZZBCI\
 A8gYUcjHXybRfDIJfCioIAgIyCiijDLIEEaZEkRmIQYifEyBhNx7Tlf9n7X2XrvWrq6qve45+55z\
 bvf75ul0dVV1dXXV7/Std9Vaa1dt27YOgiAIgiAIWhnVu70DEARBEARB0M4KF4AQBEEQBEErJlwA\
@@ -35107,7 +35089,7 @@ CIIgCIKgFRMuACEIgiAIglZMuACEIAiCIAhaMeECEIIgCIIgaMWEC0AIgiAIgqAVEy4AIQiCIAiC\
 3Grp/weR1o3+quN+ZAAAAABJRU5ErkJggg==\
 "
   frames[15] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6IlJREFUeJztvQm8LFdVNX6q+t73EgJJACEhEDAEDGFS5vEDEQQZZFBkkkEg\
 IiBjRCF/FAiikVHgQ0EBQWYZRZR5kiGMMgaQWQiBCB9TICHv3dtV/9/e5+xT+1RX1dnv3nPvu6/v\
 WtDp6qrq6uqqdfvVWrX2PlXbtq0DAAAAAAAAdg3qg70DAAAAAAAAwPYCF4AAAAAAAAC7DLgABAAA\
@@ -36155,7 +36137,7 @@ AAAAAOwy4AIQAAAAAABglwEXgAAAAAAAALsMuAAEAAAAAADYZcAFIAAAAAAAwC4DLgABAAAAAAB2\
 GXABCAAAAAAAsMuAC0AAAAAAAIBdBlwAAgAAAAAAuN2F/x9T5xkOprRYiAAAAABJRU5ErkJggg==\
 "
   frames[16] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6iFJREFUeJztnQm8LFdV7ndVn3NvIJAEEAKBgCFgCJMCMiODQZBBBkEmBQQi\
 AjIZUcjjyeSQJ5PAQ0EBQUBARhFlnkQIo4wBZB5CIMJjCiTknnO66v3W2nvtWnt3Ve11z6lz7rl9\
 vi+/TldXV3dXV/1P3/2tWmvtqm3b1kEQBEEQBEF7RvWh3gEIgiAIgiBoZ4UBIARBEARB0B4TBoAQ\
@@ -37211,7 +37193,7 @@ CQNACIIgCIKgPSYMACEIgiAIgvaYMACEIAiCIAjaY8IAEIIgCIIgyO0t/X9AH4aua8kKawAAAABJ\
 RU5ErkJggg==\
 "
   frames[17] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6zJJREFUeJztvQmcNFdV/n+reuZNIJAEEMIWMAQMgbDLjiwGQRZZBNkXgaiA\
 rAGFiEKCaJQdfigo8AcBAVlFlH2TJayyBpF9CYEIsgUS8r4zXfX/nHPvuXXu7aq6552pd2benueB\
 TldXV3dXV32n33rOPefcqm3b1kEQBEEQBEG7RvV27wAEQRAEQRC0tcIFIARBEARB0C4TLgAhCIIg\
@@ -38271,7 +38253,7 @@ QbtMuACEIAiCIAjaZcIFIARBEARB0C4TLgAhCIIgCIJ2mXABCEEQBEEQtMuEC0AIgiAIgqBdJlwA\
 QhAEQRAE7TLhAhCCIAiCIGiXCReAEARBEARBbnfp/wfx9KknWFyREQAAAABJRU5ErkJggg==\
 "
   frames[18] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6rlJREFUeJztvQm4LFdV9r+r+pybQIAEIoQpIAQMgYACMgRQwCDIIIMgk8xE\
 BGQyopA/fkBwiIwCHwoKyCggM6LMkwhhlDGAzEIMRPiYQgK595yu+j9r7b12rb27qva659QZbp/3\
 zdPp6urq7uqq3+m731VrrV21bds6CIIgCIIgaM+o3ukdgCAIgiAIgrZXGABCEARBEATtMWEACEEQ\
@@ -39329,7 +39311,7 @@ giAIgiBojwkDQAiCIAiCoD0mDAAhCIIgCIL2mDAAhCAIgiAI2mPCABCCIAiCIGiPCQNACIIgCIKg\
 PSYMACEIgiAIgvaYMACEIAiCIAhye0v/P3w9Vtatpj2kAAAAAElFTkSuQmCC\
 "
   frames[19] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA7IhJREFUeJztvQm4LFdV9r+r+5x7A4EkgBAIBISAISSAgAwBFDDILIMg8yAQ\
 FZDJgEL+KBBU8skofAgoIPMgo4jMowxhHhOIDAEhBiJ8TJnIved01f9Za++1a+3dVbXXOafOcPu8\
 b55OV1dXd1dX/U7f/a5aa+2qaZrGQRAEQRAEQbtGk+3eAQiCIAiCIGhrhQEgBEEQBEHQLhMGgBAE\
@@ -40395,7 +40377,7 @@ QRC0y4QBIARBEARB0C4TBoAQBEEQBEG7TBgAQhAEQRAE7TJhAAhBEARBELTLhAEgBEEQBEHQLhMG\
 gBAEQRAEQbtMGABCEARBEATtMmEACEEQBEEQ5HaX/n8Ia1uTyt43CwAAAABJRU5ErkJggg==\
 "
   frames[20] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA61hJREFUeJztvQm4LFdV9r+r+5ybQIAEEAKBgBAwhEkGGQIoYBBkkEGQeRCI\
 CshkRCF/lcmBT2b4UFBA5kFGEZlHkXkegsgsxECEjykkkHvP6ar/s9bea9fau4a9zjl1htvnffN0\
 urq6uru66nf67nfVWmtXTdM0DoIgCIIgCNo3mu32DkAQBEEQBEE7KwwAIQiCIAiC9pkwAIQgCIIg\
@@ -41456,7 +41438,7 @@ IAiCoH0mDAAhCIIgCIL2mTAAhCAIgiAI2mfCABCCIAiCIGifCQNACIIgCIKgfSYMACEIgiAIgvaZ\
 MACEIAiCIAhy+0v/P7n/U4PQt2C/AAAAAElFTkSuQmCC\
 "
   frames[21] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6t9JREFUeJztvQm4LFdV9r+r+pybQIAEEAKBgBAwhARkhgAKGAQZZFBEBgGB\
 qIBMRhTyx49JNMoMHwoKyDzIKCLzKEKYxwSRWYiBCB9TgJB7z+mq/7PW3mvX2ruraq97Tp3h9nnf\
 PJ2urq7urq76nb77XbXW2lXbtq2DIAiCIAiC9ozqnd4BCIIgCIIgaHuFASAEQRAEQdAeEwaAEARB\
@@ -42515,7 +42497,7 @@ ACEIgiAIgvaYMACEIAiCIAjaY8IAEIIgCIIgaI8JA0AIgiAIgqA9JgwAIQiCIAiC9pgwAIQgCIIg\
 CHJ7S/8/s0pKBvlboCwAAAAASUVORK5CYII=\
 "
   frames[22] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6n9JREFUeJztvQmcNFdV93+reuZJIEACCGELCAFDSEAW2ZHFIMgiiyCrgEBU\
 QDYjCvmjbC55ZYcXBAVkX2QVkX0VIWHfEkR2IQYivGwBQp5npqv+n3PuPbfOvV1V98xMzTzz9Px+\
 +XS6urq6u7rqO/3c36lzzq3atm0dBEEQBEEQtGdUH+wdgCAIgiAIgnZWGABCEARBEATtMWEACEEQ\
@@ -43572,7 +43554,7 @@ EARBELTHhAEgBEEQBEHQHhMGgBAEQRAEQXtMGABCEARBEATtMWEACEEQBEEQtMeEASAEQRAEQdAe\
 EwaAEARBEARBe0wYAEIQBEEQBLm9pf8f3kkdBwL5SEkAAAAASUVORK5CYII=\
 "
   frames[23] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6NxJREFUeJztvQm4LFdV9r+r+px7AwESiBCmgBAwhAQUkJmPwSDIIIMg8yAQ\
 FZQxopCPv0BQySczfAgoIPNgmERkHkVImAcTiMxCDET4mBIScu85XfV/1tp77Vp7d3XtdfrUOffc\
 Pu+bp9PVVdXV1VW/07feVWutXbVt2zoIgiAIgiBo16g+0DsAQRAEQRAEba9wAQhBEARBELTLhAtA\
@@ -44622,7 +44604,7 @@ EARBELTLhAtACIIgCIKgXSZcAEIQBEEQBO0y4QIQgiAIgiBolwkXgBAEQRAEQbtMuACEIAiCIAhy\
 u0v/P/MaOsfF9/QzAAAAAElFTkSuQmCC\
 "
   frames[24] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6IVJREFUeJztvQm8LFdV9r2r+5ybhEASQAgEAkLAEBKQME+CGAQZZBBkkkEg\
 DiBjQCEfyiSaVyaBFwUFZB5kRmSWQYYwTyaIzEIMRHiZAgm595yu+n5r7b12rb27qvY6feoMt8/z\
 QKerq6qrq6v+p289q9Zau2qapnEQBEEQBEHQntFkp3cAgiAIgiAI2l7hAhCCIAiCIGiPCReAEARB\
@@ -45670,7 +45652,7 @@ QRAEQRC0x4QLQAiCIAiCoD0mXABCEARBEATtMeECEIIgCIIgaI8JF4AQBEEQBEF7TLgAhCAIgiAI\
 giAIgiBojwkXgBAEQRAEQXtMuACEIAiCIAhye0v/P4rQWl+jxxF/AAAAAElFTkSuQmCC\
 "
   frames[25] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6KpJREFUeJztvQm8LFdVNX6q+973AoEkgJAQCAgBQ0hAmUdBBEEGGRQZBQTi\
 ADJGFPLnEwgCUWb4UFBA5kFGEWWeZAjzZAJhRoiBCB+DgYTk3dtV/9/e5+xT+5yuqrNf37r33de9\
 Vn6drqm7q6vW7Vdr1dr7VE3TNA4AAAAAAABYGUwO9A4AAAAAAAAAOwtcAAIAAAAAAKwYcAEIAAAA\
@@ -46719,7 +46701,7 @@ AFgx4AIQAAAAAABgxYALQAAAAAAAgBUDLgABAAAAAABWDLgABAAAAAAAWDHgAhAAAAAAAGDFgAtA\
 AAAAAAAAt1r4/wEBJr5ft0kuDgAAAABJRU5ErkJggg==\
 "
   frames[26] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6YdJREFUeJztvQm8LFdVNX6q+96XhEASQAgEAkLAEBKQQWZkMAgyyCDIpIBA\
 REDGiEI+lMkhn0wCHwoKyDzIjCjzJEKYJxNA5iEGIvyZEhLy3r1d9f/tfc4+tc/pqjr73lt3eN1r\
 5dfpmrq7umrdfrVWrb1P1TRN4wAAAAAAAIClwWS3dwAAAAAAAADYWeACEAAAAAAAYMmAC0AAAAAA\
@@ -47772,7 +47754,7 @@ AAAAAMCSAReAAAAAAAAASwZcAAIAAAAAACwZcAEIAAAAAACwZMAFIAAAAAAAwJIBF4AAAAAAAABu\
 ufD/Az7kATu5iBIHAAAAAElFTkSuQmCC\
 "
   frames[27] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA61FJREFUeJztvQecNEdx/t+ze/e+CiAJMIgkMBJYCIlsMiZYGEwwwWCiQQZk\
 GzBRYIOMbYIxssnww4AN/MnBZIxNTiaIHCWQyckCGUySkND73u3M/1PVXT3VvTPTdXdz4d17Hljt\
 7Ozs7uzM9/btp6aqumqapnEQBEEQBEHQrtFku3cAgiAIgiAI2lphAAhBEARBELTLhAEgBEEQBEHQ\
@@ -48833,7 +48815,7 @@ AEIQBEEQBO0yYQAIQRAEQRC0y4QBIARBEARB0C4TBoAQBEEQBEG7TBgAQhAEQRAE7TJhAAhBEARB\
 EOR2l/5/Gkp9j4uYKt4AAAAASUVORK5CYII=\
 "
   frames[28] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6zFJREFUeJztvQm4LFdV9r+r+5x7M0AGEMIUEEIMIQEFZEYGgyCDDILMMxEB\
 mYwo5I8fEFSizPAhoIDMg8yIMk8ihHlMIDILMRDhA0IgIfee01X/Z6291661d1fVXuecOsPt8755\
 Ol1dXd1dXfU7ffe7aq21q6ZpGgdBEARBEATtGk22ewcgCIIgCIKgrRUGgBAEQRAEQbtMGABCEARB\
@@ -49893,7 +49875,7 @@ CNplwgAQgiAIgiBolwkDQAiCIAiCoF0mDAAhCIIgCIJ2mTAAhCAIgiAI2mXCABCCIAiCIGiXCQNA\
 CIIgCIKgXSYMACEIgiAIgnaZMACEIAiCIAhyu0v/P2gVSC7cErlqAAAAAElFTkSuQmCC\
 "
   frames[29] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA69FJREFUeJztvQm4LFdV9r+r+5x7A4EkgMwEhIAhJICAzMhgkFkGQZlBICIg\
 kwGF/FEZVPhkEviYFBAEBGQUUeZJZJ7nyCwgEOFjMBDIved01f9Za++1a+1dw17nnDrD7fO+eTpd\
 XV3dXV31O333u2qttaumaRoHQRAEQRAE7RvNdnsHIAiCIAiCoJ0VBoAQBEEQBEH7TBgAQhAEQRAE\
@@ -50956,7 +50938,7 @@ CEEQBEEQtM+EASAEQRAEQdA+EwaAEARBEARB+0wYAEIQBEEQBO0zYQAIQRAEQRC0z4QBIARBEARB\
 EARBEATtM2EACEEQBEEQ5PaX/n+NDN/dtpY/aQAAAABJRU5ErkJggg==\
 "
   frames[30] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6lZJREFUeJztvQm4LFdV9r+r+5x7AwESQAgEAkLAAAkoIDMyGAQZZBCUQQaB\
 iIBMRhTyR2Vw4JNJ4ANBBUFAQEYRZZ5ESJhkDCKzEAMRPqYAIfee01X/Z6291661dw17nXPqDLfP\
 ++bpdHV1dXd11e/03e+qtdaumqZpHARBEARBELRvNNvtHYAgCIIgCIJ2VhgAQhAEQRAE7TNhAAhB\
@@ -52013,7 +51995,7 @@ QRAEQdA+EwaAEARBEARB+0wYAEIQBEEQBO0zYQAIQRAEQRDk9pf+f0T7Aq4erUmWAAAAAElFTkSu\
 QmCC\
 "
   frames[31] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6ttJREFUeJztvQmcNFdV93+re+Z5AgESQAgEAkLAEBKQRXZkMQiyyCLIKiAQ\
 FZDNiEL+qCwueWWHFwQFZF9kFVH2TQTCvgaRXYiBCC9bIJDnmemq/+ece8+tc28t98xMzczz9Px+\
 +XS6urq6u7rqO/3c36lzzq2apmkcBEEQBEEQtGc02+0dgCAIgiAIgnZWGABCEARBEATtMWEACEEQ\
@@ -53072,7 +53054,7 @@ QRC0x4QBIARBEARB0B4TBoAQBEEQBEF7TBgAQhAEQRAE7TFhAAhBEARBELTHhAEgBEEQBEGQ21v6\
 /wEEO8Tyrrm4lwAAAABJRU5ErkJggg==\
 "
   frames[32] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6YtJREFUeJztvQm4LFdV9r+r+5x7QwJJIEIgEBAChpCAgjIjEIMggwyCMigg\
 EBWQyYBC/igQVPLJJPAxOIAgICCjiDJPIiRMMgaQWYiBCB+DgYTce05X/Z+19l671t5dVXudPnWG\
 2+d983S6urq6u7rqd/rud9Vaa1dN0zQOgiAIgiAI2jOa7PQOQBAEQRAEQdsrDAAhCIIgCIL2mDAA\
@@ -54125,7 +54107,7 @@ mDAAhCAIgiAI2mPCABCCIAiCIGiPCQNACIIgCIKgPSYMACEIgiAIgvaYMACEIAiCIAjaY8IAEIIg\
 CIIgyO0t/f9pRI0NqeTRywAAAABJRU5ErkJggg==\
 "
   frames[33] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6TZJREFUeJztvQm4LFdV9r+7+px7A4EkECFMASFgCAkoIDMyGAQZZBBkkkEg\
 IiiTEYX8USCo5JNJ4ENAAUFmGUWUeRIhYR4DyDzEQISPwUBC7j2nq/7PWnuvXWvvrqq9zjl1htv9\
 vnk6XV1VXV1d9Tt961211tqTpmkaB0EQBEEQBC2Nqt3eAQiCIAiCIGhnhQtACIIgCIKgJRMuACEI\
@@ -55176,7 +55158,7 @@ AIQgCIIgCFoy4QIQgiAIgiBoyYQLQAiCIAiCoCUTLgAhCIIgCIKWTLgAhCAIgiAIWjLhAhCCIAiC\
 IGjJhAtACIIgCIKgJRMuACEIgiAIgpZMuACEIAiCIAhyy6X/HzCOEgSJ14WqAAAAAElFTkSuQmCC\
 "
   frames[34] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6VtJREFUeJztvQmcNFdV93+reuZ5AgESiBAIBISAISQgIDsIIgiyyCIoiyyC\
 UQFZAwr5o7KI5pUdXhB9BUFAQFYRZd9kSdhkSxDZhRiIIFuAkOeZ6ar/55x7z61zb1fVPTNTM888\
 Pb8fdLq6qrq6uuo7/dTv1DnnVm3btg6CIAiCIAjaM6oP9Q5AEARBEARBOytcAEIQBEEQBO0x4QIQ\
@@ -56228,7 +56210,7 @@ EIIgCIIgaI8JF4AQBEEQBEF7TLgAhCAIgiAI2mPCBSAEQRAEQdAeEy4AIQiCIAiC9phwAQhBEARB\
 ELTHhAtACIIgCIIgt7f0/wPM18M/MUnmtgAAAABJRU5ErkJggg==\
 "
   frames[35] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6W9JREFUeJztvQmcLFdVP36re+a9QIAEIiQEApKAISSggOwIYhBkkUVQFmWP\
 CMgaUYgoEFSibAI/WVQQBARkFVH2TZaETdYAsgsxEOHPYiCQ92a66v85595z69zbVXXPzNTMm+n+\
 fvPpdG3dXV31nX71/db3nFs1TdM4AAAAAAAAYGkwOdQ7AAAAAAAAAOwscAEIAAAAAACwZMAFIAAA\
@@ -57280,7 +57262,7 @@ AAEAAAAAAJYMuAAEAAAAAABYMuACEAAAAAAAYMmAC0AAAAAAAIAlAy4AAQAAAAAAlgy4AAQAAAAA\
 AFgy4AIQAAAAAABgyYALQAAAAAAAgCUDLgABAAAAAADccuH/B/VJTLmUXt2sAAAAAElFTkSuQmCC\
 "
   frames[36] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6qdJREFUeJztvQm8LFdVNX6q+973AoEMIAQCASFgCAkoIDMyGAwyyCAogwIC\
 EQGZjCjkjzI55JNJ4ANBBUFAQEYRZZ5ESJhkDCDzEAMRPqaEhLx3b1f9f3ufs0/tc7qqzr731h1e\
 91r5dbq6urq7umrdfmetWnufqmmaxgEAAAAAAABLg8lu7wAAAAAAAACws8AAEAAAAAAAYMmAASAA\
@@ -58338,7 +58320,7 @@ wAAQAAAAAABgyYABIAAAAAAAwJIBA0AAAAAAAIAlAwaAAAAAAAAASwYMAAEAAAAAAJYMGAACAAAA\
 AAC45cL/D6Rf7RFXSaTZAAAAAElFTkSuQmCC\
 "
   frames[37] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA7G9JREFUeJztvQmcNFdV/n+re+Z9A4EkECFsAUnAEBJWZUcWgyCLLIKyCRGI\
 CshmQCGisojkJ5vAn8UFBAEB2RFl32RJ2GQNRPbNQATZAgnJO9NV/885955b596uqntmpmZ5u58H\
 Ol1dXd1dXfWdfus595xzq6ZpGgdBEARBEAQtjSa7vQMQBEEQBEHQzgoXgBAEQRAEQUsmXABCEARB\
@@ -59404,7 +59386,7 @@ XABCEARBEAQtmXABCEEQBEEQtGTCBSAEQRAEQdCSCReAEARBEARBSyZcAEIQBEEQBC2ZcAEIQRAE\
 QRDklkv/P9/2lUoDTZ9UAAAAAElFTkSuQmCC\
 "
   frames[38] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA7AhJREFUeJztnQmcNFdV9m91z8wbEkhCIoQtIAQMIQEFZUcWgyCLLIKyKHtE\
 QDYjSvKhQFCJsgl8LC4gCAjIjij7JkLCJmsgsgsxEOGDQCAh7zvTVd/vnHvPrXNvV9U9M1OzvD3P\
 A52urq7urq76T7/3OXXOuVXTNI2DIAiCIAiC9owmO70DEARBEARB0PYKA0AIgiAIgqA9JgwAIQiC\
@@ -60468,7 +60450,7 @@ YQAIQRAEQRC0x4QBIARBEARB0B4TBoAQBEEQBEF7TBgAQhAEQRAE7TFhAAhBEARBELTHhAEgBEEQ\
 BEHQHhMGgBAEQRAEQW5v6f8DAmmJMLo5cQcAAAAASUVORK5CYII=\
 "
   frames[39] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA68JJREFUeJztvQecLFdx7396ZvdegUABWRJJYBBYCIlsMiZYGEwwwWAyyIBs\
 AyZZxgY9/gaEgx7RwCP5AQaTTTTGJidjEDkLY7JBFsjogYSEhO7dne7/p+qcOl3nTHef2t3ecGd/\
 PxhNT0/PTE/3d+f2r05VnappmsZBEARBEARBu0aT7d4BCIIgCIIgaGuFC0AIgiAIgqBdJlwAQhAE\
@@ -61531,7 +61513,7 @@ giAIgiBolwkXgBAEQRAEQbtMuACEIAiCIAjaZcIFIARBEARB0C4TLgAhCIIgCIJ2mXABCEEQBEEQ\
 5HaX/n+5EXgZpPRoHQAAAABJRU5ErkJggg==\
 "
   frames[40] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6nlJREFUeJztvQm4LFdV9r+r+5ybQIAEIoQpIAQMIYAyjzIIggwyCDLJIBAV\
 kMmIQv74AcEhH6OACCggyCyjiDLPQhhlShCZhRiI8AEhhJB7z+mq/7PW3mvX2ruGve45dYbb533z\
 dLq6urq7uup3+u531VprV03TNA6CIAiCIAjaM5rt9A5AEARBEARB2ysMACEIgiAIgvaYMACEIAiC\
@@ -62588,7 +62570,7 @@ YQAIQRAEQRC0x4QBIARBEARB0B4TBoAQBEEQBEF7TBgAQhAEQRAE7TFhAAhBEARBELTHhAEgBEEQ\
 BEHQHhMGgBAEQRAEQW5v6f8HIuYegrWjiAMAAAAASUVORK5CYII=\
 "
   frames[41] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6tZJREFUeJztvQm4LFdV9r+r+5x7AwESiBCmBCFgCAGUeZRBEGSQQZB5EIgK\
 ymREIR9/gaCSj3kQAQVkHgyTiDJPIiTMUwKRWYiBCB9TSELuPaer/s9ae69da+8a9rr31D3n3D7v\
 m6fTVdXV1dVVv9O33lVrrV01TdM4CIIgCIIgaMdottU7AEEQBEEQBG2ucAEIQRAEQRC0w4QLQAiC\
@@ -63647,7 +63629,7 @@ LgAhCIIgCIJ2mHABCEEQBEEQtMOEC0AIgiAIgqAdJlwAQhAEQRAE7TDhAhCCIAiCIMjtLP3/lYZ7\
 AikVnuQAAAAASUVORK5CYII=\
 "
   frames[42] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6bRJREFUeJztvQm4LFdV/r2r+px7AwGSECFMCULAEAIo8yiDQZBBBkEmGQQi\
 gjIZUciDAkElf0YBEVBAkFlGEWWeREiYpwSQWYiBCB8EQhJy7zld9T1r7b12rb27qva659Q999w+\
 75un01XV1dXVVb/Tt95Va61dtW3bOgiCIAiCIGjHqD7QOwBBEARBEARtrXABCEEQBEEQtMOEC0AI\
@@ -64701,7 +64683,7 @@ CIKgHSZcAEIQBEEQBO0w4QIQgiAIgiBohwkXgBAEQRAEQTtMuACEIAiCIAhyO0v/P155oS5GYEH5\
 AAAAAElFTkSuQmCC\
 "
   frames[43] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6ABJREFUeJztvQm4LFdV9r+r+pybQIAEIoQpIAQMIYAyjwoIggwyCDLJIBAV\
 kMmIQh7+AsEhH6OACPgBgswyiijzJEIYZUoQmYUYiPAxGALk3nO66v+stffatfbu6trr3rPvuef2\
 ed88na6uqq6urvqdvvWuWmvtpu/73kEQBEEQBEG7Ru2h3gEIgiAIgiBoe4ULQAiCIAiCoF0mXABC\
@@ -65747,7 +65729,7 @@ IAjaZcIFIARBEARB0C4TLgAhCIIgCIJ2mXABCEEQBEEQtMuEC0AIgiAIgqBdJlwAQhAEQRAE7TLh\
 AhCCIAiCIMjtLv3/vCQN7JysmGAAAAAASUVORK5CYII=\
 "
   frames[44] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgCAYAAAA10dzkAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAA6M5JREFUeJztnQm8LFdV7nd1n3NvIEACEcIUEAKGEEDmWQZBkEEGQSYZBKKC\
 MkYU8kOBoJLHKCACPkCQWUYRZZ6FMMqUADILEYjwGAxJSO45XfV+a+29dq29u7r2uufse+653d8H\
 na6uqq6urvqfvvWtWmvtpuu6zkEQBEEQBEEro8nB3gEIgiAIgiBoZ4ULQAiCIAiCoBUTLgAhCIIg\
@@ -66801,7 +66783,7 @@ AABJRU5ErkJggg==\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        animc4cb031f19324829a112333b5da3abec = new Animation(frames, img_id, slider_id, 200.0,
+        anime1c58f7b8aca4bbcacb21a2979f83879 = new Animation(frames, img_id, slider_id, 200.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -66819,34 +66801,25 @@ AABJRU5ErkJggg==\
 <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">Orthographic</span><span class="p">(</span><span class="n">central_latitude</span><span class="o">=</span><span class="mi">45</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">coastlines</span><span class="p">()</span>
 <span class="n">mesh</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">transform</span><span class="o">=</span><span class="n">ccrs</span><span class="o">.</span><span class="n">PlateCarree</span><span class="p">())</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">.05</span><span class="p">);</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">mesh</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">'horizontal'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">.05</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
-<div class="output_area docutils container">
+<div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[7]</span><span class="ansi-green-fg">, line 2</span>
-<span class="ansi-green-fg">      1</span> fig = plt.figure(figsize=(<span class="ansi-green-fg">11</span>, <span class="ansi-green-fg">8.5</span>))
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">2</span> ax = plt.subplot(<span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">1</span>, <span class="ansi-green-fg">1</span>, projection=ccrs.Orthographic(central_latitude=<span class="ansi-green-fg">45</span>))
-<span class="ansi-green-fg">      3</span> ax.coastlines()
-<span class="ansi-green-fg">      4</span> mesh = ax.pcolormesh(lon, lat, data[<span class="ansi-green-fg">0</span>], transform=ccrs.PlateCarree())
-<span class="ansi-green-fg">      5</span> plt.colorbar(mesh, orientation=<span class="ansi-yellow-fg">&#39;horizontal&#39;</span>, pad=<span class="ansi-green-fg">.05</span>);
-
-<span class="ansi-red-fg">NameError</span>: name &#39;ccrs&#39; is not defined
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\cartopy\io\__init__.py:263: DownloadWarning: Downloading: https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_coastline.zip
+  warnings.warn(f&#39;Downloading: {url}&#39;, DownloadWarning)
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<div class="highlight"><pre>
-&lt;Figure size 1100x850 with 0 Axes&gt;
-</pre></div></div>
+<img alt="../../_images/notebooks_part0_python_intro_06b_matplotlib_animation_13_1.png" src="../../_images/notebooks_part0_python_intro_06b_matplotlib_animation_13_1.png" />
+</div>
 </div>
 </section>
 </section>
@@ -66893,7 +66866,7 @@ AABJRU5ErkJggg==\
 
   <div role="contentinfo">
     <p>&#169; Copyright 2022-2026, USGS Python for Hydrology instructors.
-      <span class="lastupdated">Last updated on Aug 12, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

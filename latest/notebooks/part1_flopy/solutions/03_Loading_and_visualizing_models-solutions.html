@@ -164,7 +164,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># make an output folder</span>
-<span class="n">output_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;03-output&#39;</span><span class="p">)</span>
+<span class="n">output_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'03-output'</span><span class="p">)</span>
 <span class="n">output_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -181,9 +181,9 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%capture</span>
-<span class="n">sim_ws</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;../data/pleasant-lake/&#39;</span><span class="p">)</span>
-<span class="n">sim</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">MFSimulation</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;pleasant&#39;</span><span class="p">,</span> <span class="n">sim_ws</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">sim_ws</span><span class="p">),</span> <span class="n">exe_name</span><span class="o">=</span><span class="s1">&#39;mf6&#39;</span><span class="p">,</span>
-                                  <span class="c1">#load_only=[&#39;dis&#39;]</span>
+<span class="n">sim_ws</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'../data/pleasant-lake/'</span><span class="p">)</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">mf6</span><span class="o">.</span><span class="n">MFSimulation</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'pleasant'</span><span class="p">,</span> <span class="n">sim_ws</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">sim_ws</span><span class="p">),</span> <span class="n">exe_name</span><span class="o">=</span><span class="s1">'mf6'</span><span class="p">,</span>
+                                  <span class="c1">#load_only=['dis']</span>
                          <span class="p">)</span>
 <span class="n">sim</span><span class="o">.</span><span class="n">model_names</span>
 </pre></div>
@@ -193,7 +193,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">get_model</span><span class="p">(</span><span class="s1">&#39;pleasant&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">get_model</span><span class="p">(</span><span class="s1">'pleasant'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -288,12 +288,12 @@ xll:552400.0; yll:387200.0; rotation:0.0; units:meters; lenuni:2
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotMapView</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;WEL&quot;</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;LAK&quot;</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;SFR&quot;</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;CHD&quot;</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> easting, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> northing, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"WEL"</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"LAK"</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"SFR"</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"CHD"</span><span class="p">,</span> <span class="n">plotAll</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> easting, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> northing, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 <br/></pre></div>
 </div>
 </div>
@@ -321,8 +321,8 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotMapView</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">top</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">dis</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">array</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> easting, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> northing, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> easting, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1"> northing, </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -354,6 +354,15 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
 </pre></div>
 </div>
 </div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\discretization\structuredgrid.py:859: DeprecationWarning: geo_dataframe has been deprecated, use to_geodataframe() instead
+  warnings.warn(
+</pre></div></div>
+</div>
 <div class="nboutput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
@@ -381,12 +390,14 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <th>node</th>
       <th>row</th>
       <th>col</th>
+      <th>active</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
       <td>POLYGON ((552400 393600, 552400 393500, 552500...</td>
+      <td>1</td>
       <td>1</td>
       <td>1</td>
       <td>1</td>
@@ -397,6 +408,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>2</td>
       <td>1</td>
       <td>2</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>2</th>
@@ -404,6 +416,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>3</td>
       <td>1</td>
       <td>3</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>3</th>
@@ -411,6 +424,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4</td>
       <td>1</td>
       <td>4</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>4</th>
@@ -418,9 +432,11 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>5</td>
       <td>1</td>
       <td>5</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>...</th>
+      <td>...</td>
       <td>...</td>
       <td>...</td>
       <td>...</td>
@@ -432,6 +448,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4348</td>
       <td>64</td>
       <td>64</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>4348</th>
@@ -439,6 +456,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4349</td>
       <td>64</td>
       <td>65</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>4349</th>
@@ -446,6 +464,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4350</td>
       <td>64</td>
       <td>66</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>4350</th>
@@ -453,6 +472,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4351</td>
       <td>64</td>
       <td>67</td>
+      <td>1</td>
     </tr>
     <tr>
       <th>4351</th>
@@ -460,10 +480,11 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
       <td>4352</td>
       <td>64</td>
       <td>68</td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
-<p>4352 rows × 4 columns</p>
+<p>4352 rows × 5 columns</p>
 </div></div>
 </div>
 </section>
@@ -473,7 +494,7 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">modelgrid_gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;pleasant_grid.shp&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">modelgrid_gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'pleasant_grid.shp'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -491,12 +512,12 @@ Text(0, 0.5, &#39;Meters northing, NAD83 / Wisconsin Transverse Mercator&#39;)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;row&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"row"</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">()</span>
-<span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;LAK&quot;</span><span class="p">)</span>
-<span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;SFR&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"LAK"</span><span class="p">)</span>
+<span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"SFR"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -527,12 +548,12 @@ Text(0, 0.5, &#39;Elevation, in Meters&#39;)
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">xs_line</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">552400</span><span class="p">,</span> <span class="mi">393000</span><span class="p">),</span> <span class="p">(</span><span class="mi">552400</span> <span class="o">+</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">393000</span> <span class="o">-</span> <span class="mi">4000</span><span class="p">)]</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-                                 <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;line&quot;</span><span class="p">:</span> <span class="n">xs_line</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+                                 <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"line"</span><span class="p">:</span> <span class="n">xs_line</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
                                  <span class="n">geographic_coords</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
 <span class="n">pc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">npf</span><span class="o">.</span><span class="n">k</span><span class="o">.</span><span class="n">array</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Hydraulic Conductivity, in m/day&#39;</span><span class="p">);</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Hydraulic Conductivity, in m/day'</span><span class="p">);</span>
 <br/></pre></div>
 </div>
 </div>
@@ -556,13 +577,13 @@ Text(0, 0.5, &#39;Elevation, in Meters&#39;)
 
 <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">cla</span><span class="p">()</span>
-    <span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;row&quot;</span><span class="p">:</span> <span class="n">i</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"row"</span><span class="p">:</span> <span class="n">i</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
     <span class="n">lc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">()</span>
-    <span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;LAK&quot;</span><span class="p">)</span>
-    <span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">&quot;SFR&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;row: </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"LAK"</span><span class="p">)</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">plot_bc</span><span class="p">(</span><span class="s2">"SFR"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"row: </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="k">return</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.animation</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">animation</span>
@@ -763,42 +784,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_imgd2400786547e4864b7f1f638bb1b8996">
+  <img id="_anim_imga32bc41700db4ec5b14a3de5966bdc80">
   <div class="anim-controls">
-    <input id="_anim_sliderd2400786547e4864b7f1f638bb1b8996" type="range" class="anim-slider"
+    <input id="_anim_slidera32bc41700db4ec5b14a3de5966bdc80" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="animd2400786547e4864b7f1f638bb1b8996.set_frame(parseInt(this.value));">
+           oninput="anima32bc41700db4ec5b14a3de5966bdc80.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="animd2400786547e4864b7f1f638bb1b8996.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="anima32bc41700db4ec5b14a3de5966bdc80.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="animd2400786547e4864b7f1f638bb1b8996.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="anima32bc41700db4ec5b14a3de5966bdc80.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="animd2400786547e4864b7f1f638bb1b8996.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="anima32bc41700db4ec5b14a3de5966bdc80.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="animd2400786547e4864b7f1f638bb1b8996.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="anima32bc41700db4ec5b14a3de5966bdc80.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="animd2400786547e4864b7f1f638bb1b8996.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="anima32bc41700db4ec5b14a3de5966bdc80.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="animd2400786547e4864b7f1f638bb1b8996.play_animation()">
+      <button title="Play" aria-label="Play" onclick="anima32bc41700db4ec5b14a3de5966bdc80.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="animd2400786547e4864b7f1f638bb1b8996.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="anima32bc41700db4ec5b14a3de5966bdc80.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="animd2400786547e4864b7f1f638bb1b8996.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="anima32bc41700db4ec5b14a3de5966bdc80.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="animd2400786547e4864b7f1f638bb1b8996.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="anima32bc41700db4ec5b14a3de5966bdc80.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selectd2400786547e4864b7f1f638bb1b8996"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selecta32bc41700db4ec5b14a3de5966bdc80"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_d2400786547e4864b7f1f638bb1b8996"
+      <input type="radio" name="state" value="once" id="_anim_radio1_a32bc41700db4ec5b14a3de5966bdc80"
              >
-      <label for="_anim_radio1_d2400786547e4864b7f1f638bb1b8996">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_d2400786547e4864b7f1f638bb1b8996"
+      <label for="_anim_radio1_a32bc41700db4ec5b14a3de5966bdc80">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_a32bc41700db4ec5b14a3de5966bdc80"
              checked>
-      <label for="_anim_radio2_d2400786547e4864b7f1f638bb1b8996">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_d2400786547e4864b7f1f638bb1b8996"
+      <label for="_anim_radio2_a32bc41700db4ec5b14a3de5966bdc80">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_a32bc41700db4ec5b14a3de5966bdc80"
              >
-      <label for="_anim_radio3_d2400786547e4864b7f1f638bb1b8996">Reflect</label>
+      <label for="_anim_radio3_a32bc41700db4ec5b14a3de5966bdc80">Reflect</label>
     </form>
   </div>
 </div>
@@ -808,13 +829,13 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_imgd2400786547e4864b7f1f638bb1b8996";
-    var slider_id = "_anim_sliderd2400786547e4864b7f1f638bb1b8996";
-    var loop_select_id = "_anim_loop_selectd2400786547e4864b7f1f638bb1b8996";
+    var img_id = "_anim_imga32bc41700db4ec5b14a3de5966bdc80";
+    var slider_id = "_anim_slidera32bc41700db4ec5b14a3de5966bdc80";
+    var loop_select_id = "_anim_loop_selecta32bc41700db4ec5b14a3de5966bdc80";
     var frames = new Array(64);
 
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWqNJREFUeJzt3QeYVNX9N/BDEZBeRAEhShMs2BHUKKBijT1qFIm9JGLjj0k0\
 JraoGJNXo8SW2AgaUSNGjV1RJGrsovzVIGIBQaqAIE32fc59n9mXpbk7szB7534+zzPuzp1zZw4z\
 19mZ7/zmd2qVlZWVBQAAAAAAUqd2sScAAAAAAEB+BLwAAAAAACkl4AUAAAAASCkBLwAAAABASgl4\
@@ -1225,7 +1246,7 @@ AAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFIC\
 XgAAAACAlBLwAgAAAACEdPq/m5iWhbXou38AAAAASUVORK5CYII=\
 "
   frames[1] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWYlJREFUeJzt3QeYVOXZP/6HIiC9iCJCBBRBBRuioFHAXmKPGkViL4nYCJpX\
 Y6xRSUz+GiW2xEbQiBo1amIXRaLGLsirBhELAkoTEKTp/q/n/K6Zl6Xo7szA7Nnz+VzXYXbOPOfs\
 YWb2zO537rmfOhUVFRUBAAAAAIDUqVvuAwAAAAAAoDACXgAAAACAlBLwAgAAAACklIAXAAAAACCl\
@@ -1631,7 +1652,7 @@ Al4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAA\
 UkrACwAAAACQUgJeAAAAAICQTv8/Skun3cmYW7oAAAAASUVORK5CYII=\
 "
   frames[2] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWn1JREFUeJzt3QeYVOXZP/6HIr0jKgivVMGCHQGNAvYSe9QoEntJxEbQRGOs\
 UTEmr0aJLbEGjagBo8auKBI1dlFfNYhYEFCagCgIuv/rOf9r9sdSdHdmYPbM+Xyu6zg7Z54zc5gZ\
 z85+5z73U6eioqIiAAAAAACQOnVLvQMAAAAAAORHwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAX\
@@ -2041,7 +2062,7 @@ XeH279vvVT2vP7Tdyva/Oq8hAAClJ+AFAIDlxF7APXv29LwAAFDrCXgBAAAAAFJKD14AAAAAgJQS\
 UgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAIZ3+Pwj41S/grQN8AAAAAElFTkSuQmCC\
 "
   frames[3] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWjdJREFUeJzt3QeYVOXZP/6HIiC9iCJCpIhgwY6ARgF7iT1qLMReErERNK9G\
 Y4uKMflplNgSG0EjatSoiS2KIlETO2rUIGIBQaqAIAi4/+s573/mZWHR3ZmB2bPn87mu4+ycec7M\
 YeY4O/ud+9xPvYqKiooAAAAAAEDq1C/3DgAAAAAAUBgBLwAAAABASgl4AQAAAABSSsALAAAAAJBS\
@@ -2450,7 +2471,7 @@ AJBSAl4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEA\
 AAAAUkrACwAAAACQUgJeAAAAAICQTv8f1qWmjX7wPkcAAAAASUVORK5CYII=\
 "
   frames[4] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWUdJREFUeJzt3QeYVOX5P+6XIr0jighRQAQV7ChoFCxYY1eMIrGXRGwETTQm\
 tqgYzV+jxJbYCBpBIkZNLMSGRI1d1KhBxYKCVAVBUGD+13t+1+yXhQV3ZxZmz577vq7j7px5z8xh\
 5jiz85nnPG+dXC6XCwAAAAAApE7dUu8AAAAAAACFEfACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXg\
@@ -2855,7 +2876,7 @@ FwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICU\
 EvACAAAAAIR0+v8BM+Wu2BeABiUAAAAASUVORK5CYII=\
 "
   frames[5] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWiJJREFUeJzt3QecVNXdP/5Dkd4RC0KUJliwoyBRsGCNvcVC7CURG0ETjYkt\
 Ksbkp1FiS6xBI2rUqIkFKxI1dlEfNYhYEJCqIAiK7v91zvOffViau7MLs3fv+/16jbNz59zZw8w4\
 s/OZ7/2eemVlZWUBAAAAAIDMqV/qCQAAAAAAUBwBLwAAAABARgl4AQAAAAAySsALAAAAAJBRAl4A\
@@ -3264,7 +3285,7 @@ FwAAAAAgowS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJeAEAAAAAMkrACwAAAACQUQJeAAAAAICQ\
 Tf8fywOT8V/SmqkAAAAASUVORK5CYII=\
 "
   frames[6] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWqNJREFUeJzt3QeYVOXZP/6HIiC9iAUhCohgwYYoahTsLfaIsRB7ScRGMIlG\
 Y4uKMflplNgSa9CIGjVqbFiRqInYUF8LIhYQpCpIFd3/9Zz3P/OysODuzLCzZ8/nc13H2TnznJnD\
 zDjlO/e5nwYVFRUVAQAAAACA1GlY7h0AAAAAAKAwAl4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8\
@@ -3675,7 +3696,7 @@ AAAApJSAFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJe\
 AAAAAICUEvACAAAAAIR0+v8A1pqD2dl2GnAAAAAASUVORK5CYII=\
 "
   frames[7] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWilJREFUeJzt3Qm8XPP9P/53FkkksgsSSQlC7GsISmLfai9qSe20FVtKW6ot\
 2qLV/iiprbU2VFAUrX1ppKr2Wr5oEEtIyEYikY37f3zO9z/3m5uFe2duMvfc83w+HsfcOfM5c09m\
 xpk7r3mf96dFTU1NTQAAAAAAkDstq70DAAAAAACUR8ALAAAAAJBTAl4AAAAAgJwS8AIAAAAA5JSA\
@@ -4084,7 +4105,7 @@ AAAAgJwS8AIAAAAA5JSAFwAAAAAgpwS8AAAAAAA5JeAFAAAAAMgpAS8AAAAAQE4JeAEAAAAAckrA\
 CwAAAAAQ+fT/AZBcpUq1/kiiAAAAAElFTkSuQmCC\
 "
   frames[8] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAW4tJREFUeJzt3QecVNXdP/5Dkd4RC0KUJliwI6BRwF5ijxgLsZdEbARNNBpb\
 VIzJT6PGlliDRtCIURMLKopEjWIDfdQgYkFBliaI0nT/r3Of/+zD0tydGZi9e9/v1+s6O3fOnT07\
 M95dPvOd76lTXl5eHgAAAAAASJ26pZ4AAAAAAAD5EfACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXg\
@@ -4499,7 +4520,7 @@ JeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAA\
 IKUEvAAAAAAAKSXgBQAAAAAI6fT/AXu2CTI8nEnxAAAAAElFTkSuQmCC\
 "
   frames[9] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAWwRJREFUeJzt3QecVNXdP/5DEZBexIIQRUGwYEdAo4DdGHvU2GIvidgImmhM\
 bLHF5KdRYkusQSNo1KiJBRVFokaxgT5qEFFEQaqAKE33/zrn+c8+LM3d2YXZu/f9fr2us3Pn3NnD\
 zHh39zPf+Z56ZWVlZQEAAAAAgMypX+oJAAAAAABQHAEvAAAAAEBGCXgBAAAAADJKwAsAAAAAkFEC\
@@ -4912,7 +4933,7 @@ AAAAZJSAFwAAAAAgowS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJeAEAAAAAMkrACwAAAAAQsun/\
 A9r39asPRbuOAAAAAElFTkSuQmCC\
 "
   frames[10] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXJtJREFUeJzt3QeYVOXZP+CXIr0jCghRBARU7AhoFLCX2KPGQuwliqIEk8/E\
 xJJYEpO/RoktsQaNWMAWu6JI1MQOGjWoWFCRpSMIUvZ/vee7Zj+W5u7MwOzZc9/XdZydM++ZOcyM\
 Z3d+85znrVNeXl4eAAAAAABInbql3gEAAAAAAPIj4AUAAAAASCkBLwAAAABASgl4AQAAAABSSsAL\
@@ -5332,7 +5353,7 @@ AAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAX\
 AAAAACCk0/8Hln1ArL2RaY4AAAAASUVORK5CYII=\
 "
   frames[11] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXKRJREFUeJzt3QeYVOXZP+CXIlW6KCBEQBBQsSOgUcBeYkGjxkLsJYqNYBKN\
 iSVRSUz+GiW2RFGDRixg1NgVRaImdtBPDSoWEGTpCNL3f73nu2Y/lqK7MwuzZ899X9cwO2feM3t2\
 5nB29jfPed5apaWlpQEAAAAAgNSpXewNAAAAAAAgPwJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUE\
@@ -5752,7 +5773,7 @@ AAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAXAAAAACClBLwAAAAAACkl4AUAAAAASCkB\
 LwAAAABASgl4AQAAAABCOv1/eoZekZY9KI4AAAAASUVORK5CYII=\
 "
   frames[12] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXUZJREFUeJzt3QecVOW9P/6HIiC9iAJCpArYG4IaBVSssaBRY4u9XMVGMInG\
 xJKoJJqfXiW2RFGDRixg1NgVRaImdtCrBhULCtKLKNX9v55z/7OXpe7ODMyePe/36zXOzpnnnDnM\
 jLOzn/M936dWWVlZWQAAAAAAIHVql3oHAAAAAADIj4AXAAAAACClBLwAAAAAACkl4AUAAAAASCkB\
@@ -6175,7 +6196,7 @@ AABASgl4AQAAAABSSsALAAAAAJBSAl4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8AAAAAAApJeAF\
 AAAAAAjp9P8Bup7LR0gRX38AAAAASUVORK5CYII=\
 "
   frames[13] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXNxJREFUeJzt3QecVNXdP/5DERCkiwJCpArYGwoaBewlFjRqbLGXKDaiSUxM\
 LIlKYvLTR4ktUdSgETVg1NgVg0RN7CixoGIBQZaOIH3/r3Of/+zD0tydGZi9e9/v12uYnTvnzp6d\
 GWZnP/O931OnvLy8PAAAAAAAkDp1Sz0BAAAAAADyI+AFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrA\
@@ -6596,7 +6617,7 @@ AAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAX\
 AAAAACClBLwAAAAAACGd/j86CJh7Z9XSHAAAAABJRU5ErkJggg==\
 "
   frames[14] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXPxJREFUeJzt3QeYVOXZP/6HIiC9iAJCBAUFFawIaBSwG2NBo8ZC7CWKjah5\
 NSa2qBiTv0aJLbEGjagBo8YaRZGoidhQXwsqFhCkF0H6/q/nvNfsj6W5OzMwe/Z8Ptd1mJ0zzzlz\
 dmaYmf3OPfdTq6ysrCwAAAAAAJA6tUt9AAAAAAAA5EfACwAAAACQUgJeAAAAAICUEvACAAAAAKSU\
@@ -7018,7 +7039,7 @@ AAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAAAQ0un/B1f6icXZwmBu\
 AAAAAElFTkSuQmCC\
 "
   frames[15] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXUJJREFUeJzt3QeYVNX5P/BDERCkiwJCFAXBgh0BjQL2ErtibLGXKDaiSTQm\
 tthiEo0SW6KoQaOoYNTYUFEkahQbaiyIWECRXkRpuv/n3N8z+2epuzPDzt69n8/zDLNz59yZszPD\
 zOx33nlPnbKysrIAAAAAAEDq1C31BAAAAAAAyI+AFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8A\
@@ -7441,7 +7462,7 @@ pQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAA\
 AIR0+n+jwVkVc6ZWQQAAAABJRU5ErkJggg==\
 "
   frames[16] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXc9JREFUeJzt3QeYVOXZP/6HIiCINFFBiFTBXlHQKKBijQWNGlvsJYqNaBKN\
 iS0qxuSnrxJboqhBIxYwauyKQaMmdtTXgooFBVk6gjTZ//Wc/GdelubuzMDs2fP5XNdhds48Z+bs\
 zGF293vuuZ96lZWVlQEAAAAAgNSpX+4dAAAAAACgMAJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUE\
@@ -7866,7 +7887,7 @@ IKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAA\
 AACklIAXAAAAACClBLwAAAAAACkl4AUAAAAACOn0/wFWzpFmFucrawAAAABJRU5ErkJggg==\
 "
   frames[17] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXG5JREFUeJzt3QeYVOXZP/6HIiC9iAJCpIhgwY6ARgG7MfYoUTT2EsVGNHk1\
 JraoJCY/jRJboqhBI2rAqLGhokgssaO+alCxoCC9CFLd//Wc/GdflgXdnRmYPXs+n+s6zs6Z58wc\
 Zo6zs9+5z/3UKSsrKwsAAAAAAKRO3VLvAAAAAAAA+RHwAgAAAACklIAXAAAAACClBLwAAAAAACkl\
@@ -8285,7 +8306,7 @@ gBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACA\
 lBLwAgAAAACklIAXAAAAACCk0/8Hc2qP4JQiVqAAAAAASUVORK5CYII=\
 "
   frames[18] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXXpJREFUeJzt3QeYVOXZP+CXIiC9iAKCUgUV7AhoFLCX2BVji71EsRFNPo2J\
 JVExmr9GiS1R1KARCxg1NlQUiZrYQaMGFQsK0osgff/Xe75r9mNp7s4OzJ49931dk9k5856Zw8zJ\
 2fV3nvO8NUpKSkoCAAAAAACpU7PYGwAAAAAAQH4EvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgB\
@@ -8709,7 +8730,7 @@ gBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACA\
 kE7/HzN0q4hbW43LAAAAAElFTkSuQmCC\
 "
   frames[19] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXKBJREFUeJzt3QeYVOXZP/6HIiC9iApCpIhgxYaiRgF7iQWNEguxlyg2okk0\
 JraoGJNXXyW2RFGDRixg1NgVRaImdtSoQUURBelFlOr+r+e8/5kfS9HdmYHZs+fzua5xds48Z/bs\
 zPHs8j33uZ86FRUVFQEAAAAAgNSpW+4NAAAAAACgMAJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUE\
@@ -9129,7 +9150,7 @@ pQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAA\
 AKSUgBcAAAAAIKTT/wdJ2NxJiUPMuQAAAABJRU5ErkJggg==\
 "
   frames[20] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXXZJREFUeJzt3QeYVOXZP+CXIiBIFxWEKE1AxY6CRgG7MfaIscVeotiIJtGY\
 WBKVxOSvnxJboqhBI2jAFhtRFIm9okYNIBZEpBdRqvu/3vNds98uzd2Zgdmz576v6zg7Z94ze5gZ\
 z+7+znOet05ZWVlZAAAAAAAgdeqWegcAAAAAAMiPgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEv\
@@ -9553,7 +9574,7 @@ AABASgl4AQAAAABSSsALAAAAAJBSAl4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8AAAAAAAhnf4/\
 ttAyazyQ1iQAAAAASUVORK5CYII=\
 "
   frames[21] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAW/9JREFUeJzt3Qm8nOPdP/5vFkkksktJJCUIoXZSQUliV7UXj632pRVbSluq\
 tbRIq/3xkIfSWhsqKC1aWy0NVa09KBoRS5DKJomQRDj/13U//zlPTjbnzEwyuc/9fr9eY87cc91z\
 rsyM+5zzme/9vVrU1dXVBQAAAAAAudOy1hMAAAAAAKA8Al4AAAAAgJwS8AIAAAAA5JSAFwAAAAAg\
@@ -9970,7 +9991,7 @@ ADkl4AUAAAAAyCkBLwAAAABATgl4AQAAAABySsALAAAAAJBTAl4AAAAAgJwS8AIAAAAA5JSAFwAA\
 AAAgpwS8AAAAAAA5JeAFAAAAAIh8+v8AI/wSRekySngAAAAASUVORK5CYII=\
 "
   frames[22] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAW8ZJREFUeJzt3Qm8XfO5P/4ngyQSmaUkkhISQs2kEkoSs6q54ppqHm7FlNJe\
 qjX0Iq32xy2X0hpvqKDSopSUtKGqNSdcNIghSEUSSYRMnP/ru+5/n+Zk4Jx9drLPOuv9fr2Wffba\
 37XPyt7LPud81rOeb4uampqaAAAAAAAgd1pWewcAAAAAACiPgBcAAAAAIKcEvAAAAAAAOSXgBQAA\
@@ -10386,7 +10407,7 @@ AJBTAl4AAAAAgJwS8AIAAAAA5JSAFwAAAAAgpwS8AAAAAAA5JeAFAAAAAMgpAS8AAAAAQE4JeAEA\
 AAAAckrACwAAAACQUwJeAAAAAIDIp/8PwRLj9IzkzPoAAAAASUVORK5CYII=\
 "
   frames[23] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXQJJREFUeJzt3QeYVOXZP+CXjvQiKghRmmCvCGgUsBtjjxpb7CWKjaj5NCaW\
 RCXR/PVTYksUNWhEjRg1NqIoEkusgEQNKhYUZCkCgvT9X+/JNfuxNHdnBmbPnvu+ruPsnHnP7GHm\
 eHb3N8953jrl5eXlAQAAAACA1Klb6h0AAAAAACA/Al4AAAAAgJQS8AIAAAAApJSAFwAAAAAgpQS8\
@@ -10808,7 +10829,7 @@ QEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAIZ3+P5jJ\
 /+E7khqGAAAAAElFTkSuQmCC\
 "
   frames[24] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXHVJREFUeJzt3QeYVNX9P/5DEZBeREUhSlNsYEPBBtgNsbdYsLcoNqLJV2Ns\
 iUqi+WuU2BJr0IgaNWrsiiJREzvoVw0qFppUBVEQcP/POd9n9sfS3J1dmL17X6/nuezOnXNnz84M\
 s7vv+dzPqVdWVlYWAAAAAADInPqlngAAAAAAAMUR8AIAAAAAZJSAFwAAAAAgowS8AAAAAAAZJeAF\
@@ -11227,7 +11248,7 @@ AQAAAAAySsALAAAAAJBRAl4AAAAAgIwS8AIAAAAAZJSAFwAAAAAgowS8AAAAAAAZJeAFAAAAAMgo\
 AS8AAAAAQEYJeAEAAAAAMkrACwAAAAAQsun/B3jYHtcH3pVhAAAAAElFTkSuQmCC\
 "
   frames[25] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXLVJREFUeJzt3QeYVNXdP/BDEZBeRAXhVZqAvSFgA1QsMRasscVeotiIJtGY\
 WBIVo3k1SmyJogaNqFGjxq4oEkvsqLGgYkFBqoAgff/Puf9n9mUpujszMHvnfj7PM+7OnXPvnJ25\
 Drvf+c3v1KmoqKgIAAAAAACkTt1STwAAAAAAgPwIeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvAC\
@@ -11647,7 +11668,7 @@ AAAAACkl4AUAAAAASCkBLwAAAABASgl4AQAAAABSSsALAAAAAJBSAl4AAAAAgJQS8AIAAAAApJSA\
 FwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEin/we8eCgE3aI/WgAAAABJRU5ErkJggg==\
 "
   frames[26] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXblJREFUeJzt3QecFPX9P/4PHelFVBCiNEEFOwI2QMUSY0GjxkLsJREb0SQa\
 E1tUjOavXyW2RFGDRtSoUWONomjUxApo1CBiQUGqgCD9/o/P5LH342je7S7szc3z+Xisdzv7mdm5\
 3XHveM173p9aZWVlZQEAAAAAgNSpXeodAAAAAAAgPwJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUE\
@@ -12072,7 +12093,7 @@ AAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXg\
 BQAAAAAI6fT/AzYP1RrwMPlJAAAAAElFTkSuQmCC\
 "
   frames[27] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXQRJREFUeJzt3QmUFNXZP+DLIiD7IioIUTYBd0UENAq4G+OCRo2icV8ScSOa\
 RGPcErdo/holbomiBo0oAaPGXVE0auIu+qnBXRRkFRBkn/+59Z2ej2EGnOlu6Kmp5zmn7OnqWzU1\
 3W0x8+u33luvrKysLAAAAAAAkDr1S30AAAAAAADkR8ALAAAAAJBSAl4AAAAAgJQS8AIAAAAApJSA\
@@ -12494,7 +12515,7 @@ AACAlBLwAgAAAACklIAXAAAAACClBLwAAAAAACkl4AUAAAAASCkBLwAAAABASgl4AQAAAABCOv1/\
 WRsXuJvv+1EAAAAASUVORK5CYII=\
 "
   frames[28] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXtJJREFUeJzt3QecVNXdP/5DEZBeRAUhShNUFBVR0ChgN8beYu8lio1oEo2J\
 JbFF/emjxJYoatCIGjBq7IqiURM7atQAYkEh0gQE6ft/nfv8Zx+W5u7MwOyd+36/XuPs3Dn37tmZ\
 cXb5zPd+T52KioqKAAAAAABA6tQt9QQAAAAAAMiPgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEv\
@@ -12924,7 +12945,7 @@ pJSAFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAA\
 AICQTv8flKAC7aZFbHoAAAAASUVORK5CYII=\
 "
   frames[29] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYMpJREFUeJzt3QeYVNXdP/BDERCkiwpCFGQFLGBDQKOA3Rh71NhiL1FsRJNo\
 NKLGFuOrrxKNJooaNKIGjL1jIWpiBfWvBhELKrIUAVGq+3/OzTP7sjR3Z4advXs/n+cZZ+fOuXcP\
 M+Ps7nd+93caVFRUVAQAAAAAAFKnYaknAAAAAABAfgS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJ\
@@ -13363,7 +13384,7 @@ lBLwAgAAAACklIAXAAAAACClBLwAAAAAACkl4AUAAAAASCkBLwAAAABASgl4AQAAAABCOv1/N00S\
 DM4THyoAAAAASUVORK5CYII=\
 "
   frames[30] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYBZJREFUeJzt3QmcVWX9P/CHRUAQ2SQFIUUhcV9R1BRwN3NPzS33JcWNtLIs\
 l3Ip86+/JE1LUUMTNSg1d8Ut01xBTQ0QFxRkFRBl0/m/nqfXnWZYZ+69cOfMeb9fr+ude+5zzhzu\
 Pd6Z+Zzv+T5NqqqqqgIAAAAAAJnTtNI7AAAAAABAcQS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJ\
@@ -13799,7 +13820,7 @@ JeAFAAAAAMgoAS8AAAAAQEYJeAEAAAAAMkrACwAAAACQUQJeAAAAAICQTf8fqlIvZXLj26QAAAAA\
 SUVORK5CYII=\
 "
   frames[31] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXbpJREFUeJzt3QeYVNX9P/5DERCkiwhCBAHBgtgQ0ChgL7FHjS32EsVG1MTE\
 xJLYYvzrV4lGE0UNGlEjRo29olETKyhRA4gFBVmKgCh9/8+5eWZ+LEV3ZwZm797X63nG2blz7uxh\
 5jq7+57P/Zx6lZWVlQEAAAAAgNSpX+4JAAAAAABQGAEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFIC\
@@ -14224,7 +14245,7 @@ AAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJK\
 wAsAAAAAENLp/wfR9NS7jitiTgAAAABJRU5ErkJggg==\
 "
   frames[32] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXlJJREFUeJzt3QeYVOW9P/AfRUCQLlEQoigoGrsSUaOA3Rh71GuLvSRiI5ob\
 jYklsSTGv97I1WhivWhEjSRqNGoUW4yJFdCrBhELCpEmIIpY9v+8J8/sZWnuzizMnj2fz/OMs3Pm\
 PbMvM8fZ3e/8zu9tUVNTUxMAAAAAAOROy2pPAAAAAACA8gh4AQAAAABySsALAAAAAJBTAl4AAAAA\
@@ -14652,7 +14673,7 @@ AABATgl4AQAAAABySsALAAAAAJBTAl4AAAAAgJwS8AIAAAAA5JSAFwAAAAAg8un/A7wY9mtsCZ5I\
 AAAAAElFTkSuQmCC\
 "
   frames[33] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXaxJREFUeJzt3Qm8VHX9P/43i4AgskkKQopCoimuJGgKuJu5p37dcl9K3Ej9\
 fi3LpVzK/Ok3+WparqGJmpSalqbkklm5AfpVA8QFhWQTEGVR7//xOf3nfrls3jtzYTj3PJ+Px3Hu\
 nPmcM4eZcebe13nP+9OspqamJgAAAAAAyJ3m1T4AAAAAAADKI+AFAAAAAMgpAS8AAAAAQE4JeAEA\
@@ -15077,7 +15098,7 @@ UwJeAAAAAICcEvACAAAAAOSUgBcAAAAAIKcEvAAAAAAAOSXgBQAAAADIKQEvAAAAAEDk0/8HYhrB\
 2tFlEygAAAAASUVORK5CYII=\
 "
   frames[34] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXoBJREFUeJzt3QecVNXdP/5DkSpdVBCiICgWsCCCFbAbY48aC7GXKDaiSTQm\
 lsQW418fJRpNFDVoRA0YNXZFkaiJFZBHDSAWEKQKiNL3/zo3v9mHpe7ODMzeve/36zXOzp1z7x5m\
 xtndz3zv99QqKysrCwAAAAAApE7tUk8AAAAAAID8CHgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLw\
@@ -15506,7 +15527,7 @@ IKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAEI6/f9sOwt/FXvvOAAAAABJRU5ErkJg\
 gg==\
 "
   frames[35] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX3dJREFUeJzt3Qm8XOP9P/Ani4REdkEiKSEh9jUVlCR2VftWW+1LiS3Fr1Rr\
 aW1VpSilJWiooImidmIrWmuCoknEEpJmlUTIgvt/PU9fc/+52dw7M7lzzz3v9+s15s6Z55w5mTlm\
 7v3M93yfJlVVVVUBAAAAAIDMaVrpHQAAAAAAoDgCXgAAAACAjBLwAgAAAABklIAXAAAAACCjBLwA\
@@ -15939,7 +15960,7 @@ AAAySsALAAAAAJBRAl4AAAAAgIwS8AIAAAAAZJSAFwAAAAAgowS8AAAAAAAZJeAFAAAAAAjZ9P8A\
 jhF6OFVpiVMAAAAASUVORK5CYII=\
 "
   frames[36] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYHNJREFUeJzt3QecVNXdP/5DkSpdoiBEUQhoBCsRNArYjbFHjS32koiNqHlM\
 TCyJLcafPsqj0URRHzSiBhI11igRjTGxAho1gFhQiDQBUYq6/9c5+c8+LM3dmYHZu/f9fr2G2blz\
 7szdmbt3l8/9zvc0qqqqqgoAAAAAAGRO40pvAAAAAAAAxRHwAgAAAABklIAXAAAAACCjBLwAAAAA\
@@ -16376,7 +16397,7 @@ ACCjBLwAAAAAABkl4AUAAAAAyCgBLwAAAABARgl4AQAAAAAySsALAAAAAJBRAl4AAAAAgIwS8AIA\
 AAAAZJSAFwAAAAAgowS8AAAAAAAhm/4/Hq1Ne4eeZ6QAAAAASUVORK5CYII=\
 "
   frames[37] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX2NJREFUeJzt3QecVNXdP/5DkSrSJApCFAFFI1gARY0CdmPsUWOLvSRiI5on\
 JiaWxBbjTx81Gk2sQSNqwKiJLYqiURM7aNQAVhRCFRCl6f5f5+Q/+7A0d2cGZu/e9/v1Gmfnzrmz\
 d2eud9nP/d7vaVRVVVUVAAAAAADInMaV3gAAAAAAAIoj4AUAAAAAyCgBLwAAAABARgl4AQAAAAAy\
@@ -16808,7 +16829,7 @@ FwAAAAAgowS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJeAEAAAAAMkrACwAAAACQUQJeAAAAAICM\
 EvACAAAAAGSUgBcAAAAAIKMEvAAAAAAAGSXgBQAAAAAI2fT/AQ8qTiSGVHs8AAAAAElFTkSuQmCC\
 "
   frames[38] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX7lJREFUeJzt3QecVNXdP/5DERCkiwqCioBgASuKGgXsxlhijS32EsVG1Ccm\
 JpbEFuNPn2g0mliDRtSAUaNGYwkaY2IFNGoAsaAQqoAoRd3/65z8Zx+W5u7MwOzd+36/XsPs3Dl3\
 9u7M5c7uZ773expVVVVVBQAAAAAAMqdxpTcAAAAAAIDiCHgBAAAAADJKwAsAAAAAkFECXgAAAACA\
@@ -17242,7 +17263,7 @@ AAAAkFECXgAAAACAjBLwAgAAAABklIAXAAAAACCjBLwAAAAAABkl4AUAAAAAyCgBLwAAAABARgl4\
 AQAAAABCNv1/eXCBRrIOhMIAAAAASUVORK5CYII=\
 "
   frames[39] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYDBJREFUeJzt3QeYVNX5P/BDERCk20CIICDYsKKoUUBji7FHjS32koiNaBIT\
 E0tii/GnfzUaTaxBI2owsXcMEjWJDdCoAcSCQqgCohR1/885eWbD0tydGZi9ez+f5xlm5865s3dn\
 LrM73/ve9zSqqqqqCgAAAAAAZE7jSm8AAAAAAADFEfACAAAAAGSUgBcAAAAAIKMEvAAAAAAAGSXg\
@@ -17678,7 +17699,7 @@ MkrACwAAAACQUQJeAAAAAICMEvACAAAAAGSUgBcAAAAAIKMEvAAAAAAAGSXgBQAAAADIKAEvAAAA\
 AEBGCXgBAAAAAEI2/X/LBS+z9Rme6gAAAABJRU5ErkJggg==\
 "
   frames[40] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYD5JREFUeJzt3QecFPX9P/4PRUCQLioIX0VBsWFFQaOA3Rh71FiIvURRlGgS\
 jYklscX40yixJdagsQWNGruiSNTECmjUAGKhSRUQBQHv//jM97/35ah3uwtzc/N8Ph7r3s5+Zm/c\
 HebuXvOe96deRUVFRQAAAAAAIHPqp70BAAAAAAAUR8ALAAAAAJBRAl4AAAAAgIwS8AIAAAAAZJSA\
@@ -18114,7 +18135,7 @@ AAAAAICMEvACAAAAAGSUgBcAAAAAIKMEvAAAAAAAGSXgBQAAAADIKAEvAAAAAEBGCXgBAAAAADJK\
 wAsAAAAAkFECXgAAAACAjBLwAgAAAACEbPr/ACEa2VQ8BU15AAAAAElFTkSuQmCC\
 "
   frames[41] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXxRJREFUeJzt3QecFPX9P/4PRUB6ERWECAKCDQsiWAG7MfaosRB7iWIjaqIx\
 sSS2GH8aJRpNFDVoRA0YNXZFkaiJFdCvGkAsKEgvgvT7Pz6T/144it7tLuzNzfP5eCx3O/uZvbnd\
 Ye7uNe95f2qVlZWVBQAAAAAAUqd2qTcAAAAAAID8CHgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLw\
@@ -18545,7 +18566,7 @@ pJSAFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAA\
 AICUEvACAAAAAIR0+v8ASRViNJqamPUAAAAASUVORK5CYII=\
 "
   frames[42] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX0NJREFUeJzt3QeYVOXZP/6HIii9iApCFAHBBjYEbIDdGHuLBXuLYiOaRGNs\
 iSVRfxolGk2sQSNqwKixK4rEEjvqqwYQCwhSBQTp+7+e8/5nX5YF2Z0ZmD17Pp/rGnbnzHNmzs4M\
 Z3e+5z73U6esrKwsAAAAAACQOnVLvQEAAAAAAORHwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAX\
@@ -18977,7 +18998,7 @@ JeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAA\
 IKTT/wdCmqxS7VbcGwAAAABJRU5ErkJggg==\
 "
   frames[43] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXidJREFUeJzt3QecVNXdP/5DERCkiwpCFAHBXlHQKNg1xh41FmIvUWxETTQm\
 lsQWk58+ajSaWING1KhRY40NiSV2kKgBxIJCqAqiFHH/r3Oe/+zDUndnRmbv3vf79Rp25865s3dn\
 Lnd3P/d7v6dRVVVVVQAAAAAAIHMaV3oDAAAAAAAojoAXAAAAACCjBLwAAAAAABkl4AUAAAAAyCgB\
@@ -19404,7 +19425,7 @@ jBLwAgAAAABklIAXAAAAACCjBLwAAAAAABkl4AUAAAAAyCgBLwAAAABARgl4AQAAAAAySsALAAAA\
 ABCy6f8DY8jmu31qHMMAAAAASUVORK5CYII=\
 "
   frames[44] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXmNJREFUeJzt3QecFPX9P/4PRUCQLioKUQQELFgRsAEqlhh71FiIvUSxETVf\
 jYklscXkp1Gi0cQaNKJGjBp7RWKJHfSrBhALLVQBQRDx/o/P5L/35Sh6t7swNzfP5+Mx3u3sZ3aH\
 3XXu7jXveX/qVVRUVAQAAAAAADKnfto7AAAAAABAcQS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJ\
@@ -19832,7 +19853,7 @@ AAAAGSXgBQAAAADIKAEvAAAAAEBGCXgBAAAAADJKwAsAAAAAkFECXgAAAACAjBLwAgAAAABklIAX\
 AAAAACBk0/8HrRxxhI77xMkAAAAASUVORK5CYII=\
 "
   frames[45] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXvJJREFUeJzt3QeYVNX5P/BDERCki4pCFAEBRawoVsBujL3FQuwlio1oEo2J\
 JbHFJBo1Gk2sQSNqxKixVySWWAGNBRALCKEqCNJk/8+5/2f2x1Jkd2bg7t37+TzPMDt3zp05OzM7\
 u3znve+pV1FRUREAAAAAAMic+mlPAAAAAACA4gh4AQAAAAAySsALAAAAAJBRAl4AAAAAgIwS8AIA\
@@ -20263,7 +20284,7 @@ kFECXgAAAACAjBLwAgAAAABklIAXAAAAACCjBLwAAAAAACGb/h/L0nl0BMFZQwAAAABJRU5ErkJg\
 gg==\
 "
   frames[46] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXrdJREFUeJzt3QeYVOXZP/6HIiBIFxWFKAKCDQuiWAG7MfaosRB7iWIjmkRj\
 YklUjPrTKLEl1qCxRY0aG1YkllgpvmoAsYAQqoAoTfd/Pef9z74sRXZnBs6ePZ/PdR1n58xzZs7O\
 HGfY79znfupVVFRUBAAAAAAAMqd+2jsAAAAAAEBxBLwAAAAAABkl4AUAAAAAyCgBLwAAAABARgl4\
@@ -20692,7 +20713,7 @@ AAAAAICMEvACAAAAAGSUgBcAAAAAIKMEvAAAAAAAGSXgBQAAAADIKAEvAAAAAEBGCXgBAAAAADJK\
 wAsAAAAAkFECXgAAAACAjBLwAgAAAABklIAXAAAAACBk0/8HIhf+9PyJU7kAAAAASUVORK5CYII=\
 "
   frames[47] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXkpJREFUeJzt/QeYVOXdP/7fFAFBuqggRBEQLIANQY0CdmPsUWMh9pKIjWgS\
 jYklUTHGr0aNRhNr0IgaNOpjr0gssYL4qAGsIEgVEKW6/+s+v//sw1Jkd2bg7Nnzel3XYXfO3OfM\
 mZnD7O57PvO561VUVFQEAAAAAAAyp37aBwAAAAAAQHEEvAAAAAAAGSXgBQAAAADIKAEvAAAAAEBG\
@@ -21120,7 +21141,7 @@ AAAAMkrACwAAAACQUQJeAAAAAICMEvACAAAAAGSUgBcAAAAAIGTT/w/NJ/g3ARQGbgAAAABJRU5E\
 rkJggg==\
 "
   frames[48] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX3dJREFUeJzt3QeYVOXZP/6HIiBIt4GgIiKgWBFFjQJ2Y+wttthLFBtR82pM\
 LImKUX8aNbbEGjS2gFFjr0gssVIMGsAKQqQJiNJ0/9dz3v/sy1J3ZwbOnj2fz3UdZ+fMc2YOM8cz\
 u9+5537qVVRUVAQAAAAAADKnfto7AAAAAABAcQS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJeAEA\
@@ -21553,7 +21574,7 @@ AABklIAXAAAAACCjBLwAAAAAABkl4AUAAAAAyCgBLwAAAABARgl4AQAAAAAySsALAAAAABCy6f8D\
 iWKIYy+7fGEAAAAASUVORK5CYII=\
 "
   frames[49] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYFBJREFUeJzt3QeYVOW9P/CXIiBIBxWECCICimJDAaOA3Rh71NhiL1exETXR\
 mFgSlUS9GiUaTRQ1aGxBo8YaGxJLrKBeNICI0qQXQZru/3nP/c9elro7MzB79nw+z3OcnTPvmTnM\
 jLM73/M7v7dWWVlZWQAAAAAAIHVql3oHAAAAAADIj4AXAAAAACClBLwAAAAAACkl4AUAAAAASCkB\
@@ -21990,7 +22011,7 @@ UgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAAAI6fT/AEWMF7d7GL0hAAAA\
 AElFTkSuQmCC\
 "
   frames[50] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYKJJREFUeJzt3QecVNXdP/5DERCkW0AhioCADRuCGil2YlTsscVeotiIJjEx\
 sSQqicmjUaLRRFGDxhassVckqLGDPqiAWGhSBQTp+3+d+/vPPix1d2Zg9u59v1+vcXbunDtzmBln\
 dz7zvd9Tq6ysrCwAAAAAAJA6tUs9AQAAAAAA8iPgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsA\
@@ -22428,7 +22449,7 @@ pQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAA\
 AKSUgBcAAAAAIKTT/wdCB5Rwj68E3gAAAABJRU5ErkJggg==\
 "
   frames[51] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXxBJREFUeJzt3QeYVNX9P/5DEZBeRAEhCIiAYhdBjAL2EnuLLfYSxUY0iYmJ\
 JVExxmjUaDRR1KARCxg1Yi9ILLGjBhGwgiBVQJAi7v859/ef/bI0d2cGZu/e1+t5xtm5c+7MYWac\
 2X3P535OrbKysrIAAAAAAEDq1C71BAAAAAAAyI+AFwAAAAAgpQS8AAAAAAApJeAFAAAAAEgpAS8A\
@@ -22859,7 +22880,7 @@ CwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBK\
 CXgBAAAAAEI6/X95lnwtRdUAKwAAAABJRU5ErkJggg==\
 "
   frames[52] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXs5JREFUeJzt3QeYVNXdP/BDEZBeRAHhVUQEFMUSBDUK2A1RiTW22EsUG9Ek\
 GhNLomI0f40ajSaKGjSiBowae0Vib6AGFRALCKEKCFLd/3Pu+8y+LHV3ZmD27v18nucyO3fOnTk7\
 M8zufuc3v1OrrKysLAAAAAAAkDq1Sz0BAAAAAADyI+AFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrA\
@@ -23289,7 +23310,7 @@ AAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAENLp\
 /wOca+NKxXChmQAAAABJRU5ErkJggg==\
 "
   frames[53] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXsJJREFUeJzt3QeYVNX9P/5DERCkiwJCEAFBxS6KGAXsxthbbLGXKDaiJhoT\
 S6JijNGo0WiiqEEjasCoEXtBYq+gQQREBYRQBQRpuv/n3N9/9svS3J0ZmL17X6/nue7OnXPvnJ0Z\
 Z5f3fOZzapWVlZUFAAAAAABSp3apJwAAAAAAQH4EvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgB\
@@ -23719,7 +23740,7 @@ IKUEvAAAAAAAKSXgBQAAAABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAENLp/wNCXgBbIJ9M/QAA\
 AABJRU5ErkJggg==\
 "
   frames[54] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAX99JREFUeJzt3QeYVNX9P/5DERCkiwJCEAFBRbGhiFFAxRJjb7EQe4liI5pE\
 Y2JJVIwxGjUaTaxBI2rAqLErisQSO2oQAREFIYAgIEjf/3Pu7z/7ZSm6OzMwe/e+Xs9z3Z075945\
 OzPOLu/5zOfUKisrKwsAAAAAAKRO7VJPAAAAAACA/Ah4AQAAAABSSsALAAAAAJBSAl4AAAAAgJQS\
@@ -24154,7 +24175,7 @@ QEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKTT/wfpFtgwmMi+ugAA\
 AABJRU5ErkJggg==\
 "
   frames[55] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAXopJREFUeJzt3QeYVNX5P/BDERCkiwJCFAEBFbEEQY0CdmPsLbbYSxQb0SQm\
 JpZExajRqNFoYg0aW8SosaGiSOwNxKACIkoLVUGQ6v6fc3/P7H+XorszA7N37+fzPNfduXPuzNmZ\
 cdj9znvfU6esrKwsAAAAAACQOnVLPQEAAAAAAPIj4AUAAAAASCkBLwAAAABASgl4AQAAAABSSsAL\
@@ -24583,7 +24604,7 @@ AEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAXAAAAACCk0/8DSy22UykALi8A\
 AAAASUVORK5CYII=\
 "
   frames[56] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYLVJREFUeJzt3QeYVOX5P+6X3qSLAkIUBQEFsaGoUcBujD1qLMReErGhJtGY\
 WBIV0zRqNJooatCIGjRq7IpRYjRWEIMIiiII0osgILj/6z3f/+xvl6K7MwOzZ899X9dhds68Z+bs\
 zGF29zPPed46ZWVlZQEAAAAAgNSpW+odAAAAAAAgPwJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUE\
@@ -25021,7 +25042,7 @@ AABIKQEvAAAAAEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAXAAAAACClBLwA\
 AAAAACkl4AUAAAAASCkBLwAAAABASgl4AQAAAABCOv1/kXR1gfWGiWcAAAAASUVORK5CYII=\
 "
   frames[57] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYKhJREFUeJzt3Qe4VNW5P+BFkXLoYAEFFQEBFRUFRY0CdmNijZpYYi+J2Ije\
 G42JJVcl7epVo9Eba9DYgka91igGiRW7XiSACIKgNAXp4Pk/a+c/53JonrNnYNhnv+/zbOfMzFoz\
 i5lxDvzmm2/Vq6ysrAwAAAAAAGRO/XIvAAAAAACAdAS8AAAAAAAZJeAFAAAAAMgoAS8AAAAAQEYJ\
@@ -25459,7 +25480,7 @@ vAAAAAAAGSXgBQAAAADIKAEvAAAAAEBGCXgBAAAAADJKwAsAAAAAkFECXgAAAACAjBLwAgAAAABk\
 lIAXAAAAACCjBLwAAAAAACGb/h/6hCz6+3CZSgAAAABJRU5ErkJggg==\
 "
   frames[58] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYqtJREFUeJzt3Qe4VOWdP/CXIlWkiYKCiICAgkpT1CjFHhN7WVvsJREb0d1o\
 TCyJJZtkdSPR6MYaNLaAUTcajWKUNUaxgS4SQIoghC5IFb3/5z37zP1zad4pMPfc8/k8z3HunHnP\
 zMvMcS585ze/t05FRUVFAAAAAAAgdeqWewIAAAAAABRGwAsAAAAAkFICXgAAAACAlBLwAgAAAACk\
@@ -25906,7 +25927,7 @@ pQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAA\
 AKSUgBcAAAAAIKUEvAAAAAAAIZ3+Hz/3omBePWG0AAAAAElFTkSuQmCC\
 "
   frames[59] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYmRJREFUeJzt3Qm8lGXdP/6LRTZFNklAUBFRVBABUcQU0NyyXDNzIfelxI20\
 0iyXUinr0ZQ0LdfQ3AJTU9MUQzJXVNAHDRRkEeKwCbKj5/+67t9/zsNh88wCw33u9/v1GufMPdc1\
 czEzDpzPfOd71amsrKwMAAAAAACkTt1yLwAAAAAAgMIIeAEAAAAAUkrACwAAAACQUgJeAAAAAICU\
@@ -26352,7 +26373,7 @@ AEBKCXgBAAAAAFJKwAsAAAAAkFICXgAAAACAlBLwAgAAAACklIAXAAAAACClBLwAAAAAACkl4AUA\
 AAAACOn0/wGdJBpDhHSorwAAAABJRU5ErkJggg==\
 "
   frames[60] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYhtJREFUeJzt3QecVOW9P/6H4iIoSpEICkEEFBVUEBQxCtiNiTVqLMReEtdG\
 9CYaE0tiSfvpjUSjN9agETWQqNcaxaAxJnbQiwYQVBBk6UgV3f/rOfc/e1nqToHZs+f9fr0Os3Pm\
 eWbOzgyzu5/5zvdpVF1dXR0AAAAAAEidxuU+AAAAAAAACiPgBQAAAABIKQEvAAAAAEBKCXgBAAAA\
@@ -26797,7 +26818,7 @@ AACQUgJeAAAAAICUEvACAAAAAKSUgBcAAAAAIKUEvAAAAAAAKSXgBQAAAAAI6fT/AeFIcLZxo2GW\
 AAAAAElFTkSuQmCC\
 "
   frames[61] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYMNJREFUeJzt3QeYVNXdP/BDEQREmiggRFFQMKCioqhRwG6MPWosxF4SsRF9\
 E42JJbGk/fWNRGMSRQ0aKyRq7IpBY0xUFNAXDSCIKIRepCP7f859n5mXpehOgdm79/N5nuvs3Dn3\
 7mFmnN39zm9+p15VVVVVAAAAAAAgdepXegIAAAAAABRHwAsAAAAAkFICXgAAAACAlBLwAgAAAACk\
@@ -27236,7 +27257,7 @@ ACkl4AUAAAAASCkBLwAAAABASgl4AQAAAABSSsALAAAAAJBSAl4AAAAAgJBO/x/J7lVZ0FC05gAA\
 AABJRU5ErkJggg==\
 "
   frames[62] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYNNJREFUeJzt3QmUVNW5P+zNDI3MooAQRUDBiIqKogYBZ2OiolHjQJw1iTgR\
 vYnGxCFxyvDpVaLRxPGPRtRAol7HKAa9RqOigF40gDIKkRlkFOxv7XNX9aUZu6sKqk+f51mrrK5T\
 +1Rtqo5F86v3vLtOeXl5eQAAAAAAIHXqlnoCAAAAAADkR8ALAAAAAJBSAl4AAAAAgJQS8AIAAAAA\
@@ -27675,7 +27696,7 @@ pQS8AAAAAAApJeAFAAAAAEgpAS8AAAAAQEoJeAEAAAAAUkrACwAAAACQUgJeAAAAAICUEvACAAAA\
 AIR0+v8BtAQ9pWPrW5oAAAAASUVORK5CYII=\
 "
   frames[63] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAH0CAYAAACHNkWHAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
-bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAP\
+bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAP\
 YQAAD2EBqD+naQAAYRZJREFUeJzt3QmUVNW5P+zNIKMog0RAUFtAwYCKgoJGAWdjoqJR4xRnTSJO\
 RJOrMXFInDJ8epVoNHG8aEQNJOp1jJKA15ioqIAXDaCIKERmkBnsb+3zX1WXZuyuKqg+fZ5nrZPq\
 OrXPqd1VlaL91VvvrldZWVkZAAAAAABInfrlngAAAAAAAIUR8AIAAAAApJSAFwAAAAAgpQS8AAAA\
@@ -28119,7 +28140,7 @@ AAAAQEoJeAEAAAAAQjr9/5vk8Ofjf2m3AAAAAElFTkSuQmCC\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        animd2400786547e4864b7f1f638bb1b8996 = new Animation(frames, img_id, slider_id, 200.0,
+        anima32bc41700db4ec5b14a3de5966bdc80 = new Animation(frames, img_id, slider_id, 200.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -28140,9 +28161,9 @@ AAAAQEoJeAEAAAAAQjr9/5vk8Ofjf2m3AAAAAElFTkSuQmCC\
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rch_inches</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">rcha</span><span class="o">.</span><span class="n">recharge</span><span class="o">.</span><span class="n">array</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">*</span> <span class="mf">30.4</span> <span class="o">/</span> <span class="mf">.3048</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rch_inches</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">rch_inches</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;C1&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Average recharge, in monthly inches&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Model stress period&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">rch_inches</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">c</span><span class="o">=</span><span class="s1">'C1'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average recharge, in monthly inches"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Model stress period"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -28176,7 +28197,7 @@ Text(0.5, 0, &#39;Model stress period&#39;)
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dfs</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">kper</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">wel</span><span class="o">.</span><span class="n">stress_period_data</span><span class="o">.</span><span class="n">get_dataframe</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">df</span><span class="p">[</span><span class="s1">&#39;per&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kper</span>
+    <span class="n">df</span><span class="p">[</span><span class="s1">'per'</span><span class="p">]</span> <span class="o">=</span> <span class="n">kper</span>
     <span class="n">dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dfs</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -28269,10 +28290,10 @@ Text(0.5, 0, &#39;Model stress period&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;per&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Total pumpage by Stress period&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;$m^3$/day&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Model stress period&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'per'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()[</span><span class="s1">'q'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Total pumpage by Stress period'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'$m^3$/day'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Model stress period'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -28297,8 +28318,8 @@ Text(0.5, 0, &#39;Model stress period&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;boundname&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">&#39;pleasant_2-13-2&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">&#39;per&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$m^3$/day&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'boundname'</span><span class="p">)</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">'pleasant_2-13-2'</span><span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'per'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'$m^3$/day'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -28328,7 +28349,7 @@ Text(0, 0.5, &#39;$m^3$/day&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rates</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;boundname&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">&#39;pleasant_2-13-2&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rates</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'boundname'</span><span class="p">)</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="s1">'pleasant_2-13-2'</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
 <span class="n">rates</span>
 </pre></div>
 </div>
@@ -28449,7 +28470,7 @@ Text(0, 0.5, &#39;$m^3$/day&#39;)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">calendar</span>
-<span class="n">rates</span><span class="p">[</span><span class="s1">&#39;days&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="mi">2012</span><span class="p">,</span><span class="n">m</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">rates</span><span class="p">[</span><span class="s1">&#39;per&#39;</span><span class="p">]]</span>
+<span class="n">rates</span><span class="p">[</span><span class="s1">'days'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="mi">2012</span><span class="p">,</span><span class="n">m</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">rates</span><span class="p">[</span><span class="s1">'per'</span><span class="p">]]</span>
 </pre></div>
 </div>
 </div>
@@ -28585,8 +28606,8 @@ Text(0, 0.5, &#39;$m^3$/day&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rates</span><span class="p">[</span><span class="s1">&#39;gallons&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="s1">&#39;q&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">rates</span><span class="p">[</span><span class="s1">&#39;days&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">264.172</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">rates</span><span class="p">[</span><span class="s1">&#39;gallons&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rates</span><span class="p">[</span><span class="s1">'gallons'</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates</span><span class="p">[</span><span class="s1">'q'</span><span class="p">]</span> <span class="o">*</span> <span class="n">rates</span><span class="p">[</span><span class="s1">'days'</span><span class="p">]</span> <span class="o">*</span> <span class="mf">264.172</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rates</span><span class="p">[</span><span class="s1">'gallons'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -28611,12 +28632,12 @@ Text(0, 0.5, &#39;$m^3$/day&#39;)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-FloPy is using the following executable to run the model: ../../../../../../../../../.local/bin/mf6
+FloPy is using the following executable to run the model: C:\Users\runneradmin\.local\bin\mf6.exe
                                    MODFLOW 6
                 U.S. GEOLOGICAL SURVEY MODULAR HYDROLOGIC MODEL
-                            VERSION 6.7.0 02/05/2026
+                            VERSION 6.8.2 10/30/2026
 
-   MODFLOW 6 compiled Feb 05 2026 22:38:38 with Intel(R) Fortran Intel(R) 64
+   MODFLOW 6 compiled Oct 30 2026 10:30:48 with Intel(R) Fortran Intel(R) 64
    Compiler Classic for applications running on Intel(R) 64, Version 2021.6.0
                              Build 20220226_000000
 
@@ -28636,7 +28657,7 @@ and distribution information.
 
  MODFLOW runs in SEQUENTIAL mode
 
- Run start date and time (yyyy/mm/dd hh:mm:ss): 2026/08/12 22:49:03
+ Run start date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:46:12
 
  Writing simulation list file: mfsim.lst
  Using Simulation name file: mfsim.nam
@@ -28655,13 +28676,13 @@ and distribution information.
     Solving:  Stress period:    12    Time step:     1
     Solving:  Stress period:    13    Time step:     1
 
- Run end date and time (yyyy/mm/dd hh:mm:ss): 2026/08/12 22:49:05
- Elapsed run time:  1.992 Seconds
+ Run end date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:46:14
+ Elapsed run time:  1.871 Seconds
 
 
 WARNING REPORT:
 
-  1. OPTIONS BLOCK VARIABLE &#39;UNIT_CONVERSION&#39; IN FILE &#39;pleasant.sfr&#39; WAS
+  1. OPTIONS BLOCK VARIABLE &#39;UNIT_CONVERSION&#39; IN FILE &#39;CONOUT$&#39; WAS
      DEPRECATED IN VERSION 6.4.2. SETTING UNIT_CONVERSION DIRECTLY.
  Normal termination of simulation.
 </pre></div></div>
@@ -28695,7 +28716,7 @@ WARNING REPORT:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;flopy.utils.binaryfile.HeadFile at 0x7ff5672d8440&gt;
+&lt;flopy.utils.binaryfile.HeadFile at 0x269eb636f90&gt;
 </pre></div></div>
 </div>
 <p>The output file objects include various methods and attributes with information about the output. For example, the elapsed simulation times with output recrods.</p>
@@ -28803,7 +28824,7 @@ Available output methods include:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lake_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">&#39;lak&#39;</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lake_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">'lak'</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -28813,7 +28834,7 @@ Available output methods include:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">&#39;lak&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">5</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">'lak'</span><span class="p">)[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">5</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -28834,8 +28855,8 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cbc_file_object</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">budget</span><span class="p">()</span>
-<span class="n">lake_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">&#39;lak&#39;</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">sfr_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">&#39;sfr&#39;</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">lake_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">'lak'</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">sfr_fluxes</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s1">'sfr'</span><span class="p">,</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -28848,7 +28869,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">flopy.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">binaryfile</span> <span class="k">as</span> <span class="n">bf</span>
 
-<span class="n">headfile_object</span> <span class="o">=</span> <span class="n">bf</span><span class="o">.</span><span class="n">HeadFile</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.hds&quot;</span><span class="p">)</span>
+<span class="n">headfile_object</span> <span class="o">=</span> <span class="n">bf</span><span class="o">.</span><span class="n">HeadFile</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.hds"</span><span class="p">)</span>
 <span class="n">heads_from_the_file</span> <span class="o">=</span> <span class="n">headfile_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">kstpkper</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -28857,7 +28878,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cbc_file_object</span> <span class="o">=</span> <span class="n">bf</span><span class="o">.</span><span class="n">CellBudgetFile</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.cbc&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cbc_file_object</span> <span class="o">=</span> <span class="n">bf</span><span class="o">.</span><span class="n">CellBudgetFile</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.cbc"</span><span class="p">)</span>
 <span class="n">cbc_fluxes_from_the_file</span> <span class="o">=</span> <span class="n">cbc_file_object</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">kstpkper</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">full3D</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -28867,7 +28888,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lak_output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">&#39;lake1.obs.csv&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lak_output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">'lake1.obs.csv'</span><span class="p">)</span>
 <span class="n">lak_output</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -28999,7 +29020,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs_output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.head.obs&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">head_obs_output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">.head.obs"</span><span class="p">)</span>
 <span class="n">head_obs_output</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -29192,14 +29213,14 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <span class="n">water_table</span> <span class="o">=</span> <span class="n">get_water_table</span><span class="p">(</span><span class="n">heads</span><span class="p">)</span>
 
 <span class="c1"># add the lake stage to the water table</span>
-<span class="n">stage</span> <span class="o">=</span> <span class="n">lak_output</span><span class="p">[</span><span class="s1">&#39;STAGE&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">stage</span> <span class="o">=</span> <span class="n">lak_output</span><span class="p">[</span><span class="s1">'STAGE'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">cnd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">lak</span><span class="o">.</span><span class="n">connectiondata</span><span class="o">.</span><span class="n">array</span><span class="p">)</span>
-<span class="n">k</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">cnd</span><span class="p">[</span><span class="s1">&#39;cellid&#39;</span><span class="p">])</span>
+<span class="n">k</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">cnd</span><span class="p">[</span><span class="s1">'cellid'</span><span class="p">])</span>
 <span class="n">water_table</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">stage</span>
 <span class="c1"># add the SFR stage as well</span>
 <span class="c1"># get the SFR cell i, j locations</span>
 <span class="c1"># by unpacking the cellid tuples in the packagedata</span>
-<span class="n">sfr_k</span><span class="p">,</span> <span class="n">sfr_i</span><span class="p">,</span> <span class="n">sfr_j</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">model</span><span class="o">.</span><span class="n">sfr</span><span class="o">.</span><span class="n">packagedata</span><span class="o">.</span><span class="n">array</span><span class="p">[</span><span class="s1">&#39;cellid&#39;</span><span class="p">])</span>
+<span class="n">sfr_k</span><span class="p">,</span> <span class="n">sfr_i</span><span class="p">,</span> <span class="n">sfr_j</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">model</span><span class="o">.</span><span class="n">sfr</span><span class="o">.</span><span class="n">packagedata</span><span class="o">.</span><span class="n">array</span><span class="p">[</span><span class="s1">'cellid'</span><span class="p">])</span>
 <span class="n">water_table</span><span class="p">[</span><span class="n">sfr_i</span><span class="p">,</span> <span class="n">sfr_j</span><span class="p">]</span> <span class="o">=</span> <span class="n">sfr_stage</span>
 </pre></div>
 </div>
@@ -29214,14 +29235,14 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotMapView</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">ctr</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">contour_array</span><span class="p">(</span><span class="n">water_table</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span>
-                        <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>
+                        <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)</span>
 <span class="n">labels</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span><span class="n">ctr</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">inline_spacing</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">lake_fluxes</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sfr_fluxes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Leakage, in m$^3$/day&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Northing, WTM meters&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Easting, WTM meters&quot;</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">lake_fluxes</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sfr_fluxes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Leakage, in m$^3$/day'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Northing, WTM meters"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Easting, WTM meters"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -29246,14 +29267,14 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotMapView</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">new_extent</span><span class="p">)</span>
 <span class="n">ctr</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">contour_array</span><span class="p">(</span><span class="n">water_table</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span>
-                        <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>
+                        <span class="n">linewidths</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s1">'b'</span><span class="p">)</span>
 <span class="n">labels</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span><span class="n">ctr</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">inline_spacing</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">lake_fluxes</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sfr_fluxes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Leakage, in m$^3$/day&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Northing, WTM meters&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Easting, WTM meters&quot;</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">lake_fluxes</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sfr_fluxes</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'coolwarm'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Leakage, in m$^3$/day'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Northing, WTM meters"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Easting, WTM meters"</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -29272,7 +29293,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">flopy.export.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_array</span>
 
-<span class="n">export_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">modelgrid</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;water_table.tif&#39;</span><span class="p">),</span> <span class="n">water_table</span><span class="p">)</span>
+<span class="n">export_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">modelgrid</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'water_table.tif'</span><span class="p">),</span> <span class="n">water_table</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -29281,7 +29302,11 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/home/runner/micromamba/envs/pyclass-docs/lib/python3.14/site-packages/pyproj/crs/crs.py:1295: UserWarning: You will likely lose important projection information when converting to a PROJ string from another format. See: https://proj.org/faq.html#what-is-the-best-format-for-describing-coordinate-reference-systems
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\export\utils.py:1509: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+  rasterio.Affine.translation(xul, yul)
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\export\utils.py:1509: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+  rasterio.Affine.translation(xul, yul)
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\pyproj\crs\crs.py:1295: UserWarning: You will likely lose important projection information when converting to a PROJ string from another format. See: https://proj.org/faq.html#what-is-the-best-format-for-describing-coordinate-reference-systems
   proj = self._crs.to_proj4(version=version)
 </pre></div></div>
 </div>
@@ -29332,7 +29357,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;matplotlib.colorbar.Colorbar at 0x7ff5668ddfd0&gt;
+&lt;matplotlib.colorbar.Colorbar at 0x269ec4d1400&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -29345,13 +29370,24 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <ol class="arabic simple" start="3">
 <li><p>Export a raster of overpressurization so we can compare it against air photos (or mapped wetlands if we have them!)</p></li>
 </ol>
-<div class="nbinput nblast docutils container">
+<div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">export_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">modelgrid</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">&#39;op.tif&#39;</span><span class="p">),</span> <span class="n">op</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">export_array</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">modelgrid</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">output_folder</span> <span class="o">/</span> <span class="s1">'op.tif'</span><span class="p">),</span> <span class="n">op</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\export\utils.py:1509: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+  rasterio.Affine.translation(xul, yul)
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\export\utils.py:1509: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+  rasterio.Affine.translation(xul, yul)
+</pre></div></div>
 </div>
 <p>The highest levels of overpressurization correspond to Pleasant Lake, where the model top represents the lake bottom. Other areas of <em>OP</em> appear to correspond to lakes or wetlands, especially the spring complex south of Pleasant Lake, where Tagatz Creek originates.</p>
 <p>The greatest depths to water correspond to a topographic high in the southwest part of the model domain. A cross section through the area confirms that it is a bedrock high that rises more than 50 meters above the surrounding topography, so a depth to water of 76 meters in this area seems reasonable.</p>
@@ -29360,7 +29396,7 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;row&quot;</span><span class="p">:</span> <span class="mi">62</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"row"</span><span class="p">:</span> <span class="mi">62</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -29380,21 +29416,21 @@ rec.array([(6560, 1, -163.5854572 ), (6566, 1,   85.47697217),
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">xs_line</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">552400</span><span class="p">,</span> <span class="mi">393000</span><span class="p">),</span> <span class="p">(</span><span class="mi">552400</span> <span class="o">+</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">393000</span> <span class="o">-</span> <span class="mi">4000</span><span class="p">)]</span>
 <span class="n">xs</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">PlotCrossSection</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-                                 <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;line&quot;</span><span class="p">:</span> <span class="n">xs_line</span><span class="p">},</span>
-                                 <span class="c1">#line={&quot;row&quot;: 32},</span>
+                                 <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"line"</span><span class="p">:</span> <span class="n">xs_line</span><span class="p">},</span>
+                                 <span class="c1">#line={"row": 32},</span>
                                  <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
                                  <span class="n">geographic_coords</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">lc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">()</span>
 <span class="n">pc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">heads</span><span class="p">,</span> <span class="n">head</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mf">1e30</span><span class="p">])</span>
-<span class="n">ctr</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">contour_array</span><span class="p">(</span><span class="n">heads</span><span class="p">,</span> <span class="n">head</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mf">1e30</span><span class="p">])</span>
-<span class="n">surf</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span><span class="n">water_table</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mf">1e30</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">ctr</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">contour_array</span><span class="p">(</span><span class="n">heads</span><span class="p">,</span> <span class="n">head</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mf">1e30</span><span class="p">])</span>
+<span class="n">surf</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span><span class="n">water_table</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mf">1e30</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
 <span class="n">labels</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">clabel</span><span class="p">(</span>
     <span class="n">ctr</span><span class="p">,</span> <span class="n">inline</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">inline_spacing</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Distance, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Elevation, in </span><span class="si">{</span><span class="n">modelgrid</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -29420,7 +29456,7 @@ Text(0, 0.5, &#39;Elevation, in Meters&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">&#39;pleasant.head.obs&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">headobs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">'pleasant.head.obs'</span><span class="p">)</span>
 <span class="n">headobs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -29929,7 +29965,7 @@ Text(0, 0.5, &#39;Elevation, in Meters&#39;)
       <td>294.265782</td>
       <td>294.228015</td>
       <td>294.201671</td>
-      <td>294.159662</td>
+      <td>294.159661</td>
       <td>286.918126</td>
       <td>...</td>
       <td>301.480559</td>
@@ -30026,7 +30062,7 @@ Text(0, 0.5, &#39;Elevation, in Meters&#39;)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">&#39;external/chd_001.dat&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">&#39;\s+&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">'external/chd_001.dat'</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s1">'\s+'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -30172,8 +30208,8 @@ END continuous  FILEOUT  pleasant.chd.obs.output.csv
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">&#39;pleasant.chd.obs.output.csv&#39;</span><span class="p">)</span>
-<span class="n">df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;time&#39;</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">'pleasant.chd.obs.output.csv'</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -30275,8 +30311,8 @@ END continuous  FILEOUT  pleasant.chd.obs.output.csv
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfl</span> <span class="o">=</span> <span class="n">Mf6ListBudget</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">&#39;pleasant.list&#39;</span><span class="p">)</span>
-<span class="n">flux</span><span class="p">,</span> <span class="n">vol</span> <span class="o">=</span> <span class="n">mfl</span><span class="o">.</span><span class="n">get_dataframes</span><span class="p">(</span><span class="n">start_datetime</span><span class="o">=</span><span class="s1">&#39;2011-12-30&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mfl</span> <span class="o">=</span> <span class="n">Mf6ListBudget</span><span class="p">(</span><span class="n">sim_ws</span> <span class="o">/</span> <span class="s1">'pleasant.list'</span><span class="p">)</span>
+<span class="n">flux</span><span class="p">,</span> <span class="n">vol</span> <span class="o">=</span> <span class="n">mfl</span><span class="o">.</span><span class="n">get_dataframes</span><span class="p">(</span><span class="n">start_datetime</span><span class="o">=</span><span class="s1">'2011-12-30'</span><span class="p">)</span>
 <span class="n">flux</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -30459,8 +30495,8 @@ Index([&#39;STO-SS_IN&#39;, &#39;STO-SY_IN&#39;, &#39;WEL_IN&#39;, &#39;RCHA_IN&
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">flux</span><span class="p">[</span><span class="s1">&#39;PERCENT_DISCREPANCY&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Percent mass balance error&#39;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">flux</span><span class="p">[</span><span class="s1">'PERCENT_DISCREPANCY'</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Percent mass balance error'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -30486,17 +30522,17 @@ Text(0, 0.5, &#39;Percent mass balance error&#39;)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="n">in_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;STO-SS_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;STO-SY_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;WEL_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;RCHA_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;CHD_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;SFR_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;LAK_IN&#39;</span><span class="p">]</span>
-<span class="n">out_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;_IN&#39;</span><span class="p">,</span> <span class="s1">&#39;_OUT&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">in_cols</span><span class="p">]</span>
+<span class="n">in_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'STO-SS_IN'</span><span class="p">,</span> <span class="s1">'STO-SY_IN'</span><span class="p">,</span> <span class="s1">'WEL_IN'</span><span class="p">,</span> <span class="s1">'RCHA_IN'</span><span class="p">,</span> <span class="s1">'CHD_IN'</span><span class="p">,</span> <span class="s1">'SFR_IN'</span><span class="p">,</span> <span class="s1">'LAK_IN'</span><span class="p">]</span>
+<span class="n">out_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_IN'</span><span class="p">,</span> <span class="s1">'_OUT'</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">in_cols</span><span class="p">]</span>
 <span class="c1"># as of pandas 3.0.1,</span>
 <span class="c1"># the datatime index of the flux dataframe produced by Flopy produces an error with .plot.bar();</span>
 <span class="c1"># switch the index to a categorical (date string) index instead</span>
-<span class="n">flux</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">flux</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">flux</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">flux</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y-%m-</span><span class="si">%d</span><span class="s1">'</span><span class="p">)</span>
 <span class="n">flux</span><span class="p">[</span><span class="n">in_cols</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="p">(</span><span class="o">-</span><span class="n">flux</span><span class="p">[</span><span class="n">out_cols</span><span class="p">])</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">stacked</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;lower left&#39;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Simulated Flux, in $m^3/d$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'lower left'</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">'k'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Simulated Flux, in $m^3/d$'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -30541,7 +30577,7 @@ Text(0, 0.5, &#39;Simulated Flux, in $m^3/d$&#39;)
 
   <div role="contentinfo">
     <p>&#169; Copyright 2022-2026, USGS Python for Hydrology instructors.
-      <span class="lastupdated">Last updated on Aug 12, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

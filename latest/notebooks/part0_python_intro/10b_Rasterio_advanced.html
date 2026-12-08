@@ -205,7 +205,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">LightSource</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">'ignore'</span><span class="p">)</span>
 
 <span class="c1"># for elevation hillshade if we want to use it</span>
 <span class="n">ls</span> <span class="o">=</span> <span class="n">LightSource</span><span class="p">(</span><span class="n">azdeg</span><span class="o">=</span><span class="mi">315</span><span class="p">,</span> <span class="n">altdeg</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
@@ -219,13 +219,13 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;data/rasterio&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data/rasterio"</span><span class="p">)</span>
 
-<span class="n">dem_file_1970</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">&quot;19700901_ned1_2003_adj_warp.tif&quot;</span>
-<span class="n">dem_file_2008</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">&quot;20080901_rainierlidar_30m-adj.tif&quot;</span>
-<span class="n">dem_file_2015</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">&quot;20150818_rainier_summer-tile-30.tif&quot;</span>
+<span class="n">dem_file_1970</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">"19700901_ned1_2003_adj_warp.tif"</span>
+<span class="n">dem_file_2008</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">"20080901_rainierlidar_30m-adj.tif"</span>
+<span class="n">dem_file_2015</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">"20150818_rainier_summer-tile-30.tif"</span>
 
-<span class="n">glaciers_shapefile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">&quot;rgi60_glacierpoly_rainier.shp&quot;</span>
+<span class="n">glaciers_shapefile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s2">"rgi60_glacierpoly_rainier.shp"</span>
 
 <span class="n">input_rasters</span> <span class="o">=</span> <span class="p">{</span>
     <span class="mi">1970</span><span class="p">:</span> <span class="n">dem_file_1970</span><span class="p">,</span>
@@ -271,10 +271,10 @@
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">points</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">input_rasters</span><span class="p">[</span><span class="mi">2015</span><span class="p">])</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
-     <span class="n">ax</span> <span class="o">=</span> <span class="n">show</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;plasma&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">4500</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+     <span class="n">ax</span> <span class="o">=</span> <span class="n">show</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">4500</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -346,9 +346,9 @@
         <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="n">show</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">year</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-                     <span class="n">orientation</span><span class="o">=</span><span class="s1">&#39;horizontal&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;elevation, m&#39;</span><span class="p">)</span>
+                     <span class="n">orientation</span><span class="o">=</span><span class="s1">'horizontal'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'elevation, m'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -417,11 +417,11 @@
 
 
 <span class="n">vrt_options</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;resampling&#39;</span><span class="p">:</span> <span class="n">Resampling</span><span class="o">.</span><span class="n">cubic</span><span class="p">,</span>
-    <span class="s1">&#39;crs&#39;</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;crs&#39;</span><span class="p">],</span>
-    <span class="s1">&#39;transform&#39;</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;transform&#39;</span><span class="p">],</span>
-    <span class="s1">&#39;height&#39;</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;height&#39;</span><span class="p">],</span>
-    <span class="s1">&#39;width&#39;</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;width&#39;</span><span class="p">],</span>
+    <span class="s1">'resampling'</span><span class="p">:</span> <span class="n">Resampling</span><span class="o">.</span><span class="n">cubic</span><span class="p">,</span>
+    <span class="s1">'crs'</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'crs'</span><span class="p">],</span>
+    <span class="s1">'transform'</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'transform'</span><span class="p">],</span>
+    <span class="s1">'height'</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'height'</span><span class="p">],</span>
+    <span class="s1">'width'</span><span class="p">:</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'width'</span><span class="p">],</span>
 <span class="p">}</span>
 
 <span class="n">aligned_rasters</span> <span class="o">=</span> <span class="p">{}</span>
@@ -431,8 +431,8 @@
 
         <span class="k">with</span> <span class="n">WarpedVRT</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="o">**</span><span class="n">vrt_options</span><span class="p">)</span> <span class="k">as</span> <span class="n">vrt</span><span class="p">:</span>
 
-            <span class="c1"># At this point &#39;vrt&#39; is a full dataset with dimensions,</span>
-            <span class="c1"># CRS, and spatial extent matching &#39;vrt_options&#39;.</span>
+            <span class="c1"># At this point 'vrt' is a full dataset with dimensions,</span>
+            <span class="c1"># CRS, and spatial extent matching 'vrt_options'.</span>
 
             <span class="c1"># Read all data into memory.</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">vrt</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
@@ -445,9 +445,9 @@
             <span class="c1"># this transformation can also be produced by switching</span>
             <span class="c1"># to the VRT driver.</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span>
-            <span class="n">outfile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">&#39;aligned-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&#39;</span>
-            <span class="n">rio_shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">vrt</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s1">&#39;GTiff&#39;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;wrote </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
+            <span class="n">outfile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'aligned-</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span>
+            <span class="n">rio_shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">vrt</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s1">'GTiff'</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'wrote </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">outfile</span><span class="p">))</span>
             <span class="n">aligned_rasters</span><span class="p">[</span><span class="n">year</span><span class="p">]</span> <span class="o">=</span> <span class="n">outfile</span>
 </pre></div>
 </div>
@@ -457,9 +457,9 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-wrote data/rasterio/aligned-19700901_ned1_2003_adj_warp.tif
-wrote data/rasterio/aligned-20080901_rainierlidar_30m-adj.tif
-wrote data/rasterio/aligned-20150818_rainier_summer-tile-30.tif
+wrote data\rasterio\aligned-19700901_ned1_2003_adj_warp.tif
+wrote data\rasterio\aligned-20080901_rainierlidar_30m-adj.tif
+wrote data\rasterio\aligned-20150818_rainier_summer-tile-30.tif
 </pre></div></div>
 </div>
 </section>
@@ -569,7 +569,7 @@ masked_array(
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">])</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -588,8 +588,8 @@ masked_array(
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">epsg_32610</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;crs&#39;</span><span class="p">]</span>
-<span class="n">transform</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">&#39;transform&#39;</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">epsg_32610</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'crs'</span><span class="p">]</span>
+<span class="n">transform</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">][</span><span class="s1">'transform'</span><span class="p">]</span>
 <span class="n">nrow</span><span class="p">,</span> <span class="n">ncol</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
 <span class="n">cellsize</span> <span class="o">=</span> <span class="n">transform</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">extent</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>  <span class="c1"># extent for plotting (xmin, xmax, ymin, ymax)</span>
@@ -634,7 +634,7 @@ masked_array(
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-np.float32(14085.793)
+np.float32(14085.429)
 </pre></div></div>
 </div>
 </section>
@@ -645,20 +645,20 @@ np.float32(14085.793)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elevation_diffs</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2008&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2008</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span>
-<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;2008-2015&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2008</span><span class="p">]</span>
-<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span>
+<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2008'</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2008</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span>
+<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'2008-2015'</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2008</span><span class="p">]</span>
+<span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">]</span> <span class="o">=</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span> <span class="o">-</span> <span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
 
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">diffs</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
 
     <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">diffs</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;RdBu&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">diffs</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'RdBu'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span>
 
-<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;elevation change, m&#39;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">);</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'elevation change, m'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">'both'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -678,7 +678,7 @@ np.float32(14085.793)
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elevation_rates</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">dates</span><span class="p">,</span> <span class="n">diffs</span> <span class="ow">in</span> <span class="n">elevation_diffs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">yr0</span><span class="p">,</span> <span class="n">yr1</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">dates</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">))</span>
+    <span class="n">yr0</span><span class="p">,</span> <span class="n">yr1</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">dates</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'-'</span><span class="p">))</span>
     <span class="n">annual_rate</span> <span class="o">=</span> <span class="n">diffs</span><span class="o">/</span><span class="p">(</span><span class="n">yr1</span><span class="o">-</span><span class="n">yr0</span><span class="p">)</span>
     <span class="n">elevation_rates</span><span class="p">[</span><span class="n">dates</span><span class="p">]</span> <span class="o">=</span> <span class="n">annual_rate</span>
 
@@ -687,11 +687,11 @@ np.float32(14085.793)
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="n">rates</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elevation_rates</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
 
     <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">rates</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;RdBu&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">rates</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'RdBu'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span>
 
-<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;average rate of change, m/yr&#39;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">);</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'average rate of change, m/yr'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">'both'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -896,7 +896,7 @@ np.float32(14085.793)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg_32610</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">glaciers</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">glaciers</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">glaciers</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">glaciers</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -926,7 +926,7 @@ np.float32(14085.793)
 <span class="c1"># plot footprints</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">masked_footprint</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -946,7 +946,7 @@ np.float32(14085.793)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">masked_diffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s2">&quot;1970-2015&quot;</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">masked_diffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s2">"1970-2015"</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -957,11 +957,11 @@ np.float32(14085.793)
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total_vol_change</span> <span class="o">=</span> <span class="n">masked_diffs</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">cellsize</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">1000</span><span class="o">**</span><span class="mi">3</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
-<span class="n">im</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">masked_diffs</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;RdBu&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">80</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">masked_diffs</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'RdBu'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">80</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;Total volume change: </span><span class="si">{:.2f}</span><span class="s2"> km$^3$&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">total_vol_change</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">&quot;lightgrey&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;change in m&#39;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"Total volume change: </span><span class="si">{:.2f}</span><span class="s2"> km$^3$"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">total_vol_change</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"lightgrey"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'change in m'</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">extend</span><span class="o">=</span><span class="s1">'both'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -982,11 +982,11 @@ np.float32(14085.793)
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vol_change</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
     <span class="c1"># compute total volume change</span>
-    <span class="n">change_1970_2015</span> <span class="o">=</span> <span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">][</span><span class="n">glacier_footprints</span> <span class="o">==</span> <span class="n">n</span><span class="p">]</span>
+    <span class="n">change_1970_2015</span> <span class="o">=</span> <span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">][</span><span class="n">glacier_footprints</span> <span class="o">==</span> <span class="n">n</span><span class="p">]</span>
     <span class="n">vc</span> <span class="o">=</span> <span class="n">change_1970_2015</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">cellsize</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">1000</span><span class="o">**</span><span class="mi">3</span>
     <span class="n">vol_change</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vc</span><span class="p">)</span>
 
-<span class="n">glaciers</span><span class="p">[</span><span class="s1">&#39;d_vol_km3&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">vol_change</span>
+<span class="n">glaciers</span><span class="p">[</span><span class="s1">'d_vol_km3'</span><span class="p">]</span> <span class="o">=</span> <span class="n">vol_change</span>
 </pre></div>
 </div>
 </div>
@@ -994,7 +994,7 @@ np.float32(14085.793)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;d_vol_km3&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'d_vol_km3'</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">glaciers</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -1068,7 +1068,7 @@ np.float32(14085.793)
       <td>Carbon Glacier WA</td>
       <td>POLYGON ((591944.474 5199551.542, 591934.849 5...</td>
       <td>24</td>
-      <td>-0.112824</td>
+      <td>-0.112821</td>
     </tr>
     <tr>
       <th>111</th>
@@ -1092,7 +1092,7 @@ np.float32(14085.793)
       <td>Nisqually Glacier WA</td>
       <td>POLYGON ((595661.797 5185442.136, 595671.895 5...</td>
       <td>112</td>
-      <td>-0.071836</td>
+      <td>-0.071845</td>
     </tr>
     <tr>
       <th>26</th>
@@ -1116,7 +1116,7 @@ np.float32(14085.793)
       <td>Winthrop Glacier WA</td>
       <td>POLYGON ((596567.284 5191536.1, 596500.097 519...</td>
       <td>27</td>
-      <td>-0.069640</td>
+      <td>-0.069633</td>
     </tr>
     <tr>
       <th>64</th>
@@ -1140,7 +1140,7 @@ np.float32(14085.793)
       <td>Emmons Glacier WA</td>
       <td>POLYGON ((600717.13 5192154.864, 600689.098 51...</td>
       <td>65</td>
-      <td>-0.065486</td>
+      <td>-0.065476</td>
     </tr>
     <tr>
       <th>103</th>
@@ -1164,7 +1164,7 @@ np.float32(14085.793)
       <td>Puyallup Glacier WA</td>
       <td>POLYGON ((590132.877 5189587.64, 590162.377 51...</td>
       <td>104</td>
-      <td>-0.049973</td>
+      <td>-0.049956</td>
     </tr>
   </tbody>
 </table>
@@ -1180,12 +1180,12 @@ np.float32(14085.793)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">))</span>
-<span class="n">s</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">Zmin</span><span class="p">,</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;plasma_r&#39;</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">Zmin</span><span class="p">,</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'plasma_r'</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">Zmin</span> <span class="o">*</span> <span class="mf">1.03</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Volume change, 1970-2015, km$^3$&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Minimum elevation, in meters&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;change in km$^3$&#39;</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Volume change, 1970-2015, km$^3$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Minimum elevation, in meters'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'change in km$^3$'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -1203,8 +1203,8 @@ np.float32(14085.793)
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">))</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">ls</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">],</span> <span class="n">vert_exag</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">&#39;d_vol_km3&#39;</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;plasma_r&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">ls</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">],</span> <span class="n">vert_exag</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">extent</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s1">'d_vol_km3'</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"plasma_r"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1221,12 +1221,12 @@ np.float32(14085.793)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">))</span>
-<span class="n">s</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">Area</span><span class="p">,</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;plasma_r&#39;</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">Area</span><span class="p">,</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">glaciers</span><span class="o">.</span><span class="n">d_vol_km3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'plasma_r'</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">glaciers</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">Area</span> <span class="o">-</span> <span class="mf">2.03</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">d_vol_km3</span> <span class="o">-</span> <span class="mf">0.003</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">Name</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Volume change, 1970-2015, km$^3$&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Glacial area in km$^2$&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;change in km$^3$&#39;</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Volume change, 1970-2015, km$^3$'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Glacial area in km$^2$'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'change in km$^3$'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
@@ -1242,7 +1242,7 @@ np.float32(14085.793)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">just_glaciers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">just_glaciers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">))</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
@@ -1250,11 +1250,11 @@ np.float32(14085.793)
         <span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">],</span>
         <span class="n">vert_exag</span><span class="o">=</span><span class="mf">0.2</span>
     <span class="p">),</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">,</span>
     <span class="n">zorder</span><span class="o">=-</span><span class="mi">1</span>
 <span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">just_glaciers</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;RdBu&#39;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">&#39;Change in glacier elevation, 1970-2015, meters&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">just_glaciers</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'RdBu'</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s1">'Change in glacier elevation, 1970-2015, meters'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1264,7 +1264,7 @@ np.float32(14085.793)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;matplotlib.colorbar.Colorbar at 0x7f066b162270&gt;
+&lt;matplotlib.colorbar.Colorbar at 0x17bf600d7f0&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1291,7 +1291,7 @@ np.float32(14085.793)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">masked_array</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">],</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1300,7 +1300,7 @@ np.float32(14085.793)
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">out_meta</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="mi">2015</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">out_meta</span><span class="p">[</span><span class="s1">&#39;compress&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;lzw&#39;</span>
+<span class="n">out_meta</span><span class="p">[</span><span class="s1">'compress'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'lzw'</span>
 <span class="n">out_meta</span>
 </pre></div>
 </div>
@@ -1327,14 +1327,14 @@ np.float32(14085.793)
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">el_change_outfile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">&#39;rainier_glaciers_1970-2015_el_change_m.tif&#39;</span>
-<span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">el_change_outfile</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">out_meta</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">el_change_outfile</span> <span class="o">=</span> <span class="n">data_path</span> <span class="o">/</span> <span class="s1">'rainier_glaciers_1970-2015_el_change_m.tif'</span>
+<span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">el_change_outfile</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="o">**</span><span class="n">out_meta</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
 
     <span class="c1"># write the data to band 1</span>
-    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># write the mask as well</span>
-    <span class="n">dest</span><span class="o">.</span><span class="n">write_mask</span><span class="p">(</span><span class="o">~</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">&#39;1970-2015&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write_mask</span><span class="p">(</span><span class="o">~</span><span class="n">elevation_diffs</span><span class="p">[</span><span class="s1">'1970-2015'</span><span class="p">]</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1380,7 +1380,7 @@ np.float32(14085.793)
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.crs</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.warp</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_default_transform</span><span class="p">,</span> <span class="n">reproject</span><span class="p">,</span> <span class="n">Resampling</span>
 
-<span class="n">dst_crs</span> <span class="o">=</span> <span class="s1">&#39;epsg:4269&#39;</span>
+<span class="n">dst_crs</span> <span class="o">=</span> <span class="s1">'epsg:4269'</span>
 <span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">el_change_outfile</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
     <span class="n">transform</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">calculate_default_transform</span><span class="p">(</span>
         <span class="n">src</span><span class="o">.</span><span class="n">crs</span><span class="p">,</span> <span class="n">dst_crs</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="o">*</span><span class="n">src</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
@@ -1390,13 +1390,13 @@ np.float32(14085.793)
 
     <span class="c1"># update it with the new location information</span>
     <span class="n">kwargs</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-    <span class="s1">&#39;crs&#39;</span><span class="p">:</span> <span class="n">dst_crs</span><span class="p">,</span>
-    <span class="s1">&#39;transform&#39;</span><span class="p">:</span> <span class="n">transform</span><span class="p">,</span>
-    <span class="s1">&#39;width&#39;</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span>
-    <span class="s1">&#39;height&#39;</span><span class="p">:</span> <span class="n">height</span>
+    <span class="s1">'crs'</span><span class="p">:</span> <span class="n">dst_crs</span><span class="p">,</span>
+    <span class="s1">'transform'</span><span class="p">:</span> <span class="n">transform</span><span class="p">,</span>
+    <span class="s1">'width'</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span>
+    <span class="s1">'height'</span><span class="p">:</span> <span class="n">height</span>
 <span class="p">})</span>
 <span class="n">name</span> <span class="o">=</span> <span class="n">aligned_rasters</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
-<span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;warp.tif&#39;</span><span class="p">,</span> <span class="s1">&#39;4269.tif&#39;</span><span class="p">)</span>
+<span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'warp.tif'</span><span class="p">,</span> <span class="s1">'4269.tif'</span><span class="p">)</span>
 <span class="n">outfile</span> <span class="o">=</span> <span class="n">aligned_rasters</span><span class="p">[</span><span class="mi">1970</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">data_path</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span>
 <span class="n">outfile</span>
 </pre></div>
@@ -1408,14 +1408,14 @@ np.float32(14085.793)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-PosixPath(&#39;data/rasterio/aligned-19700901_ned1_2003_adj_warp.tif&#39;)
+WindowsPath(&#39;data/rasterio/aligned-19700901_ned1_2003_adj_warp.tif&#39;)
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">as</span> <span class="n">dst</span><span class="p">:</span>
     <span class="n">reproject</span><span class="p">(</span>
         <span class="n">source</span><span class="o">=</span><span class="n">aligned_data</span><span class="p">[</span><span class="mi">1970</span><span class="p">],</span>
         <span class="n">destination</span><span class="o">=</span><span class="n">rasterio</span><span class="o">.</span><span class="n">band</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
@@ -1601,7 +1601,7 @@ gen_zonal_stats(
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">zonal_stats</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">el_change_outfile</span><span class="p">,</span> <span class="n">stats</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">],</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">zonal_stats</span><span class="p">(</span><span class="n">glaciers</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">el_change_outfile</span><span class="p">,</span> <span class="n">stats</span><span class="o">=</span><span class="p">[</span><span class="s1">'mean'</span><span class="p">],</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1619,23 +1619,23 @@ gen_zonal_stats(
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-[{&#39;mean&#39;: -14.126690331304935},
- {&#39;mean&#39;: -16.196862951501622},
- {&#39;mean&#39;: -7.582302639637432},
- {&#39;mean&#39;: -6.186180868474749},
- {&#39;mean&#39;: -12.480499480220274},
- {&#39;mean&#39;: -6.864627997819768},
- {&#39;mean&#39;: -10.582145560040363},
- {&#39;mean&#39;: -8.181843650703586},
- {&#39;mean&#39;: -9.408220589605067},
- {&#39;mean&#39;: -14.84462573412123}]
+[{&#39;mean&#39;: -14.12624221743295},
+ {&#39;mean&#39;: -16.19877802861201},
+ {&#39;mean&#39;: -7.5816281847133755},
+ {&#39;mean&#39;: -6.184767650684349},
+ {&#39;mean&#39;: -12.47631490222522},
+ {&#39;mean&#39;: -6.864434956395349},
+ {&#39;mean&#39;: -10.580257473511605},
+ {&#39;mean&#39;: -8.182953642759873},
+ {&#39;mean&#39;: -9.406055560730254},
+ {&#39;mean&#39;: -14.843399932932135}]
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="p">[</span><span class="s2">&quot;mean_el_change_m&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">result</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="p">[</span><span class="s2">"mean_el_change_m"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">result</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -1643,7 +1643,7 @@ gen_zonal_stats(
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;mean_el_change_m&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">glaciers</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"mean_el_change_m"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1715,8 +1715,8 @@ gen_zonal_stats(
       <td>WA</td>
       <td>POLYGON ((605930.559 5189945.894, 605935.655 5...</td>
       <td>95</td>
-      <td>-0.001380</td>
-      <td>-61.327578</td>
+      <td>-0.001378</td>
+      <td>-61.252085</td>
     </tr>
     <tr>
       <th>111</th>
@@ -1739,8 +1739,8 @@ gen_zonal_stats(
       <td>Nisqually Glacier WA</td>
       <td>POLYGON ((595661.797 5185442.136, 595671.895 5...</td>
       <td>112</td>
-      <td>-0.071836</td>
-      <td>-16.196863</td>
+      <td>-0.071845</td>
+      <td>-16.198778</td>
     </tr>
     <tr>
       <th>87</th>
@@ -1764,7 +1764,7 @@ gen_zonal_stats(
       <td>POLYGON ((588067.776 5190318.647, 588049.276 5...</td>
       <td>88</td>
       <td>-0.001280</td>
-      <td>-14.974627</td>
+      <td>-14.969770</td>
     </tr>
     <tr>
       <th>19</th>
@@ -1787,8 +1787,8 @@ gen_zonal_stats(
       <td>Wilson Glacier WA</td>
       <td>POLYGON ((594772.409 5186608.63, 594809.347 51...</td>
       <td>20</td>
-      <td>-0.023033</td>
-      <td>-14.844626</td>
+      <td>-0.023031</td>
+      <td>-14.843400</td>
     </tr>
     <tr>
       <th>109</th>
@@ -1811,8 +1811,8 @@ gen_zonal_stats(
       <td>Sarvant Glaciers WA</td>
       <td>POLYGON ((605395.071 5190219.959, 605402.479 5...</td>
       <td>110</td>
-      <td>-0.005892</td>
-      <td>-14.710493</td>
+      <td>-0.005887</td>
+      <td>-14.698470</td>
     </tr>
   </tbody>
 </table>
@@ -1836,7 +1836,7 @@ gen_zonal_stats(
 
   <div role="contentinfo">
     <p>&#169; Copyright 2022-2026, USGS Python for Hydrology instructors.
-      <span class="lastupdated">Last updated on Aug 12, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

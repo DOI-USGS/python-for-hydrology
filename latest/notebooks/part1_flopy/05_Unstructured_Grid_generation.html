@@ -162,8 +162,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">flopy.utils.voronoi</span><span class="w"> </span><span class="kn">import</span> <span class="n">VoronoiGrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShapelyDeprecationWarning</span>
 
-<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
-<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">ShapelyDeprecationWarning</span><span class="p">)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">ShapelyDeprecationWarning</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -196,9 +196,9 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ws</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;./data&quot;</span><span class="p">)</span>
-<span class="n">geospatial_ws</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">&quot;unstructured_grid_data&quot;</span>
-<span class="n">dem</span> <span class="o">=</span> <span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;dem.img&quot;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data_ws</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./data"</span><span class="p">)</span>
+<span class="n">geospatial_ws</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">"unstructured_grid_data"</span>
+<span class="n">dem</span> <span class="o">=</span> <span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"dem.img"</span>
 <span class="n">rstr</span> <span class="o">=</span> <span class="n">Raster</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">dem</span><span class="p">)</span>
 <span class="n">rstr</span><span class="o">.</span><span class="n">plot</span><span class="p">();</span>
 </pre></div>
@@ -228,8 +228,8 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span><span class="p">,</span> <span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">bounds</span>
 <span class="n">epsg</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">to_epsg</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">xmin</span><span class="si">=}</span><span class="s2">, </span><span class="si">{</span><span class="n">xmax</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">epsg</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">xmin</span><span class="si">=}</span><span class="s2">, </span><span class="si">{</span><span class="n">xmax</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">epsg</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -322,7 +322,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span>
-    <span class="n">sgrid</span><span class="p">,</span> <span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">sgrid</span><span class="p">,</span> <span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -398,9 +398,9 @@
 
 <span class="k">try</span><span class="p">:</span>
     <span class="n">info</span><span class="p">,</span> <span class="n">metadata</span> <span class="o">=</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">get_monitoring_locations</span><span class="p">(</span><span class="n">bbox</span><span class="o">=</span><span class="n">wgs_bounds</span><span class="p">)</span>
-    <span class="c1"># info.to_file(geospatial_ws / &quot;gage_info.geojson&quot;, driver=&quot;GeoJSON&quot;)</span>
+    <span class="c1"># info.to_file(geospatial_ws / "gage_info.geojson", driver="GeoJSON")</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">NameError</span><span class="p">):</span>
-    <span class="n">info</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;gage_info.geojson&quot;</span><span class="p">)</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"gage_info.geojson"</span><span class="p">)</span>
 
 <span class="n">info</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">set_crs</span><span class="p">(</span><span class="n">grid_wgs</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
 <span class="n">info</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -455,11 +455,11 @@
 
 <span class="n">rstr</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">info</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;monitoring_location_number&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"monitoring_location_number"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab20&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"tab20"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fontsize&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontsize"</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
 <span class="p">);</span>
 </pre></div>
 </div>
@@ -494,7 +494,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sitedf</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">monitoring_location_number</span> <span class="o">==</span> <span class="s2">&quot;10343500&quot;</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sitedf</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">monitoring_location_number</span> <span class="o">==</span> <span class="s2">"10343500"</span><span class="p">]</span>
 <span class="n">sitedf</span>
 </pre></div>
 </div>
@@ -520,12 +520,12 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">basindf</span> <span class="o">=</span> <span class="n">nldi</span><span class="o">.</span><span class="n">get_basin</span><span class="p">(</span>
-        <span class="n">feature_source</span><span class="o">=</span><span class="s2">&quot;nwissite&quot;</span><span class="p">,</span>
+        <span class="n">feature_source</span><span class="o">=</span><span class="s2">"nwissite"</span><span class="p">,</span>
         <span class="n">feature_id</span><span class="o">=</span><span class="n">sitedf</span><span class="o">.</span><span class="n">monitoring_location_id</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="n">basindf</span> <span class="o">=</span> <span class="n">basindf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="n">epsg</span><span class="p">)</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">NameError</span><span class="p">):</span>
-    <span class="n">basindf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;basin_boundary.shp&quot;</span><span class="p">)</span>
+    <span class="n">basindf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"basin_boundary.shp"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -543,25 +543,25 @@
 <span class="ansi-green-fg">      7</span> <span class="ansi-bold" style="color: rgb(0,135,0)">except</span> (ValueError, ConnectionError, NameError):
 <span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">8</span>     basindf = gpd.read_file(geospatial_ws / <span class="ansi-yellow-fg">&#34;basin_boundary.shp&#34;</span>)
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/micromamba/envs/pyclass-docs/lib/python3.14/site-packages/geopandas/io/file.py:316</span>, in <span class="ansi-cyan-fg">_read_file</span><span class="ansi-blue-fg">(filename, bbox, mask, columns, rows, engine, **kwargs)</span>
-<span class="ansi-green-fg">    313</span>             filename = response.read()
-<span class="ansi-green-fg">    315</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> engine == <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">pyogrio</span><span class="ansi-yellow-fg">&#34;</span>:
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">316</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">_read_file_pyogrio</span><span class="ansi-black-fg ansi-yellow-bg">(</span>
-<span class="ansi-green-fg">    317</span> <span class="ansi-black-fg ansi-yellow-bg">        </span><span class="ansi-black-fg ansi-yellow-bg">filename</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">mask</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">mask</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">columns</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">columns</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">rows</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">rows</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">kwargs</span>
-<span class="ansi-green-fg">    318</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">)</span>
-<span class="ansi-green-fg">    320</span> <span class="ansi-bold" style="color: rgb(0,135,0)">elif</span> engine == <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">fiona</span><span class="ansi-yellow-fg">&#34;</span>:
-<span class="ansi-green-fg">    321</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> pd.api.types.is_file_like(filename):
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\micromamba\envs\pyclass-docs\Lib\site-packages\geopandas\io\file.py:322</span>, in <span class="ansi-cyan-fg">_read_file</span><span class="ansi-blue-fg">(filename, bbox, mask, columns, rows, engine, **kwargs)</span>
+<span class="ansi-green-fg">    319</span>             filename = response.read()
+<span class="ansi-green-fg">    321</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> engine == <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">pyogrio</span><span class="ansi-yellow-fg">&#34;</span>:
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">322</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">_read_file_pyogrio</span><span class="ansi-black-fg ansi-yellow-bg">(</span>
+<span class="ansi-green-fg">    323</span> <span class="ansi-black-fg ansi-yellow-bg">        </span><span class="ansi-black-fg ansi-yellow-bg">filename</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">mask</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">mask</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">columns</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">columns</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">rows</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">rows</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">kwargs</span>
+<span class="ansi-green-fg">    324</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">    326</span> <span class="ansi-bold" style="color: rgb(0,135,0)">elif</span> engine == <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">fiona</span><span class="ansi-yellow-fg">&#34;</span>:
+<span class="ansi-green-fg">    327</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> pd.api.types.is_file_like(filename):
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/micromamba/envs/pyclass-docs/lib/python3.14/site-packages/geopandas/io/file.py:576</span>, in <span class="ansi-cyan-fg">_read_file_pyogrio</span><span class="ansi-blue-fg">(path_or_bytes, bbox, mask, rows, **kwargs)</span>
-<span class="ansi-green-fg">    567</span>     warnings.warn(
-<span class="ansi-green-fg">    568</span>         <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">The </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">include_fields</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> and </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">ignore_fields</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> keywords are deprecated, and </span><span class="ansi-yellow-fg">&#34;</span>
-<span class="ansi-green-fg">    569</span>         <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">will be removed in a future release. You can use the </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">columns</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> keyword </span><span class="ansi-yellow-fg">&#34;</span>
-<span class="ansi-green-fg">   (...)</span><span class="ansi-green-fg">    572</span>         stacklevel=<span class="ansi-green-fg">3</span>,
-<span class="ansi-green-fg">    573</span>     )
-<span class="ansi-green-fg">    574</span>     kwargs[<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">columns</span><span class="ansi-yellow-fg">&#34;</span>] = kwargs.pop(<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">include_fields</span><span class="ansi-yellow-fg">&#34;</span>)
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">576</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">pyogrio</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">read_dataframe</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">path_or_bytes</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">kwargs</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\micromamba\envs\pyclass-docs\Lib\site-packages\geopandas\io\file.py:582</span>, in <span class="ansi-cyan-fg">_read_file_pyogrio</span><span class="ansi-blue-fg">(path_or_bytes, bbox, mask, rows, **kwargs)</span>
+<span class="ansi-green-fg">    573</span>     warnings.warn(
+<span class="ansi-green-fg">    574</span>         <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">The </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">include_fields</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> and </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">ignore_fields</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> keywords are deprecated, and </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">    575</span>         <span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">will be removed in a future release. You can use the </span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg">columns</span><span class="ansi-yellow-fg">&#39;</span><span class="ansi-yellow-fg"> keyword </span><span class="ansi-yellow-fg">&#34;</span>
+<span class="ansi-green-fg">   (...)</span><span class="ansi-green-fg">    578</span>         stacklevel=<span class="ansi-green-fg">3</span>,
+<span class="ansi-green-fg">    579</span>     )
+<span class="ansi-green-fg">    580</span>     kwargs[<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">columns</span><span class="ansi-yellow-fg">&#34;</span>] = kwargs.pop(<span class="ansi-yellow-fg">&#34;</span><span class="ansi-yellow-fg">include_fields</span><span class="ansi-yellow-fg">&#34;</span>)
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">582</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-black-fg ansi-yellow-bg">pyogrio</span><span class="ansi-black-fg ansi-yellow-bg">.</span><span class="ansi-black-fg ansi-yellow-bg">read_dataframe</span><span class="ansi-black-fg ansi-yellow-bg">(</span><span class="ansi-black-fg ansi-yellow-bg">path_or_bytes</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">bbox</span><span class="ansi-black-fg ansi-yellow-bg">,</span><span class="ansi-black-fg ansi-yellow-bg"> </span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">*</span><span class="ansi-black-fg ansi-yellow-bg">kwargs</span><span class="ansi-black-fg ansi-yellow-bg">)</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/micromamba/envs/pyclass-docs/lib/python3.14/site-packages/pyogrio/geopandas.py:382</span>, in <span class="ansi-cyan-fg">read_dataframe</span><span class="ansi-blue-fg">(path_or_buffer, layer, encoding, columns, read_geometry, force_2d, skip_features, max_features, where, bbox, mask, fids, sql, sql_dialect, fid_as_index, use_arrow, on_invalid, arrow_to_pandas_kwargs, datetime_as_string, mixed_offsets_as_utc, **kwargs)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\micromamba\envs\pyclass-docs\Lib\site-packages\pyogrio\geopandas.py:382</span>, in <span class="ansi-cyan-fg">read_dataframe</span><span class="ansi-blue-fg">(path_or_buffer, layer, encoding, columns, read_geometry, force_2d, skip_features, max_features, where, bbox, mask, fids, sql, sql_dialect, fid_as_index, use_arrow, on_invalid, arrow_to_pandas_kwargs, datetime_as_string, mixed_offsets_as_utc, **kwargs)</span>
 <span class="ansi-green-fg">    374</span> gdal_force_2d = <span class="ansi-bold" style="color: rgb(0,135,0)">False</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> use_arrow <span class="ansi-bold" style="color: rgb(0,135,0)">else</span> force_2d
 <span class="ansi-green-fg">    376</span> <span style="color: rgb(95,135,135)"># Always read datetimes as string values to preserve (mixed) time zone info</span>
 <span class="ansi-green-fg">    377</span> <span style="color: rgb(95,135,135)"># correctly. If arrow is not used, it is needed because numpy does not</span>
@@ -591,7 +591,7 @@
 <span class="ansi-green-fg">    402</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> use_arrow:
 <span class="ansi-green-fg">    403</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">import</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-intense-fg ansi-bold">pyarrow</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-bold" style="color: rgb(0,135,0)">as</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-intense-fg ansi-bold">pa</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/micromamba/envs/pyclass-docs/lib/python3.14/site-packages/pyogrio/raw.py:200</span>, in <span class="ansi-cyan-fg">read</span><span class="ansi-blue-fg">(path_or_buffer, layer, encoding, columns, read_geometry, force_2d, skip_features, max_features, where, bbox, mask, fids, sql, sql_dialect, return_fids, datetime_as_string, **kwargs)</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\micromamba\envs\pyclass-docs\Lib\site-packages\pyogrio\raw.py:200</span>, in <span class="ansi-cyan-fg">read</span><span class="ansi-blue-fg">(path_or_buffer, layer, encoding, columns, read_geometry, force_2d, skip_features, max_features, where, bbox, mask, fids, sql, sql_dialect, return_fids, datetime_as_string, **kwargs)</span>
 <span class="ansi-green-fg">     59</span> <span class="ansi-yellow-fg">&#34;&#34;&#34;Read OGR data source into numpy arrays.</span>
 <span class="ansi-green-fg">     60</span>
 <span class="ansi-green-fg">     61</span> <span class="ansi-yellow-fg">IMPORTANT: non-linear geometry types (e.g., MultiSurface) are converted</span>
@@ -618,13 +618,13 @@
 <span class="ansi-green-fg">    217</span> <span class="ansi-black-fg ansi-yellow-bg">    </span><span class="ansi-black-fg ansi-yellow-bg">datetime_as_string</span><span class="ansi-black-fg ansi-yellow-bg">=</span><span class="ansi-black-fg ansi-yellow-bg">datetime_as_string</span><span class="ansi-black-fg ansi-yellow-bg">,</span>
 <span class="ansi-green-fg">    218</span> <span class="ansi-black-fg ansi-yellow-bg">)</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">pyogrio/_io.pyx:1412</span>, in <span class="ansi-cyan-fg">pyogrio._io.ogr_read</span><span class="ansi-blue-fg">()</span>
-<span class="ansi-green-fg">-&gt; </span><span class="ansi-green-fg">1412</span> <span class="ansi-yellow-fg">&#39;Could not get source, probably due dynamically evaluated source code.&#39;</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">pyogrio/_io.pyx:1708</span>, in <span class="ansi-cyan-fg">pyogrio._io.ogr_read</span><span class="ansi-blue-fg">()</span>
+<span class="ansi-green-fg">-&gt; </span><span class="ansi-green-fg">1708</span> <span class="ansi-yellow-fg">&#39;Could not get source, probably due dynamically evaluated source code.&#39;</span>
 
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">pyogrio/_io.pyx:262</span>, in <span class="ansi-cyan-fg">pyogrio._io.ogr_open</span><span class="ansi-blue-fg">()</span>
-<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">262</span> <span class="ansi-yellow-fg">&#39;Could not get source, probably due dynamically evaluated source code.&#39;</span>
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">pyogrio/_io.pyx:290</span>, in <span class="ansi-cyan-fg">pyogrio._io.ogr_open</span><span class="ansi-blue-fg">()</span>
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">290</span> <span class="ansi-yellow-fg">&#39;Could not get source, probably due dynamically evaluated source code.&#39;</span>
 
-<span class="ansi-red-fg">DataSourceError</span>: data/unstructured_grid_data/basin_boundary.shp: No such file or directory
+<span class="ansi-red-fg">DataSourceError</span>: data\unstructured_grid_data\basin_boundary.shp: No such file or directory
 </pre></div></div>
 </div>
 <p>Plot up the basin boundary with the existing raster</p>
@@ -634,13 +634,13 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 <span class="n">rstr</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;None&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"None"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 <span class="n">info</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;monitoring_location_number&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"monitoring_location_number"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab20&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"tab20"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fontsize&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontsize"</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
 <span class="p">);</span>
 </pre></div>
 </div>
@@ -676,7 +676,7 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">sgrid</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersect</span><span class="p">(</span><span class="n">basindf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">contains_centroid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">rowcol</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+<span class="n">rowcol</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"cellids"</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -791,13 +791,13 @@
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
 
-<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;None&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"None"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 <span class="n">sitedf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;monitoring_location_number&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"monitoring_location_number"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab20&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"tab20"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fontsize&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontsize"</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
     <span class="n">zorder</span><span class="o">=</span><span class="mi">6</span>
 <span class="p">);</span>
 </pre></div>
@@ -835,14 +835,14 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">nhddf</span> <span class="o">=</span> <span class="n">nldi</span><span class="o">.</span><span class="n">get_flowlines</span><span class="p">(</span>
-        <span class="n">navigation_mode</span><span class="o">=</span><span class="s2">&quot;UT&quot;</span><span class="p">,</span>
+        <span class="n">navigation_mode</span><span class="o">=</span><span class="s2">"UT"</span><span class="p">,</span>
         <span class="n">distance</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span>
-        <span class="n">feature_source</span><span class="o">=</span><span class="s2">&quot;nwissite&quot;</span><span class="p">,</span>
+        <span class="n">feature_source</span><span class="o">=</span><span class="s2">"nwissite"</span><span class="p">,</span>
         <span class="n">feature_id</span><span class="o">=</span><span class="n">sitedf</span><span class="o">.</span><span class="n">monitoring_location_id</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="n">nhddf</span> <span class="o">=</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="n">epsg</span><span class="p">)</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">NameError</span><span class="p">):</span>
-    <span class="n">nhddf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;nhd_streams.shp&quot;</span><span class="p">)</span>
+    <span class="n">nhddf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"nhd_streams.shp"</span><span class="p">)</span>
 
 <span class="n">nhddf</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
@@ -913,7 +913,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rowcols</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">sgrid</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
-    <span class="n">rcs</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+    <span class="n">rcs</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
     <span class="n">rowcols</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rcs</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -969,8 +969,8 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">sgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
@@ -1090,13 +1090,13 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">rfgrid</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersect</span><span class="p">(</span><span class="n">basindf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">contains_centroid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">rowcol</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+<span class="n">rowcol</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"cellids"</span><span class="p">]</span>
 
 <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">rowcol</span><span class="p">))</span>
 <span class="n">idomain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nlay</span><span class="p">,</span> <span class="n">nrow</span><span class="p">,</span> <span class="n">ncol</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
 <span class="n">idomain</span><span class="p">[:,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
 
-<span class="c1"># tricky way so we don&#39;t have to recreate the grid</span>
+<span class="c1"># tricky way so we don't have to recreate the grid</span>
 <span class="n">rfgrid</span><span class="o">.</span><span class="n">_idomain</span> <span class="o">=</span> <span class="n">idomain</span>
 </pre></div>
 </div>
@@ -1123,10 +1123,10 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span>
-    <span class="n">rfgrid</span><span class="p">,</span> <span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">rfgrid</span><span class="p">,</span> <span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 
-<span class="c1"># tricky way so we don&#39;t have to recreate the grid</span>
+<span class="c1"># tricky way so we don't have to recreate the grid</span>
 <span class="n">rfgrid</span><span class="o">.</span><span class="n">_top</span> <span class="o">=</span> <span class="n">top</span>
 </pre></div>
 </div>
@@ -1154,18 +1154,18 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">rfgrid</span><span class="p">)</span>
-<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">rfgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">rfgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
 <span class="n">ib</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
 
-<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;None&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"None"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 <span class="n">sitedf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;monitoring_location_number&quot;</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"monitoring_location_number"</span><span class="p">,</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;tab20&quot;</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="s2">"tab20"</span><span class="p">,</span>
     <span class="n">legend</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;fontsize&quot;</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
+    <span class="n">legend_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"fontsize"</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
     <span class="n">zorder</span><span class="o">=</span><span class="mi">6</span>
 <span class="p">);</span>
 </pre></div>
@@ -1219,7 +1219,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lgr_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;lgr_bound.shp&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lgr_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"lgr_bound.shp"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1230,8 +1230,8 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">sgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
-<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
@@ -1324,7 +1324,7 @@
 
 <span class="n">gix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">sgrid</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">gix</span><span class="o">.</span><span class="n">intersect</span><span class="p">(</span><span class="n">lgr_gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">cid</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+<span class="n">cid</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"cellids"</span><span class="p">]</span>
 
 <span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">cid</span><span class="p">))</span>
 <span class="n">idomainp</span><span class="p">[:,</span> <span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1414,7 +1414,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">childtop</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span><span class="n">childgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">childtop</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span><span class="n">childgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">childtop</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">childgrid</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
@@ -1465,7 +1465,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">childgrid</span><span class="p">)</span>
 <span class="n">cstrmcells</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
-    <span class="n">rcs</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+    <span class="n">rcs</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rowcol</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">cstrmcells</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rcs</span><span class="p">))</span>
 
@@ -1504,16 +1504,16 @@
 <span class="n">ptop</span> <span class="o">=</span> <span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">ptop</span><span class="p">[</span><span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
 <span class="n">strms</span><span class="p">[</span><span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-<span class="n">pc</span> <span class="o">=</span> <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">ptop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">ptop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 
 <span class="c1"># plot the child</span>
 <span class="n">pmvc</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">childgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="n">sgrid</span><span class="o">.</span><span class="n">extent</span><span class="p">)</span>
-<span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">childtop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-<span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">cstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">childtop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+<span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">cstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">pc</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.7</span><span class="p">);</span>
 </pre></div>
@@ -1553,7 +1553,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gridgen_dir</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">&quot;sagehen_gridgen&quot;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gridgen_dir</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">"sagehen_gridgen"</span>
 <span class="n">gridgen_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1566,7 +1566,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="n">Gridgen</span><span class="p">(</span><span class="n">sgrid</span><span class="p">,</span> <span class="n">model_ws</span><span class="o">=</span><span class="n">gridgen_dir</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
     <span class="n">xy</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">geom</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">xy</span><span class="p">))</span>
-    <span class="n">g</span><span class="o">.</span><span class="n">add_refinement_features</span><span class="p">([</span><span class="n">xy</span><span class="p">,],</span> <span class="s2">&quot;line&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,])</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">add_refinement_features</span><span class="p">([</span><span class="n">xy</span><span class="p">,],</span> <span class="s2">"line"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,])</span>
 </pre></div>
 </div>
 </div>
@@ -1613,7 +1613,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gridprops</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">get_gridprops_disv</span><span class="p">()</span>
-<span class="n">gridprops</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;nvert&quot;</span><span class="p">)</span>
+<span class="n">gridprops</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"nvert"</span><span class="p">)</span>
 
 <span class="n">quadgrid</span> <span class="o">=</span> <span class="n">VertexGrid</span><span class="p">(</span><span class="o">**</span><span class="n">gridprops</span><span class="p">)</span>
 <span class="n">quadgrid</span><span class="o">.</span><span class="n">extent</span>
@@ -1642,7 +1642,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create the top array</span>
-<span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span><span class="n">quadgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">)</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span><span class="n">quadgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span>
 <span class="n">quadgrid</span><span class="o">.</span><span class="n">_top</span> <span class="o">=</span> <span class="n">top</span>
 </pre></div>
 </div>
@@ -1669,7 +1669,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># create the idomain array</span>
 <span class="n">idomain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">quadgrid</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
 <span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">quadgrid</span><span class="p">)</span>
-<span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersect</span><span class="p">(</span><span class="n">basindf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">contains_centroid</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+<span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersect</span><span class="p">(</span><span class="n">basindf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">contains_centroid</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
 
 <span class="n">idomain</span><span class="p">[:,</span> <span class="nb">list</span><span class="p">(</span><span class="n">nodes</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
 <span class="n">quadgrid</span><span class="o">.</span><span class="n">_idomain</span> <span class="o">=</span> <span class="n">idomain</span>
@@ -1701,7 +1701,7 @@
 <span class="n">qstr</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">quadgrid</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
     <span class="n">qstr</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -1756,7 +1756,7 @@
 
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">quadgrid</span><span class="p">)</span>
 <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">quadgrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">qstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">qstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
@@ -1798,7 +1798,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tri_dir</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">&quot;sagehen_tri&quot;</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tri_dir</span> <span class="o">=</span> <span class="n">data_ws</span> <span class="o">/</span> <span class="s2">"sagehen_tri"</span>
 <span class="n">tri_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1831,7 +1831,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bufgdf</span> <span class="o">=</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">dissolve</span><span class="p">()</span>
-<span class="n">bufgdf</span><span class="p">[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">bufgdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">join_style</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">bufgdf</span><span class="p">[</span><span class="s2">"geometry"</span><span class="p">]</span> <span class="o">=</span> <span class="n">bufgdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">cap_style</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">join_style</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">bufgdf</span><span class="o">.</span><span class="n">plot</span><span class="p">();</span>
 </pre></div>
 </div>
@@ -1985,7 +1985,7 @@
     <span class="n">idomain</span><span class="o">=</span><span class="n">idomain</span><span class="p">,</span>
     <span class="n">top</span><span class="o">=</span><span class="n">top</span><span class="p">,</span>
     <span class="n">botm</span><span class="o">=</span><span class="n">botm</span><span class="p">,</span>
-    <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:26911&quot;</span><span class="p">,</span>
+    <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:26911"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">trigrid</span><span class="o">.</span><span class="n">extent</span>
 </pre></div>
@@ -2012,7 +2012,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span>
-    <span class="n">trigrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">trigrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 <span class="n">trigrid</span><span class="o">.</span><span class="n">_top</span> <span class="o">=</span> <span class="n">top</span>
 </pre></div>
@@ -2042,7 +2042,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tristr</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">trigrid</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
     <span class="n">tristr</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
 
 <span class="n">tristrms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">trigrid</span><span class="o">.</span><span class="n">ncpl</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
@@ -2076,7 +2076,7 @@
 
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">trigrid</span><span class="p">)</span>
 <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">trigrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">tristrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">tristrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
@@ -2143,9 +2143,9 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gridprops</span> <span class="o">=</span> <span class="n">vor</span><span class="o">.</span><span class="n">get_gridprops_vertexgrid</span><span class="p">()</span>
 <span class="n">nlay</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="n">idomain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">gridprops</span><span class="p">[</span><span class="s2">&quot;ncpl&quot;</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">idomain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">gridprops</span><span class="p">[</span><span class="s2">"ncpl"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
 <span class="n">top</span> <span class="o">=</span> <span class="n">idomain</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-<span class="n">botm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nlay</span><span class="p">,</span> <span class="n">gridprops</span><span class="p">[</span><span class="s2">&quot;ncpl&quot;</span><span class="p">]))</span>
+<span class="n">botm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">nlay</span><span class="p">,</span> <span class="n">gridprops</span><span class="p">[</span><span class="s2">"ncpl"</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -2196,7 +2196,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">rstr</span><span class="o">.</span><span class="n">resample_to_grid</span><span class="p">(</span>
-    <span class="n">vorgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">vorgrid</span><span class="p">,</span> <span class="n">band</span><span class="o">=</span><span class="n">rstr</span><span class="o">.</span><span class="n">bands</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span> <span class="n">extrapolate_edges</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 <span class="n">vorgrid</span><span class="o">.</span><span class="n">_top</span> <span class="o">=</span> <span class="n">top</span>
 </pre></div>
@@ -2226,7 +2226,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">vorst</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">ix</span> <span class="o">=</span> <span class="n">GridIntersect</span><span class="p">(</span><span class="n">vorgrid</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">geom</span> <span class="ow">in</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">values</span><span class="p">:</span>
-    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">&quot;cellids&quot;</span><span class="p">]</span>
+    <span class="n">nodes</span> <span class="o">=</span> <span class="n">ix</span><span class="o">.</span><span class="n">intersects</span><span class="p">(</span><span class="n">geom</span><span class="p">)[</span><span class="s2">"cellids"</span><span class="p">]</span>
     <span class="n">vorst</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
 
 <span class="n">vorstrms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">vorgrid</span><span class="o">.</span><span class="n">ncpl</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
@@ -2260,7 +2260,7 @@
 
 <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">vorgrid</span><span class="p">)</span>
 <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorgrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
 <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
@@ -2308,74 +2308,74 @@
 
     <span class="c1"># structured grid</span>
     <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">sgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&quot;A. &quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;Structured Grid&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"A. "</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"Structured Grid"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># non-uniform DIS</span>
     <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">rfgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">rfgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">rfgrid</span><span class="o">.</span><span class="n">top</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">)</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">&quot;B.&quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;Structured Grid: non-uniform&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"B."</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"Structured Grid: non-uniform"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># LGR grid</span>
     <span class="n">pmvp</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">sgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
     <span class="n">ptop</span> <span class="o">=</span> <span class="n">sgrid</span><span class="o">.</span><span class="n">top</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">ptop</span><span class="p">[</span><span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
     <span class="n">strms</span><span class="p">[</span><span class="n">crow</span><span class="p">,</span> <span class="n">ccol</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-    <span class="n">pc</span> <span class="o">=</span> <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">ptop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-    <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pc</span> <span class="o">=</span> <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">ptop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+    <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">strms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmvp</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
 
     <span class="n">pmvc</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">childgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
-    <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">childtop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
-    <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">cstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">childtop</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">vmax</span><span class="p">)</span>
+    <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">cstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmvc</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">&quot;C. &quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;LGR Grid&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="s2">"C. "</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"LGR Grid"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># Quadtree grid</span>
     <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">quadgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
     <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">quadgrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">qstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">qstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">&quot;D. &quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;Quadtree Grid&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"D. "</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"Quadtree Grid"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># Triangular grid</span>
     <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">trigrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
     <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">trigrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">tristrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">tristrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="s2">&quot;E. &quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;Triangular Grid&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="s2">"E. "</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"Triangular Grid"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># Voronoi grid</span>
     <span class="n">pmv</span> <span class="o">=</span> <span class="n">PlotMapView</span><span class="p">(</span><span class="n">modelgrid</span><span class="o">=</span><span class="n">vorgrid</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
     <span class="n">pc</span> <span class="o">=</span> <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorgrid</span><span class="o">.</span><span class="n">top</span><span class="p">)</span>
-    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+    <span class="n">pmv</span><span class="o">.</span><span class="n">plot_array</span><span class="p">(</span><span class="n">vorstrms</span><span class="p">,</span> <span class="n">masked_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds_r"</span><span class="p">)</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_inactive</span><span class="p">()</span>
     <span class="n">pmv</span><span class="o">.</span><span class="n">plot_grid</span><span class="p">(</span><span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
     <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
-    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s2">&quot;F. &quot;</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">&quot;Voronoi Grid&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
+    <span class="n">styles</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s2">"F. "</span><span class="p">,</span> <span class="n">heading</span><span class="o">=</span><span class="s2">"Voronoi Grid"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.08</span><span class="p">)</span>
 
     <span class="c1"># colorbar</span>
 
 
-    <span class="c1"># ax5.spines[[&quot;left&quot;, &quot;right&quot;, &quot;top&quot;, &quot;bottom&quot;]].set_visible(False)</span>
+    <span class="c1"># ax5.spines[["left", "right", "top", "bottom"]].set_visible(False)</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
         <span class="n">pc</span><span class="p">,</span>
         <span class="n">ax</span><span class="o">=</span><span class="n">axm</span><span class="p">,</span>
-        <span class="n">location</span><span class="o">=</span><span class="s2">&quot;top&quot;</span><span class="p">,</span>
-        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Land surface elevation, in meters&quot;</span><span class="p">,</span>
+        <span class="n">location</span><span class="o">=</span><span class="s2">"top"</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s2">"Land surface elevation, in meters"</span><span class="p">,</span>
         <span class="n">shrink</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
         <span class="n">fraction</span><span class="o">=</span><span class="mf">.05</span>
     <span class="p">)</span>
@@ -2442,14 +2442,14 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">epsg</span> <span class="o">=</span> <span class="mi">5070</span>  <span class="c1"># NAD83 CONUS Albers</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">lsr_gauge_id</span> <span class="o">=</span> <span class="s2">&quot;USGS-14141500&quot;</span>
+    <span class="n">lsr_gauge_id</span> <span class="o">=</span> <span class="s2">"USGS-14141500"</span>
     <span class="n">basindf</span> <span class="o">=</span> <span class="n">nldi</span><span class="o">.</span><span class="n">get_basin</span><span class="p">(</span>
-        <span class="n">feature_source</span><span class="o">=</span><span class="s2">&quot;nwissite&quot;</span><span class="p">,</span> <span class="n">feature_id</span><span class="o">=</span><span class="n">lsr_gauge_id</span>
+        <span class="n">feature_source</span><span class="o">=</span><span class="s2">"nwissite"</span><span class="p">,</span> <span class="n">feature_id</span><span class="o">=</span><span class="n">lsr_gauge_id</span>
     <span class="p">)</span>
     <span class="n">basindf</span> <span class="o">=</span> <span class="n">basindf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="n">epsg</span><span class="p">)</span>
-    <span class="n">basindf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;little_sandy_basin.shp&quot;</span><span class="p">)</span>
+    <span class="n">basindf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"little_sandy_basin.shp"</span><span class="p">)</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">NameError</span><span class="p">):</span>
-    <span class="n">basindf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;little_sandy_basin.shp&quot;</span><span class="p">)</span>
+    <span class="n">basindf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"little_sandy_basin.shp"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2459,15 +2459,15 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="n">nhddf</span> <span class="o">=</span> <span class="n">nldi</span><span class="o">.</span><span class="n">get_flowlines</span><span class="p">(</span>
-        <span class="n">navigation_mode</span><span class="o">=</span><span class="s2">&quot;UM&quot;</span><span class="p">,</span>
+        <span class="n">navigation_mode</span><span class="o">=</span><span class="s2">"UM"</span><span class="p">,</span>
         <span class="n">distance</span><span class="o">=</span><span class="mi">9999</span><span class="p">,</span>
-        <span class="n">feature_source</span><span class="o">=</span><span class="s2">&quot;nwissite&quot;</span><span class="p">,</span>
+        <span class="n">feature_source</span><span class="o">=</span><span class="s2">"nwissite"</span><span class="p">,</span>
         <span class="n">feature_id</span><span class="o">=</span><span class="n">lsr_gauge_id</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">nhddf</span> <span class="o">=</span> <span class="n">nhddf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">epsg</span><span class="o">=</span><span class="n">epsg</span><span class="p">)</span>
-    <span class="n">nhddf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;little_sandy_river_main.shp&quot;</span><span class="p">)</span>
+    <span class="n">nhddf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"little_sandy_river_main.shp"</span><span class="p">)</span>
 <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ConnectionError</span><span class="p">,</span> <span class="ne">NameError</span><span class="p">):</span>
-    <span class="n">nhddf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">&quot;little_sandy_river_main.shp&quot;</span><span class="p">)</span>
+    <span class="n">nhddf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">geospatial_ws</span> <span class="o">/</span> <span class="s2">"little_sandy_river_main.shp"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2478,7 +2478,7 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
-<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;None&quot;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;k&quot;</span><span class="p">)</span>
+<span class="n">basindf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"None"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"k"</span><span class="p">)</span>
 <span class="n">nhddf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">ctx</span><span class="o">.</span><span class="n">add_basemap</span><span class="p">(</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
@@ -2564,7 +2564,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2022-2026, USGS Python for Hydrology instructors.
-      <span class="lastupdated">Last updated on Aug 12, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 
