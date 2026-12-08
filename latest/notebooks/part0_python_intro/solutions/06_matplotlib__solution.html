@@ -502,28 +502,36 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dataretrieval.nwis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nwis</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">dataretrieval.waterdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">waterdata</span>
 </pre></div>
 </div>
 </div>
 <p>Below we retrieve data for two sites and make a simple <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> plot.</p>
-<div class="nbinput nblast docutils container">
+<div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s2">"07010000"</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">site</span> <span class="o">=</span> <span class="s2">"USGS-07010000"</span>
 
 <span class="n">start</span> <span class="o">=</span> <span class="s2">"2015-10-01"</span>
 <span class="n">end</span> <span class="o">=</span> <span class="s2">"2016-09-30"</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">nwis</span><span class="o">.</span><span class="n">get_record</span><span class="p">(</span>
-    <span class="n">sites</span><span class="o">=</span><span class="n">site</span><span class="p">,</span>
-    <span class="n">service</span><span class="o">=</span><span class="s2">"iv"</span><span class="p">,</span>
-    <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
-    <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+<span class="n">data</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">get_continuous</span><span class="p">(</span>
+    <span class="n">monitoring_location_id</span><span class="o">=</span><span class="p">[</span><span class="n">site</span><span class="p">],</span>
+    <span class="n">parameter_code</span><span class="o">=</span><span class="s1">'00060'</span><span class="p">,</span>
+    <span class="n">time</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">start</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span>
+
 <span class="p">)</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Retrieving: continuous · 1 page · 8,760 rows
+</pre></div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
@@ -556,61 +564,101 @@
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>00060</th>
-      <th>00060_cd</th>
-      <th>site_no</th>
-      <th>00065</th>
-      <th>00065_cd</th>
-    </tr>
-    <tr>
-      <th>datetime</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
+      <th>geometry</th>
+      <th>time_series_id</th>
+      <th>monitoring_location_id</th>
+      <th>parameter_code</th>
+      <th>statistic_id</th>
+      <th>time</th>
+      <th>value</th>
+      <th>unit_of_measure</th>
+      <th>approval_status</th>
+      <th>qualifier</th>
+      <th>last_modified</th>
+      <th>method_category</th>
+      <th>continuous_id</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>2015-10-01 05:00:00+00:00</th>
-      <td>167000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>8.95</td>
-      <td>A</td>
+      <th>0</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2015-10-01 00:00:00+00:00</td>
+      <td>164000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:30:29.589514+00:00</td>
+      <td>None</td>
+      <td>819c61d7-c8b0-4402-a8e3-5b134ccc60aa</td>
     </tr>
     <tr>
-      <th>2015-10-01 06:00:00+00:00</th>
-      <td>166000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>8.94</td>
-      <td>A</td>
-    </tr>
-    <tr>
-      <th>2015-10-01 07:00:00+00:00</th>
-      <td>166000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>8.89</td>
-      <td>A</td>
-    </tr>
-    <tr>
-      <th>2015-10-01 08:00:00+00:00</th>
-      <td>166000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>8.86</td>
-      <td>A</td>
-    </tr>
-    <tr>
-      <th>2015-10-01 09:00:00+00:00</th>
+      <th>1</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2015-10-01 01:00:00+00:00</td>
       <td>165000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>8.79</td>
-      <td>A</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:30:29.589514+00:00</td>
+      <td>None</td>
+      <td>66662a12-42ad-4f1e-91c9-117d8c9e584f</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2015-10-01 02:00:00+00:00</td>
+      <td>166000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:30:29.589514+00:00</td>
+      <td>None</td>
+      <td>695e6b3e-48d8-4c0f-8cc9-1bb11a4947f5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2015-10-01 03:00:00+00:00</td>
+      <td>166000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:30:29.589514+00:00</td>
+      <td>None</td>
+      <td>a06cac07-fbee-4e98-8fba-604377d94ce2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2015-10-01 04:00:00+00:00</td>
+      <td>167000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:30:29.589514+00:00</td>
+      <td>None</td>
+      <td>cab83a18-cbc6-4733-8320-74310c202177</td>
     </tr>
     <tr>
       <th>...</th>
@@ -619,57 +667,105 @@
       <td>...</td>
       <td>...</td>
       <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
     </tr>
     <tr>
-      <th>2016-10-01 00:00:00+00:00</th>
-      <td>333000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>20.57</td>
-      <td>A</td>
+      <th>8755</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2016-09-29 20:00:00+00:00</td>
+      <td>318000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:28:09.805854+00:00</td>
+      <td>None</td>
+      <td>5f0bd6f5-cf77-4607-b0e8-c2e9a5e861c8</td>
     </tr>
     <tr>
-      <th>2016-10-01 01:00:00+00:00</th>
-      <td>333000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>20.56</td>
-      <td>A</td>
+      <th>8756</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2016-09-29 21:00:00+00:00</td>
+      <td>320000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:28:09.805854+00:00</td>
+      <td>None</td>
+      <td>2e4ca7ea-4a3d-4410-a33b-7e4769d2d86d</td>
     </tr>
     <tr>
-      <th>2016-10-01 02:00:00+00:00</th>
-      <td>333000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>20.51</td>
-      <td>A</td>
+      <th>8757</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2016-09-29 22:00:00+00:00</td>
+      <td>322000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:28:09.805854+00:00</td>
+      <td>None</td>
+      <td>e3f74385-d91e-454b-bc9b-ae9c7d6dee18</td>
     </tr>
     <tr>
-      <th>2016-10-01 03:00:00+00:00</th>
-      <td>331000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>20.44</td>
-      <td>A</td>
+      <th>8758</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2016-09-29 23:00:00+00:00</td>
+      <td>325000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:28:09.805854+00:00</td>
+      <td>None</td>
+      <td>932a842a-cc7c-45ba-bc65-45f358437f59</td>
     </tr>
     <tr>
-      <th>2016-10-01 04:00:00+00:00</th>
-      <td>331000.0</td>
-      <td>A</td>
-      <td>07010000</td>
-      <td>20.42</td>
-      <td>A</td>
+      <th>8759</th>
+      <td>POINT (-90.17978 38.629)</td>
+      <td>50bec7c48f97417c8b5d749777329d7f</td>
+      <td>USGS-07010000</td>
+      <td>00060</td>
+      <td>00011</td>
+      <td>2016-09-30 00:00:00+00:00</td>
+      <td>327000.0</td>
+      <td>ft^3/s</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-27 18:28:09.805854+00:00</td>
+      <td>None</td>
+      <td>33e8e1b7-d47a-4bbe-a1de-ce4b0ea1a1ad</td>
     </tr>
   </tbody>
 </table>
-<p>8783 rows × 5 columns</p>
+<p>8760 rows × 13 columns</p>
 </div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s2">"00060"</span><span class="p">]</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -679,43 +775,50 @@
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-datetime
-2015-10-01 05:00:00+00:00    167000.0
-2015-10-01 06:00:00+00:00    166000.0
-2015-10-01 07:00:00+00:00    166000.0
-2015-10-01 08:00:00+00:00    166000.0
-2015-10-01 09:00:00+00:00    165000.0
-                               ...
-2016-10-01 00:00:00+00:00    333000.0
-2016-10-01 01:00:00+00:00    333000.0
-2016-10-01 02:00:00+00:00    333000.0
-2016-10-01 03:00:00+00:00    331000.0
-2016-10-01 04:00:00+00:00    331000.0
-Name: 00060, Length: 8783, dtype: float64
+0       164000.0
+1       165000.0
+2       166000.0
+3       166000.0
+4       167000.0
+          ...
+8755    318000.0
+8756    320000.0
+8757    322000.0
+8758    325000.0
+8759    327000.0
+Name: value, Length: 8760, dtype: float64
 </pre></div></div>
 </div>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s2">"00060"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">time</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;Axes: xlabel=&#39;datetime&#39;&gt;
+&lt;Axes: xlabel=&#39;time&#39;&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_31_1.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_31_1.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_32_1.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_32_1.png" />
 </div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -758,7 +861,7 @@ Name: 00060, Length: 8783, dtype: float64
 <p>That was easy, but it isn’t so pretty with overlapping figure axes and labels, right?</p>
 <p>Overlapping figures can be dealt with using the <code class="docutils literal notranslate"><span class="pre">fig.tight_layout</span></code> method, which automatically adjusts the positions of the axes on the figure canvas so that there is no overlapping content:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
@@ -777,7 +880,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_37_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_37_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_38_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_38_0.png" />
 </div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -794,7 +897,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h2>Figure size, aspect ratio and DPI<a class="headerlink" href="#Figure-size,-aspect-ratio-and-DPI" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> allows the aspect ratio, DPI and figure size to be specified when the <code class="docutils literal notranslate"><span class="pre">Figure</span></code> object is created, using the <code class="docutils literal notranslate"><span class="pre">figsize</span></code> and <code class="docutils literal notranslate"><span class="pre">dpi</span></code> keyword arguments. <code class="docutils literal notranslate"><span class="pre">figsize</span></code> is a tuple of the width and height of the figure in inches, and <code class="docutils literal notranslate"><span class="pre">dpi</span></code> is the dots-per-inch (pixel per inch). To create an 800x400 pixel, 100 dots-per-inch figure, we can do:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
@@ -810,7 +913,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_41_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_41_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_42_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_42_0.png" />
 </div>
 </div>
 </section>
@@ -818,7 +921,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h2>Saving figures<a class="headerlink" href="#Saving-figures" title="Link to this heading"></a></h2>
 <p>To save a figure to a file, the <code class="docutils literal notranslate"><span class="pre">savefig</span></code> method in the <code class="docutils literal notranslate"><span class="pre">Figure</span></code> class is used:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_path</span> <span class="o">/</span> <span class="s2">"filename.png"</span><span class="p">)</span>
@@ -827,7 +930,7 @@ Name: 00060, Length: 8783, dtype: float64
 </div>
 <p>The DPI can also optionally be specified and different different output formats selected:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_path</span> <span class="o">/</span> <span class="s2">"filename.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
@@ -839,7 +942,7 @@ Name: 00060, Length: 8783, dtype: float64
 <p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> can generate high-quality output in a number formats, including PNG, JPG, EPS, SVG, and PDF. For scientific papers, use PDF whenever possible. (<span class="math notranslate nohighlight">\(\LaTeX\)</span> documents compiled with <code class="docutils literal notranslate"><span class="pre">pdflatex</span></code> can include PDFs using the <code class="docutils literal notranslate"><span class="pre">includegraphics</span></code> command <span class="math notranslate nohighlight">\(-\)</span> PDFs can also be edited using Adobe Illustrator and other similar graphics programs).</p>
 <p>The figure type (pdf, png, <em>etc.</em>) can be changed simply by changing the file extension.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_path</span> <span class="o">/</span> <span class="s2">"filename.svg"</span><span class="p">)</span>
@@ -854,7 +957,7 @@ Name: 00060, Length: 8783, dtype: float64
 <p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> has great support for <span class="math notranslate nohighlight">\(\LaTeX\)</span>. All that is required to incorporate <span class="math notranslate nohighlight">\(\LaTeX\)</span> text is to encapsulate any text (legend, title, label, etc.) in dollar signs. For example, <code class="docutils literal notranslate"><span class="pre">'$y=x^3$'</span></code>.</p>
 <p>But here we can run into a slightly subtle problem with <span class="math notranslate nohighlight">\(\LaTeX\)</span> code and Python text strings. In <span class="math notranslate nohighlight">\(\LaTeX\)</span>, the backslash is frequently used in commands, for example <code class="docutils literal notranslate"><span class="pre">\alpha</span></code> to produce the symbol <span class="math notranslate nohighlight">\(\alpha\)</span>. But the backslash already has a meaning in Python strings (the escape code character). To avoid Python messing up our latex code, we need to use “raw” text strings. Raw text strings are prepended with an ‘<code class="docutils literal notranslate"><span class="pre">r</span></code>’, like <code class="docutils literal notranslate"><span class="pre">r'\alpha'</span></code> instead of <code class="docutils literal notranslate"><span class="pre">'\alpha'</span></code>:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -872,7 +975,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_49_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_49_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_50_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_50_0.png" />
 </div>
 </div>
 </section>
@@ -883,7 +986,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h3>Plot range<a class="headerlink" href="#Plot-range" title="Link to this heading"></a></h3>
 <p>Axes ranges can be configured using the <code class="docutils literal notranslate"><span class="pre">set_ylim</span></code> and <code class="docutils literal notranslate"><span class="pre">set_xlim</span></code> methods in the axis object, or <code class="docutils literal notranslate"><span class="pre">axis('tight')</span></code> for automatrically getting “tightly fitted” axes ranges:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -906,7 +1009,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_51_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_51_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_52_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_52_0.png" />
 </div>
 </div>
 </section>
@@ -914,7 +1017,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h3>Logarithmic scale<a class="headerlink" href="#Logarithmic-scale" title="Link to this heading"></a></h3>
 <p>It is also possible to set a logarithmic scale for one or both axes. This functionality is in fact only one application of a more general transformation system in <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>. Each of the axes’ scales are set separately using <code class="docutils literal notranslate"><span class="pre">set_xscale</span></code> and <code class="docutils literal notranslate"><span class="pre">set_yscale</span></code> methods which accept one parameter (with the value “log” in this case):</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -932,7 +1035,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_53_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_53_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_54_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_54_0.png" />
 </div>
 </div>
 <p>Logarithmic scales can also be specified using <code class="docutils literal notranslate"><span class="pre">semilogx()</span></code>, <code class="docutils literal notranslate"><span class="pre">semilogy()</span></code>, or <code class="docutils literal notranslate"><span class="pre">loglog()</span></code>. What are the differences in the figures plotted using <code class="docutils literal notranslate"><span class="pre">.set_yscale(&quot;log&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">.semilogy()</span></code>?</p>
@@ -941,7 +1044,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h3>Placement of ticks and custom tick labels<a class="headerlink" href="#Placement-of-ticks-and-custom-tick-labels" title="Link to this heading"></a></h3>
 <p>The axis ticks can be explicitly set using with <code class="docutils literal notranslate"><span class="pre">set_xticks</span></code> and <code class="docutils literal notranslate"><span class="pre">set_yticks</span></code>, which both take a list of values for where on the axis the ticks are to be placed. The <code class="docutils literal notranslate"><span class="pre">set_xticklabels</span></code> and <code class="docutils literal notranslate"><span class="pre">set_yticklabels</span></code> methods can be used to provide a list of custom text labels for each tick location:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -965,7 +1068,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_55_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_55_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_56_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_56_0.png" />
 </div>
 </div>
 <p>There are a number of more advanced methods for controlling major and minor tick placement in <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> figures, such as automatic placement according to different policies. See <a class="reference external" href="http://">http://</a><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.org/api/ticker_api.html for details.</p>
@@ -974,7 +1077,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h3>Axis grid<a class="headerlink" href="#Axis-grid" title="Link to this heading"></a></h3>
 <p>With the <code class="docutils literal notranslate"><span class="pre">grid</span></code> method in the axis object, grid lines can be turned on and off. The appearance of the grid lines can also be customized using the same keyword arguments as the <code class="docutils literal notranslate"><span class="pre">plot</span></code> function:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
@@ -993,7 +1096,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_57_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_57_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_58_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_58_0.png" />
 </div>
 </div>
 </section>
@@ -1001,7 +1104,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h3>Twin axes<a class="headerlink" href="#Twin-axes" title="Link to this heading"></a></h3>
 <p>Sometimes it is useful to have dual x or y axes in a figure; for example, when plotting curves with different units together. <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> supports this with the <code class="docutils literal notranslate"><span class="pre">twinx</span></code> and <code class="docutils literal notranslate"><span class="pre">twiny</span></code> functions:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1023,7 +1126,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_59_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_59_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_60_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_60_0.png" />
 </div>
 </div>
 </section>
@@ -1032,7 +1135,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h2>Other 2D plot styles<a class="headerlink" href="#Other-2D-plot-styles" title="Link to this heading"></a></h2>
 <p>In addition to the regular <code class="docutils literal notranslate"><span class="pre">plot</span></code> method, there are a number of other functions for generating different kind of plots. See the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> plot gallery for a complete list of available plot types: <a class="reference external" href="http://">http://</a><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.org/gallery.html. Some of the more useful ones are show below:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
@@ -1058,13 +1161,13 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_61_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_61_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_62_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_62_0.png" />
 </div>
 </div>
 <section id="Histograms">
 <h3>Histograms<a class="headerlink" href="#Histograms" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># A histogram</span>
@@ -1085,7 +1188,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_63_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_63_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_64_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_64_0.png" />
 </div>
 </div>
 </section>
@@ -1094,7 +1197,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h2>Text annotation<a class="headerlink" href="#Text-annotation" title="Link to this heading"></a></h2>
 <p>Annotating text in <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> figures can be done using the <code class="docutils literal notranslate"><span class="pre">text</span></code> function. It supports LaTeX formatting just like axis label texts and titles:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1110,7 +1213,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_65_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_65_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_66_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_66_0.png" />
 </div>
 </div>
 </section>
@@ -1118,7 +1221,7 @@ Name: 00060, Length: 8783, dtype: float64
 <h2>Colormap and contour figures<a class="headerlink" href="#Colormap-and-contour-figures" title="Link to this heading"></a></h2>
 <p>Colormaps and contour figures are useful for plotting functions of two variables. A colormap will be used to encode one dimension of the data in most of these functions. There are a number of predefined colormaps. It is relatively straightforward to define custom colormaps. For a list of pre-defined colormaps, see: <a class="reference external" href="http://www.scipy.org/Cookbook/">http://www.scipy.org/Cookbook/</a><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>/Show_colormaps</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.7</span>
@@ -1136,7 +1239,7 @@ Name: 00060, Length: 8783, dtype: float64
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">phi_m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
@@ -1149,7 +1252,7 @@ Name: 00060, Length: 8783, dtype: float64
 <section id="pcolor">
 <h3>pcolor<a class="headerlink" href="#pcolor" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1170,14 +1273,14 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_70_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_70_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_71_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_71_0.png" />
 </div>
 </div>
 </section>
 <section id="imshow">
 <h3>imshow<a class="headerlink" href="#imshow" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1199,14 +1302,14 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_72_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_72_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_73_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_73_0.png" />
 </div>
 </div>
 </section>
 <section id="contour">
 <h3>contour<a class="headerlink" href="#contour" title="Link to this heading"></a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
@@ -1225,7 +1328,7 @@ Name: 00060, Length: 8783, dtype: float64
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_74_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_74_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_75_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_75_0.png" />
 </div>
 </div>
 </section>
@@ -1238,7 +1341,7 @@ Name: 00060, Length: 8783, dtype: float64
 and updating the current font.</p>
 <p>Addition information on use of flopy styles can be found in <a class="reference external" href="https://github.com/modflowpy/flopy/blob/develop/examples/Notebooks/flopy3.3_PlotMapView.ipynb">https://github.com/modflowpy/flopy/blob/develop/examples/Notebooks/flopy3.3_PlotMapView.ipynb</a> and <a class="reference external" href="https://github.com/modflowpy/flopy/blob/develop/examples/Notebooks/flopy3.3_PlotCrossSection.ipynb">https://github.com/modflowpy/flopy/blob/develop/examples/Notebooks/flopy3.3_PlotCrossSection.ipynb</a></p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
@@ -1249,7 +1352,7 @@ and updating the current font.</p>
 <section id="Make-a-timeseries">
 <h4>Make a timeseries<a class="headerlink" href="#Make-a-timeseries" title="Link to this heading"></a></h4>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># styles.set_font_type("sans-serif", "Courier New")</span>
@@ -1264,7 +1367,7 @@ and updating the current font.</p>
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_79_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_79_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_80_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_80_0.png" />
 </div>
 </div>
 <p>Change the font used in the timeseries plot above. The fonts available to matplotlib can be found using</p>
@@ -1277,7 +1380,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 <section id="Make-a-map">
 <h4>Make a map<a class="headerlink" href="#Make-a-map" title="Link to this heading"></a></h4>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
@@ -1291,7 +1394,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_82_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_82_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_83_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_83_0.png" />
 </div>
 </div>
 </section>
@@ -1300,7 +1403,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 <h3>Creating animations with matplotlib<a class="headerlink" href="#Creating-animations-with-matplotlib" title="Link to this heading"></a></h3>
 <p>We will animate the sine function over the range of 0 to 2<span class="math notranslate nohighlight">\(\pi\)</span>. The first step is to make a numpy array from 0 to 2 using <code class="docutils literal notranslate"><span class="pre">arange</span></code> to define the variable <code class="docutils literal notranslate"><span class="pre">x</span></code>. Start with a interval of <code class="docutils literal notranslate"><span class="pre">x</span></code> on the order of 0.1.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
@@ -1309,7 +1412,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1320,7 +1423,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -1350,7 +1453,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_85_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_85_0.png" />
+<img alt="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_86_0.png" src="../../../_images/notebooks_part0_python_intro_solutions_06_matplotlib__solution_86_0.png" />
 </div>
 </div>
 <p>Modify the animation to show the sine function for the full range of 0 to 2<span class="math notranslate nohighlight">\(\pi\)</span> but show the time as a point on the curve that moves in time.</p>
@@ -1367,7 +1470,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 <h3>Using PdfPages to create multi-page PDFs<a class="headerlink" href="#Using-PdfPages-to-create-multi-page-PDFs" title="Link to this heading"></a></h3>
 <p>Use your sine function plot to create a pdf for each time. A PdfPages example can be found in the matplotlib gallery at <a class="reference external" href="https://matplotlib.org/stable/gallery/misc/multipage_pdf.html">https://matplotlib.org/stable/gallery/misc/multipage_pdf.html</a></p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.backends.backend_pdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">PdfPages</span>
@@ -1375,7 +1478,7 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/multipage_pdf.pdf"</span><span class="p">)</span>
@@ -1398,6 +1501,22 @@ matplotlib.font_manager.findSystemFonts(fontpaths=None, fontext='ttf')
         <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Page </span><span class="si">{}</span><span class="s2"> - </span><span class="si">{:6.2f}</span><span class="s2"> $\pi$"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">xx</span><span class="p">))</span>
         <span class="n">pdf</span><span class="o">.</span><span class="n">savefig</span><span class="p">()</span>  <span class="c1"># saves the current figure into a pdf page</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 </div>

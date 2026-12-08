@@ -1100,7 +1100,7 @@ array([(np.int64(1), np.int64(52)), (np.int64(1), np.int64(53)),
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;matplotlib.collections.QuadMesh at 0x24bc446ad50&gt;
+&lt;matplotlib.collections.QuadMesh at 0x2cee985ad50&gt;
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1614,7 +1614,7 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-C:\Users\runneradmin\AppData\Local\Temp\ipykernel_1332\2878387340.py:2: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+C:\Users\runneradmin\AppData\Local\Temp\ipykernel_6576\2878387340.py:2: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
 As an alternative, you can create a new view using np.reshape (with copy=False if needed).
   arr.shape = (12, modelgrid.nrow, modelgrid.ncol)
 </pre></div></div>
@@ -2352,7 +2352,7 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataretrieval</span><span class="w"> </span><span class="kn">import</span> <span class="n">waterdata</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">dataretrieval.nwis</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nwis</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">dataretrieval.waterdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">waterdata</span>
     <span class="n">gage</span><span class="p">,</span> <span class="n">metadata</span> <span class="o">=</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">get_continuous</span><span class="p">(</span>
         <span class="sa">f</span><span class="s2">"USGS-</span><span class="si">{</span><span class="n">station_id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">parameter_code</span><span class="o">=</span><span class="s2">"00065"</span><span class="p">,</span>
@@ -2366,34 +2366,136 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
-<div class="output_area docutils container">
+<div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">ImportError</span>                               Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[52]</span><span class="ansi-green-fg">, line 10</span>
-<span class="ansi-green-fg">      6</span>         parameter_code=<span class="ansi-yellow-fg">&#34;00065&#34;</span>,
-<span class="ansi-green-fg">      7</span>         time=<span class="ansi-yellow-fg">&#34;2024-01-01/2024-12-31&#34;</span>
-<span class="ansi-green-fg">      8</span>     )
-<span class="ansi-green-fg">      9</span>     gage.to_csv(data_path / <span class="ansi-yellow-fg">&#34;sagehen_gage_data.csv&#34;</span>)
-<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">10</span> <span class="ansi-bold" style="color: rgb(0,135,0)">except</span> (ValueError, ConnectionError, NameError):
-<span class="ansi-green-fg">     11</span>     gage = pd.read_csv(data_path / <span class="ansi-yellow-fg">&#34;sagehen_gage_data.csv&#34;</span>)
-<span class="ansi-green-fg">     12</span>
-<span class="ansi-green-fg">     13</span> gage.head()
-
-<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~\micromamba\envs\pyclass-docs\Lib\site-packages\dataretrieval\nwis.py:15</span>
-<span class="ansi-green-fg">      1</span> <span class="ansi-yellow-fg">&#34;&#34;&#34;Removed: ``dataretrieval.nwis`` is retired.</span>
-<span class="ansi-green-fg">      2</span>
-<span class="ansi-green-fg">      3</span> <span class="ansi-yellow-fg">USGS is decommissioning the legacy waterservices endpoints this module called</span>
-<span class="ansi-green-fg">   (...)</span><span class="ansi-green-fg">     10</span> <span class="ansi-yellow-fg">``__getattr__`` raises the same message for that case.</span>
-<span class="ansi-green-fg">     11</span> <span class="ansi-yellow-fg">&#34;&#34;&#34;</span>
-<span class="ansi-green-fg">     13</span> <span class="ansi-bold" style="color: rgb(0,135,0)">from</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-blue-intense-fg ansi-bold">dataretrieval</span><span style="color: rgb(188,188,188)"> </span><span class="ansi-bold" style="color: rgb(0,135,0)">import</span> _NWIS_REMOVED_MESSAGE
-<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">15</span> <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> <span class="ansi-bold" style="color: rgb(215,95,95)">ImportError</span>(_NWIS_REMOVED_MESSAGE)
-
-<span class="ansi-red-fg">ImportError</span>: The dataretrieval.nwis module has been removed because USGS is retiring the legacy waterservices endpoints. Use dataretrieval.waterdata instead, or dataretrieval.nwdc for water use. To keep using nwis while the endpoints remain online, pin the last release that includes it: pip install &#34;dataretrieval&lt;=1.4.0&#34;
+Retrieving: continuous · 1 page · 35,039 rows
 </pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>geometry</th>
+      <th>time_series_id</th>
+      <th>monitoring_location_id</th>
+      <th>parameter_code</th>
+      <th>statistic_id</th>
+      <th>time</th>
+      <th>value</th>
+      <th>unit_of_measure</th>
+      <th>approval_status</th>
+      <th>qualifier</th>
+      <th>last_modified</th>
+      <th>method_category</th>
+      <th>continuous_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:00:00+00:00</td>
+      <td>1.68</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>74a9c4fb-11ba-47b0-a32f-fba3b215343d</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:15:00+00:00</td>
+      <td>1.68</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>d393d4e9-a3b9-4ada-87db-e51d4b5b156a</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:30:00+00:00</td>
+      <td>1.67</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>5a53d23c-794b-431f-af0e-fcd55e59b4ce</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:45:00+00:00</td>
+      <td>1.67</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>8fe8e6da-b9e0-46c1-8915-a0dfc32779de</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 01:00:00+00:00</td>
+      <td>1.67</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>4ce89650-7c0d-4612-9599-490dca0e4b0c</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
 </div>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
@@ -2410,21 +2512,161 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 </pre></div>
 </div>
 </div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+C:\Users\runneradmin\AppData\Local\Temp\ipykernel_6576\798030264.py:4: Pandas4Warning: The inplace keyword in GeoDataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  gage.rename(columns={&#34;value&#34;: &#34;stage&#34;}, inplace=True)
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>geometry</th>
+      <th>time_series_id</th>
+      <th>monitoring_location_id</th>
+      <th>parameter_code</th>
+      <th>statistic_id</th>
+      <th>time</th>
+      <th>stage</th>
+      <th>unit_of_measure</th>
+      <th>approval_status</th>
+      <th>qualifier</th>
+      <th>last_modified</th>
+      <th>method_category</th>
+      <th>continuous_id</th>
+    </tr>
+    <tr>
+      <th>datetime</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2024-01-01 00:00:00+00:00</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:00:00+00:00</td>
+      <td>0.551712</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>74a9c4fb-11ba-47b0-a32f-fba3b215343d</td>
+    </tr>
+    <tr>
+      <th>2024-01-01 00:15:00+00:00</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:15:00+00:00</td>
+      <td>0.551712</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>d393d4e9-a3b9-4ada-87db-e51d4b5b156a</td>
+    </tr>
+    <tr>
+      <th>2024-01-01 00:30:00+00:00</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:30:00+00:00</td>
+      <td>0.548428</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>5a53d23c-794b-431f-af0e-fcd55e59b4ce</td>
+    </tr>
+    <tr>
+      <th>2024-01-01 00:45:00+00:00</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 00:45:00+00:00</td>
+      <td>0.548428</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>8fe8e6da-b9e0-46c1-8915-a0dfc32779de</td>
+    </tr>
+    <tr>
+      <th>2024-01-01 01:00:00+00:00</th>
+      <td>POINT (-120.23795 39.43155)</td>
+      <td>7871c70edae741be9ca91417a80ebfdc</td>
+      <td>USGS-10343500</td>
+      <td>00065</td>
+      <td>00011</td>
+      <td>2024-01-01 01:00:00+00:00</td>
+      <td>0.548428</td>
+      <td>ft</td>
+      <td>Approved</td>
+      <td>None</td>
+      <td>2025-08-12 08:35:37.360979+00:00</td>
+      <td>UNKWN</td>
+      <td>4ce89650-7c0d-4612-9599-490dca0e4b0c</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[53]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> gage[<span class="ansi-yellow-fg">&#34;datetime&#34;</span>] = pd.to_datetime(gage[<span class="ansi-yellow-fg">&#34;time&#34;</span>])
-<span class="ansi-green-fg">      2</span> gage = gage.set_index(<span class="ansi-yellow-fg">&#34;datetime&#34;</span>)
-<span class="ansi-green-fg">      3</span>
-<span class="ansi-green-fg">      4</span> gage.rename(columns={<span class="ansi-yellow-fg">&#34;value&#34;</span>: <span class="ansi-yellow-fg">&#34;stage&#34;</span>}, inplace=<span class="ansi-bold" style="color: rgb(0,135,0)">True</span>)
-
-<span class="ansi-red-fg">NameError</span>: name &#39;gage&#39; is not defined
-</pre></div></div>
+<img alt="../../../_images/notebooks_part1_flopy_solutions_04_Modelgrid_and_intersection_solution_100_2.png" src="../../../_images/notebooks_part1_flopy_solutions_04_Modelgrid_and_intersection_solution_100_2.png" />
+</div>
 </div>
 <p>Now we can aggregate to a mean monthly stage from 15 minute instantaneous values</p>
 <div class="nbinput docutils container">
@@ -2442,17 +2684,8 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[54]</span><span class="ansi-green-fg">, line 1</span>
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> gage[<span class="ansi-yellow-fg">&#34;month&#34;</span>] = gage.index.month
-<span class="ansi-green-fg">      2</span> gage_mmo = gage.groupby(by=[<span class="ansi-yellow-fg">&#34;month&#34;</span>], as_index=<span class="ansi-bold" style="color: rgb(0,135,0)">False</span>)[<span class="ansi-yellow-fg">&#34;stage&#34;</span>].mean()
-<span class="ansi-green-fg">      3</span> ax = gage_mmo.stage.plot()
-<span class="ansi-green-fg">      4</span> ax.set_ylabel(<span class="ansi-yellow-fg">&#34;mean stage, in feet&#34;</span>);
-
-<span class="ansi-red-fg">NameError</span>: name &#39;gage&#39; is not defined
-</pre></div></div>
+<img alt="../../../_images/notebooks_part1_flopy_solutions_04_Modelgrid_and_intersection_solution_102_0.png" src="../../../_images/notebooks_part1_flopy_solutions_04_Modelgrid_and_intersection_solution_102_0.png" />
+</div>
 </div>
 <section id="Now-to-create-the-RIV-package">
 <h4>Now to create the RIV package<a class="headerlink" href="#Now-to-create-the-RIV-package" title="Link to this heading"></a></h4>
@@ -2485,26 +2718,34 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[55]:
+</pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">NameError</span>                                 Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[55]</span><span class="ansi-green-fg">, line 6</span>
-<span class="ansi-green-fg">      2</span> rbadj = <span class="ansi-green-fg">1</span>
-<span class="ansi-green-fg">      3</span> stage_adj = <span class="ansi-green-fg">0.33</span>
-<span class="ansi-green-fg">      4</span>
-<span class="ansi-green-fg">      5</span> perioddata = {}
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">6</span> <span class="ansi-bold" style="color: rgb(0,135,0)">for</span> kper, row <span class="ansi-bold" style="color: rgb(0,135,0)">in</span> gage_mmo.iterrows():
-<span class="ansi-green-fg">      7</span>     spd = []
-<span class="ansi-green-fg">      8</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">for</span> (i, j) <span class="ansi-bold" style="color: rgb(0,135,0)">in</span> main_stem:
-<span class="ansi-green-fg">      9</span>         ctop = modelgrid.top[i, j]
-
-<span class="ansi-red-fg">NameError</span>: name &#39;gage_mmo&#39; is not defined
+[((0, np.int64(41), np.int64(76)),
+  np.float64(1932.3673042300068),
+  10,
+  np.float64(1931.813720703125)),
+ ((0, np.int64(41), np.int64(77)),
+  np.float64(1930.7917427065693),
+  10,
+  np.float64(1930.2381591796875)),
+ ((0, np.int64(41), np.int64(78)),
+  np.float64(1928.3148139956318),
+  10,
+  np.float64(1927.76123046875)),
+ ((0, np.int64(41), np.int64(79)),
+  np.float64(1927.3438667300068),
+  10,
+  np.float64(1926.790283203125)),
+ ((0, np.int64(42), np.int64(75)),
+  np.float64(1936.7883247378193),
+  10,
+  np.float64(1936.2347412109375))]
 </pre></div></div>
 </div>
-<div class="nbinput docutils container">
+<div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
 </pre></div>
 </div>
@@ -2516,24 +2757,6 @@ C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\flopy\utils\
 <span class="p">)</span>
 <br/></pre></div>
 </div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-red-fg">---------------------------------------------------------------------------</span>
-<span class="ansi-red-fg">KeyError</span>                                  Traceback (most recent call last)
-<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[56]</span><span class="ansi-green-fg">, line 4</span>
-<span class="ansi-green-fg">      1</span> riv = flopy.mf6.ModflowGwfriv(
-<span class="ansi-green-fg">      2</span>     gwf,
-<span class="ansi-green-fg">      3</span>     save_flows=<span class="ansi-bold" style="color: rgb(0,135,0)">True</span>,
-<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">4</span>     maxbound=len(perioddata[<span class="ansi-green-fg">0</span>]),
-<span class="ansi-green-fg">      5</span>     stress_period_data=perioddata
-<span class="ansi-green-fg">      6</span> )
-
-<span class="ansi-red-fg">KeyError</span>: 0
-</pre></div></div>
 </div>
 </section>
 </section>
@@ -2567,6 +2790,7 @@ writing simulation...
     writing package oc...
     writing package uzf_0...
 INFORMATION: nuzfcells in (&#39;&#39;, &#39;uzf&#39;, &#39;dimensions&#39;) changed to 3587 based on size of packagedata
+    writing package riv_0...
 FloPy is using the following executable to run the model: C:\Users\runneradmin\.local\bin\mf6.exe
                                    MODFLOW 6
                 U.S. GEOLOGICAL SURVEY MODULAR HYDROLOGIC MODEL
@@ -2592,7 +2816,7 @@ and distribution information.
 
  MODFLOW runs in SEQUENTIAL mode
 
- Run start date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:46:24
+ Run start date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:50:02
 
  Writing simulation list file: mfsim.lst
  Using Simulation name file: mfsim.nam
@@ -2963,8 +3187,8 @@ and distribution information.
     Solving:  Stress period:    12    Time step:    30
     Solving:  Stress period:    12    Time step:    31
 
- Run end date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:46:40
- Elapsed run time: 15.658 Seconds
+ Run end date and time (yyyy/mm/dd hh:mm:ss): 2026/12/08 12:50:26
+ Elapsed run time: 23.542 Seconds
 
 
 WARNING REPORT:
