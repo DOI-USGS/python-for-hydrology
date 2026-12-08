@@ -32,17 +32,16 @@ assert isinstance(p[0], mpl.lines.Line2D), err_msg
 # dataretrival and pandas
 import pandas as pd
 import dataretrieval as dr
-import dataretrieval.nwis as nwis
+import dataretrieval.waterdata as waterdata
 
 print(f"dataretrieval version: {dr.__version__}")
 print(f"pandas version: {pd.__version__}")
 
 err_msg = "invalid dataretrival/pandas installation"
-df = nwis.get_record(
-    sites="03339000",
-    service="iv",
-    start="2017-12-31",
-    end="2018-01-01",
+df,_ = waterdata.get_continuous(
+    monitoring_location_id="USGS-03339000",
+    parameter_code="00060",
+    time="2017-12-31/2018-01-01",
 )
 assert isinstance(df, pd.DataFrame), err_msg
 
