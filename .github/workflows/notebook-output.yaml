@@ -9,6 +9,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: ${{ matrix.python-version }}, ${{ matrix.os }}
@@ -28,7 +31,7 @@ jobs:
       run: git fetch --prune --unshallow --tags
 
     - name: Setup Micromamba
-      uses: mamba-org/setup-micromamba@main
+      uses: mamba-org/setup-micromamba@v2
       with:
         # the create command looks like this:
         # `micromamba create -n test-env python=3.10 numpy`
