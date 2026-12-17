@@ -10,6 +10,9 @@ on:
     types: [ created ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   docs:
     name: Publish Docs
@@ -74,6 +77,8 @@ jobs:
         path: docs/build/html  # location of docs pages to upload
 
   deploy:
+    permissions:
+      contents: write  # push to gh-pages
     concurrency: ci-${{ github.ref }}
     needs: [docs] # run this after completing the (build) docs workflow
     runs-on: ubuntu-latest
@@ -103,7 +108,7 @@ jobs:
         TARGET_FOLDER: ${{ github.ref }}
 
     - name: Deploy 🚀
-      uses: JamesIves/github-pages-deploy-action@3.7.1
+      uses: JamesIves/github-pages-deploy-action@v4
       if: ${{ github.event_name == 'push' }}
       with:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
