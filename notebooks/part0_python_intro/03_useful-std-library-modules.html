@@ -1,0 +1,2463 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03: Useful standard library modules &mdash; Python for Hydrology 1.0a documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=feab032e"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="03: Solutions to Useful standard library modules exercises" href="solutions/03_useful-std-library-modules-solutions.html" />
+    <link rel="prev" title="02: Namespace, modules, packages, and objects" href="solutions/02_Namespace_objects_modules_packages__solution.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Python for Hydrology
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Main Curriculum</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../part0.html">     Part 0: Introduction to Python</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="00_python_basics_review.html">00: Introduction to python for hydrologists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/01_functions_script__solution.html">01: Functions and scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/02_Namespace_objects_modules_packages__solution.html">02: Namespace, modules, packages, and objects</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">03: Useful standard library modules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Topics-covered:">Topics covered:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pathlib-—-Object-oriented-filesystem-paths"><code class="docutils literal notranslate"><span class="pre">pathlib</span></code> — Object-oriented filesystem paths</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Listing-files">Listing files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Creating-files-and-folders">Creating files and folders</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#absolute-vs.-relative-pathing">absolute vs. relative pathing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#useful-attributes">useful attributes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Moving-and-deleting-files">Moving and deleting files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#shutil-—-High-level-file-operations"><code class="docutils literal notranslate"><span class="pre">shutil</span></code> — High-level file operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sys-—-System-specific-parameters-and-functions"><code class="docutils literal notranslate"><span class="pre">sys</span></code> — System-specific parameters and functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Getting-information-about-python-and-the-os">Getting information about python and the os</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Adding-command-line-arguments-to-a-script">Adding command line arguments to a script</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Exercise:-Make-a-script-with-a-command-line-argument-using-sys.argv">Exercise: Make a script with a command line argument using sys.argv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#modifying-the-python-path">modifying the python path</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Using-sys.path-to-import-code-from-an-arbitrary-location">Using <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> to import code from an arbitrary location</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#os-—-Miscellaneous-operating-system-interfaces¶"><code class="docutils literal notranslate"><span class="pre">os</span></code> — Miscellaneous operating system interfaces¶</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Changing-the-current-working-directory">Changing the current working directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#os.walk">os.walk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Accessing-environmental-variables">Accessing environmental variables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Running-system-commands">Running system commands</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#subprocess-—-Subprocess-management"><code class="docutils literal notranslate"><span class="pre">subprocess</span></code> — Subprocess management</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Working-with-results-from-subprocess.run()">Working with results from <code class="docutils literal notranslate"><span class="pre">subprocess.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#zipfile-—-Work-with-ZIP-archives"><code class="docutils literal notranslate"><span class="pre">zipfile</span></code> — Work with ZIP archives</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#zip-up-one-of-the-files-in-data/">zip up one of the files in data/</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#now-extract-it">now extract it</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Testing-Your-Skills-with-a-truly-awful-example:">Testing Your Skills with a truly awful example:</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#the-problem:">the problem:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#the-goal:">the goal:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hint:">hint:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hint:-start-by-using-ZipFile.extractall()-to-extract-all-of-the-individual-zip-files-from-the-main-zip-archive">hint: start by using <code class="docutils literal notranslate"><span class="pre">ZipFile.extractall()</span></code> to extract all of the individual zip files from the main zip archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Part-1:-extract-with-a-single-file">Part 1: extract with a single file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Part-2:-put-the-above-steps-together-into-a-loop-to-repeat-the-workflow-for-all-of-the-NetCDF-files">Part 2: put the above steps together into a loop to repeat the workflow for all of the NetCDF files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Bonus-Application----Using-os-to-find-the-location-of-an-executable">Bonus Application – Using <code class="docutils literal notranslate"><span class="pre">os</span></code> to find the location of an executable</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/03_useful-std-library-modules-solutions.html">03: Solutions to Useful standard library modules exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/04_files_and_strings.html">04: File input and output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_numpy.html">05: NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/05_numpy__solutions.html">05: NumPy exercise solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/06_matplotlib__solution.html">06: <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> — 2D and 3D plotting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b_matplotlib_animation.html">06a: Using Matplotlib to Create Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_VSCode.html">07: VSCode Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/08_pandas.html">08: Introduction to python for hydrologists — pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="09_a_Geopandas.html">09: GeoPandas - DataFrames with geometry for GIS applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solutions/09_Geopandas__solutions.html">09: Geopandas exercise solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10a_Rasterio_intro.html">10a: Introduction to Rasterio for working with raster data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="10b_Rasterio_advanced.html">10b: Using Rasterio and Numpy to examine ice loss on Mt. Rainier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11_xarray_mt_rainier_precip.html">11: Using Xarray to look at Daymet precipitation around Mt. Rainier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../part1.html">Part 1: Flopy</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bonus Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../part0_bonus_examples.html">     General Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../part1_bonus_examples.html">Flopy</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../SOME_HELPFUL_LINKS.html"> Additional links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html"> Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary_of_jargon.html"> Glossary of jargon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../packaging.html"> Making a Python package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../best_practices.html"> Scientific programming best practices</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Python for Hydrology</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../part0.html">Part 0: General Python Exercises</a></li>
+      <li class="breadcrumb-item active">03: Useful standard library modules</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/notebooks/part0_python_intro/03_useful-std-library-modules.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="03:-Useful-standard-library-modules">
+<h1>03: Useful standard library modules<a class="headerlink" href="#03:-Useful-standard-library-modules" title="Link to this heading"></a></h1>
+<p>(pathlib, shutil, sys, os, subprocess, zipfile, etc.)</p>
+<p>These packages are part of the standard python library and provide very useful functionality for working with your operating system and files. This notebook will provide these packages and demonstrate some of their functionality. Online documentation is at <a class="reference external" href="https://docs.python.org/3/library/">https://docs.python.org/3/library/</a>.</p>
+<section id="Topics-covered:">
+<h2>Topics covered:<a class="headerlink" href="#Topics-covered:" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>pathlib</strong>:</p>
+<ul>
+<li><p>listing files</p></li>
+<li><p>creating, moving and deleting files</p></li>
+<li><p>absolute vs relative paths</p></li>
+<li><p>useful path object attributes</p></li>
+</ul>
+</li>
+<li><p><strong>shutil</strong>:</p>
+<ul>
+<li><p>copying, moving and deleting files AND folders</p></li>
+</ul>
+</li>
+<li><p><strong>sys</strong>:</p>
+<ul>
+<li><p>python and platform information</p></li>
+<li><p>command line arguments</p></li>
+<li><p>modifying the python path to import code from other locations</p></li>
+</ul>
+</li>
+<li><p><strong>os</strong>:</p>
+<ul>
+<li><p>changing the working directory</p></li>
+<li><p>recursive iteration through folder structures</p></li>
+<li><p>accessing environmental variables</p></li>
+</ul>
+</li>
+<li><p><strong>subprocess</strong>:</p>
+<ul>
+<li><p>running system commands and checking the results</p></li>
+</ul>
+</li>
+<li><p><strong>zipfile</strong>:</p>
+<ul>
+<li><p>creating and extracting from zip archives</p></li>
+</ul>
+</li>
+</ul>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="pathlib-—-Object-oriented-filesystem-paths">
+<h2><code class="docutils literal notranslate"><span class="pre">pathlib</span></code> — Object-oriented filesystem paths<a class="headerlink" href="#pathlib-—-Object-oriented-filesystem-paths" title="Link to this heading"></a></h2>
+<p>Pathlib provides convenient “pathlike” objects for working with file paths across platforms (meaning paths or operations done with pathlib work the same on Windows or POSIX systems (Linux, OSX, etc)). The main entry point for users is the <code class="docutils literal notranslate"><span class="pre">Path()</span></code> class.</p>
+<div class="line-block">
+<div class="line">further reading:</div>
+<div class="line"><a class="reference external" href="https://treyhunner.com/2018/12/why-you-should-be-using-pathlib/">https://treyhunner.com/2018/12/why-you-should-be-using-pathlib/</a></div>
+<div class="line"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html">https://docs.python.org/3/library/pathlib.html</a></div>
+</div>
+<section id="Listing-files">
+<h3>Listing files<a class="headerlink" href="#Listing-files" title="Link to this heading"></a></h3>
+<section id="Start-by-making-a-Path()-object-for-the-current-folder">
+<h4>Start by making a <code class="docutils literal notranslate"><span class="pre">Path()</span></code> object for the current folder<a class="headerlink" href="#Start-by-making-a-Path()-object-for-the-current-folder" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+<span class="n">cwd</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;.&#39;)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">cwd</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+00_python_basics_review.ipynb
+03_useful-std-library-modules.ipynb
+05_numpy.ipynb
+06b_matplotlib_animation.ipynb
+07_VSCode.md
+09_a_Geopandas.ipynb
+10a_Rasterio_intro.ipynb
+10b_Rasterio_advanced.ipynb
+11_xarray_mt_rainier_precip.ipynb
+bonus_examples
+data
+solutions
+</pre></div></div>
+</div>
+</section>
+<section id="List-just-the-notebooks-using-the-.glob()-method">
+<h4>List just the notebooks using the <code class="docutils literal notranslate"><span class="pre">.glob()</span></code> method<a class="headerlink" href="#List-just-the-notebooks-using-the-.glob()-method" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">cwd</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'*.ipynb'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+00_python_basics_review.ipynb
+03_useful-std-library-modules.ipynb
+05_numpy.ipynb
+06b_matplotlib_animation.ipynb
+09_a_Geopandas.ipynb
+10a_Rasterio_intro.ipynb
+10b_Rasterio_advanced.ipynb
+11_xarray_mt_rainier_precip.ipynb
+</pre></div></div>
+</div>
+</section>
+<section id="Note:-.glob()-works-across-folders-too">
+<h4>Note: <code class="docutils literal notranslate"><span class="pre">.glob()</span></code> works across folders too<a class="headerlink" href="#Note:-.glob()-works-across-folders-too" title="Link to this heading"></a></h4>
+<p>List all notebooks for both class components</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">cwd</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'../*/*.ipynb'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+..\part0_python_intro\00_python_basics_review.ipynb
+..\part0_python_intro\03_useful-std-library-modules.ipynb
+..\part0_python_intro\05_numpy.ipynb
+..\part0_python_intro\06b_matplotlib_animation.ipynb
+..\part0_python_intro\09_a_Geopandas.ipynb
+..\part0_python_intro\10a_Rasterio_intro.ipynb
+..\part0_python_intro\10b_Rasterio_advanced.ipynb
+..\part0_python_intro\11_xarray_mt_rainier_precip.ipynb
+..\part1_flopy\01-Flopy-intro.ipynb
+..\part1_flopy\05_Unstructured_Grid_generation.ipynb
+..\part1_flopy\08b_Modflow-setup-lgr-demo.ipynb
+..\part1_flopy\08_Modflow-setup-demo.ipynb
+..\part1_flopy\09-gwt-voronoi-demo.ipynb
+..\part1_flopy\10_prt_particle_tracking-demo.ipynb
+</pre></div></div>
+</div>
+</section>
+<section id="But-glob-results-aren't-sorted-alphabetically!">
+<h4>But <code class="docutils literal notranslate"><span class="pre">glob</span></code> results aren’t sorted alphabetically!<a class="headerlink" href="#But-glob-results-aren't-sorted-alphabetically!" title="Link to this heading"></a></h4>
+<p>(and the sorting is platform-dependent)</p>
+<p><a class="reference external" href="https://arstechnica.com/information-technology/2019/10/chemists-discover-cross-platform-python-scripts-not-so-cross-platform/?comments=1&amp;post=38113333">https://arstechnica.com/information-technology/2019/10/chemists-discover-cross-platform-python-scripts-not-so-cross-platform/?comments=1&amp;post=38113333</a></p>
+<p>we can easily sort them by casting the results to a list</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">cwd</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'../*/*.ipynb'</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[WindowsPath(&#39;../part0_python_intro/00_python_basics_review.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/03_useful-std-library-modules.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/05_numpy.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/06b_matplotlib_animation.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/09_a_Geopandas.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/10a_Rasterio_intro.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/10b_Rasterio_advanced.ipynb&#39;),
+ WindowsPath(&#39;../part0_python_intro/11_xarray_mt_rainier_precip.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/01-Flopy-intro.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/05_Unstructured_Grid_generation.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/08_Modflow-setup-demo.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/08b_Modflow-setup-lgr-demo.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/09-gwt-voronoi-demo.ipynb&#39;),
+ WindowsPath(&#39;../part1_flopy/10_prt_particle_tracking-demo.ipynb&#39;)]
+</pre></div></div>
+</div>
+<p><strong>Note:</strong> There is also a glob module in the standard python library that works directly with string paths</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'../*/*.ipynb'</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;..\\part0_python_intro\\00_python_basics_review.ipynb&#39;,
+ &#39;..\\part0_python_intro\\03_useful-std-library-modules.ipynb&#39;,
+ &#39;..\\part0_python_intro\\05_numpy.ipynb&#39;,
+ &#39;..\\part0_python_intro\\06b_matplotlib_animation.ipynb&#39;,
+ &#39;..\\part0_python_intro\\09_a_Geopandas.ipynb&#39;,
+ &#39;..\\part0_python_intro\\10a_Rasterio_intro.ipynb&#39;,
+ &#39;..\\part0_python_intro\\10b_Rasterio_advanced.ipynb&#39;,
+ &#39;..\\part0_python_intro\\11_xarray_mt_rainier_precip.ipynb&#39;,
+ &#39;..\\part1_flopy\\01-Flopy-intro.ipynb&#39;,
+ &#39;..\\part1_flopy\\05_Unstructured_Grid_generation.ipynb&#39;,
+ &#39;..\\part1_flopy\\08_Modflow-setup-demo.ipynb&#39;,
+ &#39;..\\part1_flopy\\08b_Modflow-setup-lgr-demo.ipynb&#39;,
+ &#39;..\\part1_flopy\\09-gwt-voronoi-demo.ipynb&#39;,
+ &#39;..\\part1_flopy\\10_prt_particle_tracking-demo.ipynb&#39;]
+</pre></div></div>
+</div>
+</section>
+<section id="List-just-the-subfolders">
+<h4>List just the subfolders<a class="headerlink" href="#List-just-the-subfolders" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">cwd</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[WindowsPath(&#39;bonus_examples&#39;), WindowsPath(&#39;data&#39;), WindowsPath(&#39;solutions&#39;)]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Creating-files-and-folders">
+<h3>Creating files and folders<a class="headerlink" href="#Creating-files-and-folders" title="Link to this heading"></a></h3>
+<section id="make-a-Path-object-for-a-new-subdirectory">
+<h4>make a <code class="docutils literal notranslate"><span class="pre">Path</span></code> object for a new subdirectory<a class="headerlink" href="#make-a-Path-object-for-a-new-subdirectory" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_folder</span> <span class="o">=</span> <span class="n">cwd</span> <span class="o">/</span> <span class="s1">'more_files'</span>
+<span class="n">new_folder</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;more_files&#39;)
+</pre></div></div>
+</div>
+</section>
+<section id="or-an-individual-file">
+<h4>or an individual file<a class="headerlink" href="#or-an-individual-file" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="n">cwd</span> <span class="o">/</span> <span class="s1">'00_python_basics_review.ipynb'</span>
+<span class="n">f</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;00_python_basics_review.ipynb&#39;)
+</pre></div></div>
+</div>
+</section>
+<section id="check-if-it-exists,-or-if-it's-a-directory">
+<h4>check if it exists, or if it’s a directory<a class="headerlink" href="#check-if-it-exists,-or-if-it's-a-directory" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="o">.</span><span class="n">exists</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(True, False)
+</pre></div></div>
+</div>
+</section>
+<section id="make-the-actual-folder">
+<h4>make the actual folder<a class="headerlink" href="#make-the-actual-folder" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">();</span> <span class="n">new_folder</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>Note that if you try to run the above cell twice, you’ll get an error that the folder already exists <code class="docutils literal notranslate"><span class="pre">exist_ok=True</span></code> suppresses these errors.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="make-a-new-subfolder-within-a-new-subfolder">
+<h4>make a new subfolder within a new subfolder<a class="headerlink" href="#make-a-new-subfolder-within-a-new-subfolder" title="Link to this heading"></a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">parents=True</span></code> argument allows for making subfolders within new subfolders</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">new_folder</span> <span class="o">/</span> <span class="s1">'subfolder'</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="absolute-vs.-relative-pathing">
+<h3>absolute vs. relative pathing<a class="headerlink" href="#absolute-vs.-relative-pathing" title="Link to this heading"></a></h3>
+<p>Get the absolute location of the current working directory</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="n">abs_cwd</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;D:/a/python-for-hydrology/python-for-hydrology/docs/source/notebooks/part0_python_intro&#39;)
+</pre></div></div>
+</div>
+<p>Go up two levels to the course repository</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">class_root</span> <span class="o">=</span> <span class="p">(</span><span class="n">abs_cwd</span> <span class="o">/</span> <span class="s1">'../../'</span><span class="p">)</span>
+<span class="n">class_root</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;D:/a/python-for-hydrology/python-for-hydrology/docs/source/notebooks/part0_python_intro/../..&#39;)
+</pre></div></div>
+</div>
+<p>Simplify or resolve the path</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">class_root</span> <span class="o">=</span> <span class="n">class_root</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="n">class_root</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;D:/a/python-for-hydrology/python-for-hydrology/docs/source&#39;)
+</pre></div></div>
+</div>
+<p>Get the cwd relative to the course repository</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">class_root</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;notebooks/part0_python_intro&#39;)
+</pre></div></div>
+</div>
+<p>check if this is an absolute or relative path</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">class_root</span><span class="p">)</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+False
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p><strong>gottcha:</strong> <code class="docutils literal notranslate"><span class="pre">Path.relative_to()</span></code> only works when the first path is a subpath of the second path, or if both paths are absolute</p>
+<p>For example, try executing this line:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Path</span><span class="p">(</span><span class="s1">'../part1_flopy/'</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="s1">'data'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you need a relative path that will work robustly in a script, <code class="docutils literal notranslate"><span class="pre">os.path.relpath</span></code> might be a better choice</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s1">'../part1_flopy/'</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;..\\..\\part1_flopy&#39;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="s1">'data'</span><span class="p">,</span> <span class="s1">'../part1_flopy/'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;..\\part0_python_intro\\data&#39;
+</pre></div></div>
+</div>
+</section>
+<section id="useful-attributes">
+<h3>useful attributes<a class="headerlink" href="#useful-attributes" title="Link to this heading"></a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span><span class="o">.</span><span class="n">parent</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;D:/a/python-for-hydrology/python-for-hydrology/docs/source/notebooks&#39;)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">abs_cwd</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;D:/a/python-for-hydrology/python-for-hydrology/docs/source&#39;)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="o">.</span><span class="n">name</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;00_python_basics_review.ipynb&#39;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="o">.</span><span class="n">suffix</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;.ipynb&#39;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s1">'.junk'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;00_python_basics_review.junk&#39;)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="o">.</span><span class="n">stem</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;00_python_basics_review&#39;
+</pre></div></div>
+</div>
+</section>
+<section id="Moving-and-deleting-files">
+<h3>Moving and deleting files<a class="headerlink" href="#Moving-and-deleting-files" title="Link to this heading"></a></h3>
+<p>Make a file</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'new_file.txt'</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"A new text file."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>Move the file</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname2</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'new_file2.txt'</span><span class="p">)</span>
+<span class="n">fname</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">fname2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;new_file2.txt&#39;)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+False
+</pre></div></div>
+</div>
+<p>Delete the file</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname2</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fname2</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+False
+</pre></div></div>
+</div>
+<section id="Delete-the-empty-folder-we-made-above">
+<h4>Delete the empty folder we made above<a class="headerlink" href="#Delete-the-empty-folder-we-made-above" title="Link to this heading"></a></h4>
+<p>Note: this only works for empty directories (use <code class="docutils literal notranslate"><span class="pre">shutil.rmtree()</span></code> very carefully for removing folders and all contents within)</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Path</span><span class="p">(</span><span class="s1">'more_files/subfolder/'</span><span class="p">)</span><span class="o">.</span><span class="n">rmdir</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="shutil-—-High-level-file-operations">
+<h2><code class="docutils literal notranslate"><span class="pre">shutil</span></code> — High-level file operations<a class="headerlink" href="#shutil-—-High-level-file-operations" title="Link to this heading"></a></h2>
+<p>module for copying, moving, and deleting files and directories.</p>
+<p><a class="reference external" href="https://docs.python.org/3/library/shutil.html">https://docs.python.org/3/library/shutil.html</a></p>
+<p>The functions from shutil that you may find useful are:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>shutil.copy()
+shutil.copy2()  # this preserves most metadata (i.e. dates); unlike copy()
+shutil.copytree()
+shutil.move()
+shutil.rmtree()  #obviously, you need to be careful with this one!
+</pre></div>
+</div>
+<p>Give these guys a shot and see what they do. Remember, you can always get help by typing:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>help(shutil.copy)
+</pre></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#try them here.  Be careful!</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">new_folder</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="sys-—-System-specific-parameters-and-functions">
+<h2><code class="docutils literal notranslate"><span class="pre">sys</span></code> — System-specific parameters and functions<a class="headerlink" href="#sys-—-System-specific-parameters-and-functions" title="Link to this heading"></a></h2>
+<section id="Getting-information-about-python-and-the-os">
+<h3>Getting information about python and the os<a class="headerlink" href="#Getting-information-about-python-and-the-os" title="Link to this heading"></a></h3>
+<p>where python is installed</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+C:\Users\runneradmin\micromamba\envs\pyclass-docs
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">version_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+sys.version_info(major=3, minor=14, micro=11, releaselevel=&#39;final&#39;, serial=0)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sys</span><span class="o">.</span><span class="n">platform</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;win32&#39;
+</pre></div></div>
+</div>
+</section>
+<section id="Adding-command-line-arguments-to-a-script">
+<h3>Adding command line arguments to a script<a class="headerlink" href="#Adding-command-line-arguments-to-a-script" title="Link to this heading"></a></h3>
+<p>Here the command line arguments reflect that we’re running a Juptyer Notebook.</p>
+<p>In a python script, command line arguments are listed after the first item in the list.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Lib\\site-packages\\ipykernel_launcher.py&#39;,
+ &#39;-f&#39;,
+ &#39;C:\\Users\\runneradmin\\AppData\\Local\\Temp\\tmpk7ovky4k.json&#39;,
+ &#39;--HistoryManager.hist_file=:memory:&#39;]
+</pre></div></div>
+</div>
+</section>
+<section id="Exercise:-Make-a-script-with-a-command-line-argument-using-sys.argv">
+<h3>Exercise: Make a script with a command line argument using sys.argv<a class="headerlink" href="#Exercise:-Make-a-script-with-a-command-line-argument-using-sys.argv" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Using a text editor such as VSCode, make a new <code class="docutils literal notranslate"><span class="pre">*.py</span></code> file with the following contents:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">argument</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">argument</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"usage is: python &lt;script name&gt;.py argument"</span><span class="p">)</span>
+    <span class="n">quit</span><span class="p">()</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Try running the script at the command line</p></li>
+</ol>
+</section>
+<section id="modifying-the-python-path">
+<h3>modifying the python path<a class="headerlink" href="#modifying-the-python-path" title="Link to this heading"></a></h3>
+<p>If you haven’t seen <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> already mentioned in a python script, you will soon. <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> is a list of directories. This path list is used by python to search for python modules and packages. If for some reason, you want to use a python package or module that is not installed in the main python folder, you can add the directory containing your module to sys.path.</p>
+<p>Any packages installed by linking the source code in place (i.e. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> will also show up here.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">pth</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pth</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\python314.zip
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\DLLs
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib
+C:\Users\runneradmin\micromamba\envs\pyclass-docs
+
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\win32
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\win32\lib
+C:\Users\runneradmin\micromamba\envs\pyclass-docs\Lib\site-packages\pythonwin
+</pre></div></div>
+</div>
+</section>
+<section id="Using-sys.path-to-import-code-from-an-arbitrary-location">
+<h3>Using <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> to import code from an arbitrary location<a class="headerlink" href="#Using-sys.path-to-import-code-from-an-arbitrary-location" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Using a text editor such as VSCode (or <code class="docutils literal notranslate"><span class="pre">pathlib</span></code> and python) make a new <code class="docutils literal notranslate"><span class="pre">*.py</span></code> file in another folder (anything in the same folder as this notebook can already be imported). For example:</p></li>
+</ol>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subfolder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'another_subfolder/scripts'</span><span class="p">)</span>
+<span class="n">subfolder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">subfolder</span> <span class="o">/</span> <span class="s1">'mycode.py'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"stuff = {'this is': 'a dictionary'}"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Now add this folder to the python path</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'another_subfolder/scripts'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Code can be imported by calling the containing module</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mycode</span><span class="w"> </span><span class="kn">import</span> <span class="n">stuff</span>
+
+<span class="n">stuff</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;this is&#39;: &#39;a dictionary&#39;}
+</pre></div></div>
+</div>
+<p><strong>Note</strong>: Generally, importing code using <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> is often considered bad practice, because</p>
+<ul class="simple">
+<li><p>it can hide dependencies.</p>
+<ul>
+<li><p>from the information above, we don’t know whether <code class="docutils literal notranslate"><span class="pre">mycode</span></code> is a package that is installed, a module in the current folder, or anywhere else for that matter.</p></li>
+<li><p>Similarly, we know that any modules from <code class="docutils literal notranslate"><span class="pre">'another_subfolder/scripts'</span></code> can be imported, but we don’t know which modules in that folder are needed without some additional checking.</p></li>
+</ul>
+</li>
+<li><p>importing code using <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> is also sensitive to the location of the script relative to the path. If the script is moved or used on someone else’s computer with a different file structure, it’ll break.</p></li>
+<li><p>this all said, sometimes using <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> is expedient in reproducible workflows in that it can allow code to be consolidated and re-used across multiple scripts in various locations</p></li>
+</ul>
+<p>For code that is useful across multiple projects, <a class="reference external" href="https://learn.scientific-python.org/development/tutorials/">installing reusable code in a package can be the best way to go</a>. Packages provide a framework for organizing, documenting, testing and sharing code in a way that is easily understood by others.</p>
+<p>Whatever you do, avoid importing with an <code class="docutils literal notranslate"><span class="pre">*</span></code> (i.e. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">mycode</span> <span class="pre">import</span> <span class="pre">*</span></code>) at all costs. This imports everything from the namespace of a module, which can lead to unintended consequences.</p>
+</section>
+</section>
+<section id="os-—-Miscellaneous-operating-system-interfaces¶">
+<h2><code class="docutils literal notranslate"><span class="pre">os</span></code> — Miscellaneous operating system interfaces¶<a class="headerlink" href="#os-—-Miscellaneous-operating-system-interfaces¶" title="Link to this heading"></a></h2>
+<p>Historically, the <code class="docutils literal notranslate"><span class="pre">os.path</span></code> module was the de facto standard for file and path manipulation. Since python 3.4 however, <code class="docutils literal notranslate"><span class="pre">pathlib</span></code> is generally cleaner and easier to use for most of these operations. But there are some exceptions.</p>
+<section id="Changing-the-current-working-directory">
+<h3>Changing the current working directory<a class="headerlink" href="#Changing-the-current-working-directory" title="Link to this heading"></a></h3>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pathlib</span></code> doesn’t do this.</div>
+<div class="line">Note: this can obviously lead to trouble in scripts, so should usually be avoided, but sometimes it is necessary. In groundwater modeling workflows, for example, this can help keep flow and transport model files organized in separate folders.</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example of changing the working directory</span>
+<span class="n">old_wd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+
+<span class="c1"># Go up one directory</span>
+<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="s1">'..'</span><span class="p">)</span>
+<span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+<span class="nb">print</span> <span class="p">(</span><span class="s1">'Now in: '</span><span class="p">,</span> <span class="n">cwd</span><span class="p">)</span>
+
+<span class="c1"># Change back to original</span>
+<span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">old_wd</span><span class="p">)</span>
+<span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Switched back to: '</span><span class="p">,</span> <span class="n">cwd</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Now in:  D:\a\python-for-hydrology\python-for-hydrology\docs\source\notebooks
+Switched back to:  D:\a\python-for-hydrology\python-for-hydrology\docs\source\notebooks\part0_python_intro
+</pre></div></div>
+</div>
+</section>
+<section id="os.walk">
+<h3>os.walk<a class="headerlink" href="#os.walk" title="Link to this heading"></a></h3>
+<p>os.walk() is a great way to recursively generate all the file names and folders in a directory. The following shows how it can be used to identify large directories.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pth</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'..'</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">pth</span><span class="p">))</span>
+<span class="n">results</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[(&#39;..&#39;, [&#39;part0_python_intro&#39;, &#39;part1_flopy&#39;], []),
+ (&#39;..\\part0_python_intro&#39;,
+  [&#39;another_subfolder&#39;, &#39;bonus_examples&#39;, &#39;data&#39;, &#39;solutions&#39;],
+  [&#39;00_python_basics_review.ipynb&#39;,
+   &#39;03_useful-std-library-modules.ipynb&#39;,
+   &#39;05_numpy.ipynb&#39;,
+   &#39;06b_matplotlib_animation.ipynb&#39;,
+   &#39;07_VSCode.md&#39;,
+   &#39;09_a_Geopandas.ipynb&#39;,
+   &#39;10a_Rasterio_intro.ipynb&#39;,
+   &#39;10b_Rasterio_advanced.ipynb&#39;,
+   &#39;11_xarray_mt_rainier_precip.ipynb&#39;]),
+ (&#39;..\\part0_python_intro\\another_subfolder&#39;, [&#39;scripts&#39;], []),
+ (&#39;..\\part0_python_intro\\another_subfolder\\scripts&#39;,
+  [&#39;__pycache__&#39;],
+  [&#39;mycode.py&#39;]),
+ (&#39;..\\part0_python_intro\\another_subfolder\\scripts\\__pycache__&#39;,
+  [],
+  [&#39;mycode.cpython-314.pyc&#39;]),
+ (&#39;..\\part0_python_intro\\bonus_examples&#39;,
+  [&#39;solutions&#39;],
+  [&#39;full_VSCode_demo.md&#39;, &#39;Geopandas_ABQ.ipynb&#39;]),
+ (&#39;..\\part0_python_intro\\bonus_examples\\solutions&#39;,
+  [],
+  [&#39;Theis-exercise-solution.ipynb&#39;]),
+ (&#39;..\\part0_python_intro\\data&#39;,
+  [&#39;fileio&#39;, &#39;geopandas&#39;, &#39;numpy&#39;, &#39;pandas&#39;, &#39;rasterio&#39;, &#39;xarray&#39;],
+  [&#39;dream.txt&#39;, &#39;netcdf_data.zip&#39;, &#39;theis_charles_vernon.jpg&#39;]),
+ (&#39;..\\part0_python_intro\\data\\fileio&#39;,
+  [],
+  [&#39;FileWithComments.txt&#39;, &#39;friends.txt&#39;, &#39;gwf_long.oc&#39;]),
+ (&#39;..\\part0_python_intro\\data\\geopandas&#39;,
+  [&#39;abq&#39;],
+  [&#39;Madison_Parks.geojson&#39;,
+   &#39;Madison_Tree_Species_Lookup.xlsx&#39;,
+   &#39;Neighborhood_Associations.geojson&#39;,
+   &#39;Street_Trees.geojson&#39;]),
+ (&#39;..\\part0_python_intro\\data\\geopandas\\abq&#39;,
+  [],
+  [&#39;abq_films.geojson&#39;, &#39;zoneatlaspagegrid.kmz&#39;]),
+ (&#39;..\\part0_python_intro\\data\\numpy&#39;,
+  [],
+  [&#39;ahf.csv&#39;,
+   &#39;bottom.dat&#39;,
+   &#39;bottom.txt&#39;,
+   &#39;bottom_commented.dat&#39;,
+   &#39;mt_st_helens_after.dat&#39;,
+   &#39;mt_st_helens_before.dat&#39;]),
+ (&#39;..\\part0_python_intro\\data\\pandas&#39;,
+  [],
+  [&#39;panda.jpg&#39;,
+   &#39;RR_gage_data.csv&#39;,
+   &#39;RussianRiverGWsites.csv&#39;,
+   &#39;santa_rosa_CIMIS_83.csv&#39;,
+   &#39;site_info.csv&#39;,
+   &#39;stock_russian.jpg&#39;,
+   &#39;waterdata_site_info.csv&#39;]),
+ (&#39;..\\part0_python_intro\\data\\rasterio&#39;,
+  [],
+  [&#39;19700901_ned1_2003_adj_warp.tif&#39;,
+   &#39;20080901_rainierlidar_30m-adj.tif&#39;,
+   &#39;20150818_rainier_summer-tile-30.tif&#39;,
+   &#39;rgi60_glacierpoly_rainier.dbf&#39;,
+   &#39;rgi60_glacierpoly_rainier.prj&#39;,
+   &#39;rgi60_glacierpoly_rainier.shp&#39;,
+   &#39;rgi60_glacierpoly_rainier.shx&#39;,
+   &#39;white_river_huc12.dbf&#39;,
+   &#39;white_river_huc12.prj&#39;,
+   &#39;white_river_huc12.shp&#39;,
+   &#39;white_river_huc12.shx&#39;,
+   &#39;xyrowcol.png&#39;]),
+ (&#39;..\\part0_python_intro\\data\\xarray&#39;,
+  [],
+  [&#39;aligned-19700901_ned1_2003_adj_4269.tif&#39;,
+   &#39;daymet_prcp_rainier_1980-2018.nc&#39;]),
+ (&#39;..\\part0_python_intro\\solutions&#39;,
+  [],
+  [&#39;01_functions_script__solution.ipynb&#39;,
+   &#39;02_Namespace_objects_modules_packages__solution.ipynb&#39;,
+   &#39;03_useful-std-library-modules-solutions.ipynb&#39;,
+   &#39;04_files_and_strings.ipynb&#39;,
+   &#39;05_numpy__solutions.ipynb&#39;,
+   &#39;06_matplotlib__solution.ipynb&#39;,
+   &#39;08_pandas.ipynb&#39;,
+   &#39;09_Geopandas__solutions.ipynb&#39;]),
+ (&#39;..\\part1_flopy&#39;,
+  [&#39;bonus_examples&#39;, &#39;data&#39;, &#39;data_project&#39;, &#39;solutions&#39;],
+  [&#39;01-Flopy-intro.ipynb&#39;,
+   &#39;05_Unstructured_Grid_generation.ipynb&#39;,
+   &#39;08b_Modflow-setup-lgr-demo.ipynb&#39;,
+   &#39;08_Modflow-setup-demo.ipynb&#39;,
+   &#39;09-gwt-voronoi-demo.ipynb&#39;,
+   &#39;10_prt_particle_tracking-demo.ipynb&#39;,
+   &#39;basin.py&#39;]),
+ (&#39;..\\part1_flopy\\bonus_examples&#39;,
+  [],
+  [&#39;Modpath_particle_tracking-demo.ipynb&#39;]),
+ (&#39;..\\part1_flopy\\data&#39;,
+  [&#39;depletion_results&#39;,
+   &#39;modelgrid_intersection&#39;,
+   &#39;pleasant-lake&#39;,
+   &#39;quadtree&#39;,
+   &#39;unstructured_grid_data&#39;,
+   &#39;voronoi&#39;],
+  [&#39;flopylogo_sm.png&#39;,
+   &#39;pleasant.yml&#39;,
+   &#39;pleasant_lgr_inset.yml&#39;,
+   &#39;pleasant_lgr_parent.yml&#39;]),
+ (&#39;..\\part1_flopy\\data\\depletion_results&#39;, [], [&#39;depletion_results.csv&#39;]),
+ (&#39;..\\part1_flopy\\data\\modelgrid_intersection&#39;,
+  [],
+  [&#39;active_area.dbf&#39;,
+   &#39;active_area.prj&#39;,
+   &#39;active_area.shp&#39;,
+   &#39;active_area.shx&#39;,
+   &#39;dem_30m.img&#39;,
+   &#39;ksat.img&#39;,
+   &#39;pet.tif&#39;,
+   &#39;pet.txt&#39;,
+   &#39;prcp.tif&#39;,
+   &#39;refined_area.dbf&#39;,
+   &#39;refined_area.prj&#39;,
+   &#39;refined_area.shp&#39;,
+   &#39;refined_area.shx&#39;,
+   &#39;sagehen_basin.cpg&#39;,
+   &#39;sagehen_basin.dbf&#39;,
+   &#39;sagehen_basin.prj&#39;,
+   &#39;sagehen_basin.shp&#39;,
+   &#39;sagehen_basin.shx&#39;,
+   &#39;sagehen_gage_data.csv&#39;,
+   &#39;sagehen_main_nhd.cpg&#39;,
+   &#39;sagehen_main_nhd.dbf&#39;,
+   &#39;sagehen_main_nhd.prj&#39;,
+   &#39;sagehen_main_nhd.shp&#39;,
+   &#39;sagehen_main_nhd.shx&#39;,
+   &#39;sagehen_nhd.cpg&#39;,
+   &#39;sagehen_nhd.dbf&#39;,
+   &#39;sagehen_nhd.prj&#39;,
+   &#39;sagehen_nhd.shp&#39;,
+   &#39;sagehen_nhd.shx&#39;,
+   &#39;trib_cells.txt&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake&#39;,
+  [&#39;external&#39;, &#39;source_data&#39;],
+  [&#39;mfsim.nam&#39;,
+   &#39;pleasant.chd&#39;,
+   &#39;pleasant.chd.obs&#39;,
+   &#39;pleasant.dis&#39;,
+   &#39;pleasant.hds&#39;,
+   &#39;pleasant.ic&#39;,
+   &#39;pleasant.ims&#39;,
+   &#39;pleasant.lak&#39;,
+   &#39;pleasant.lak.obs&#39;,
+   &#39;pleasant.nam&#39;,
+   &#39;pleasant.npf&#39;,
+   &#39;pleasant.obs&#39;,
+   &#39;pleasant.oc&#39;,
+   &#39;pleasant.rcha&#39;,
+   &#39;pleasant.sfr&#39;,
+   &#39;pleasant.sfr.obs&#39;,
+   &#39;pleasant.sto&#39;,
+   &#39;pleasant.tdis&#39;,
+   &#39;pleasant.wel&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\external&#39;,
+  [],
+  [&#39;600059060_stage_area_volume.dat&#39;,
+   &#39;botm_000.dat&#39;,
+   &#39;botm_001.dat&#39;,
+   &#39;botm_002.dat&#39;,
+   &#39;botm_003.dat&#39;,
+   &#39;chd_000.dat&#39;,
+   &#39;chd_001.dat&#39;,
+   &#39;chd_002.dat&#39;,
+   &#39;chd_003.dat&#39;,
+   &#39;chd_004.dat&#39;,
+   &#39;chd_005.dat&#39;,
+   &#39;chd_006.dat&#39;,
+   &#39;chd_007.dat&#39;,
+   &#39;chd_008.dat&#39;,
+   &#39;chd_009.dat&#39;,
+   &#39;chd_010.dat&#39;,
+   &#39;chd_011.dat&#39;,
+   &#39;chd_012.dat&#39;,
+   &#39;idomain_000.dat&#39;,
+   &#39;idomain_001.dat&#39;,
+   &#39;idomain_002.dat&#39;,
+   &#39;idomain_003.dat&#39;,
+   &#39;irch.dat&#39;,
+   &#39;k33_000.dat&#39;,
+   &#39;k33_001.dat&#39;,
+   &#39;k33_002.dat&#39;,
+   &#39;k33_003.dat&#39;,
+   &#39;k_000.dat&#39;,
+   &#39;k_001.dat&#39;,
+   &#39;k_002.dat&#39;,
+   &#39;k_003.dat&#39;,
+   &#39;pleasant_packagedata.dat&#39;,
+   &#39;pleasant_top.dat.original&#39;,
+   &#39;rch_000.dat&#39;,
+   &#39;rch_001.dat&#39;,
+   &#39;rch_002.dat&#39;,
+   &#39;rch_003.dat&#39;,
+   &#39;rch_004.dat&#39;,
+   &#39;rch_005.dat&#39;,
+   &#39;rch_006.dat&#39;,
+   &#39;rch_007.dat&#39;,
+   &#39;rch_008.dat&#39;,
+   &#39;rch_009.dat&#39;,
+   &#39;rch_010.dat&#39;,
+   &#39;rch_011.dat&#39;,
+   &#39;rch_012.dat&#39;,
+   &#39;ss_000.dat&#39;,
+   &#39;ss_001.dat&#39;,
+   &#39;ss_002.dat&#39;,
+   &#39;ss_003.dat&#39;,
+   &#39;strt_000.dat&#39;,
+   &#39;strt_001.dat&#39;,
+   &#39;strt_002.dat&#39;,
+   &#39;strt_003.dat&#39;,
+   &#39;sy_000.dat&#39;,
+   &#39;sy_001.dat&#39;,
+   &#39;sy_002.dat&#39;,
+   &#39;sy_003.dat&#39;,
+   &#39;top.dat&#39;,
+   &#39;wel_000.dat&#39;,
+   &#39;wel_001.dat&#39;,
+   &#39;wel_004.dat&#39;,
+   &#39;wel_005.dat&#39;,
+   &#39;wel_006.dat&#39;,
+   &#39;wel_007.dat&#39;,
+   &#39;wel_008.dat&#39;,
+   &#39;wel_009.dat&#39;,
+   &#39;wel_010.dat&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data&#39;,
+  [&#39;rasters&#39;, &#39;shps&#39;, &#39;tables&#39;],
+  [&#39;PRISM_ppt_tmean_stable_4km_189501_201901_43.9850_-89.5522.csv&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\rasters&#39;,
+  [],
+  [&#39;botm0.tif&#39;,
+   &#39;botm1.tif&#39;,
+   &#39;botm2.tif&#39;,
+   &#39;botm3.tif&#39;,
+   &#39;dem40m.tif&#39;,
+   &#39;pleasant_bathymetry.tif&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\shps&#39;,
+  [&#39;NHDPlusAttributes&#39;, &#39;NHDSnapshot&#39;],
+  [&#39;all_lakes.cpg&#39;,
+   &#39;all_lakes.dbf&#39;,
+   &#39;all_lakes.prj&#39;,
+   &#39;all_lakes.shp&#39;,
+   &#39;all_lakes.shx&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\shps\\NHDPlusAttributes&#39;,
+  [],
+  [&#39;elevslope.cpg&#39;,
+   &#39;elevslope.dbf&#39;,
+   &#39;PlusFlow.cpg&#39;,
+   &#39;PlusFlow.dbf&#39;,
+   &#39;PlusFlowlineVAA.cpg&#39;,
+   &#39;PlusFlowlineVAA.dbf&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\shps\\NHDSnapshot&#39;,
+  [&#39;Hydrography&#39;],
+  []),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\shps\\NHDSnapshot\\Hydrography&#39;,
+  [],
+  [&#39;NHDFlowline.cpg&#39;,
+   &#39;NHDFlowline.dbf&#39;,
+   &#39;NHDFlowline.prj&#39;,
+   &#39;NHDFlowline.shp&#39;,
+   &#39;NHDFlowline.shx&#39;]),
+ (&#39;..\\part1_flopy\\data\\pleasant-lake\\source_data\\tables&#39;,
+  [],
+  [&#39;area_stage_vol_Pleasant.csv&#39;,
+   &#39;gages.csv&#39;,
+   &#39;lake_sites.csv&#39;,
+   &#39;nwis_heads_info_file.csv&#39;,
+   &#39;uwsp_heads.csv&#39;,
+   &#39;wdnr_gw_sites.csv&#39;,
+   &#39;wgnhs_head_targets.csv&#39;]),
+ (&#39;..\\part1_flopy\\data\\quadtree&#39;,
+  [&#39;grid&#39;],
+  [&#39;mfsim.lst&#39;,
+   &#39;mfsim.nam&#39;,
+   &#39;project.cbc&#39;,
+   &#39;project.chd&#39;,
+   &#39;project.disv&#39;,
+   &#39;project.disv.grb&#39;,
+   &#39;project.hds&#39;,
+   &#39;project.ic&#39;,
+   &#39;project.ims&#39;,
+   &#39;project.lst&#39;,
+   &#39;project.nam&#39;,
+   &#39;project.npf&#39;,
+   &#39;project.oc&#39;,
+   &#39;project.rcha&#39;,
+   &#39;project.sfr&#39;,
+   &#39;project.sfr.obs&#39;,
+   &#39;project.tdis&#39;,
+   &#39;project.wel&#39;,
+   &#39;sfr_obs.csv&#39;]),
+ (&#39;..\\part1_flopy\\data\\quadtree\\grid&#39;,
+  [],
+  [&#39;qtg.area.dat&#39;,
+   &#39;qtg.c1.dat&#39;,
+   &#39;qtg.c2.dat&#39;,
+   &#39;qtg.fahl.dat&#39;,
+   &#39;qtg.fldr.dat&#39;,
+   &#39;qtg.gnc.dat&#39;,
+   &#39;qtg.ia.dat&#39;,
+   &#39;qtg.iac.dat&#39;,
+   &#39;qtg.ja.dat&#39;,
+   &#39;qtg.nod&#39;,
+   &#39;qtg.nodesperlay.dat&#39;,
+   &#39;qtg.vtu&#39;,
+   &#39;qtgrid.dbf&#39;,
+   &#39;qtgrid.shp&#39;,
+   &#39;qtgrid.shx&#39;,
+   &#39;qtgrid_pt.dbf&#39;,
+   &#39;qtgrid_pt.shp&#39;,
+   &#39;qtgrid_pt.shx&#39;,
+   &#39;qtg_sv.vtu&#39;,
+   &#39;quadtreegrid.bot1.dat&#39;,
+   &#39;quadtreegrid.dfn&#39;,
+   &#39;quadtreegrid.top1.dat&#39;,
+   &#39;quadtreegrid.tsf&#39;,
+   &#39;_gridgen_build.dfn&#39;,
+   &#39;_gridgen_export.dfn&#39;]),
+ (&#39;..\\part1_flopy\\data\\unstructured_grid_data&#39;,
+  [],
+  [&#39;dem.img&#39;,
+   &#39;gage_info.geojson&#39;,
+   &#39;lgr_bound.dbf&#39;,
+   &#39;lgr_bound.prj&#39;,
+   &#39;lgr_bound.shp&#39;,
+   &#39;lgr_bound.shx&#39;,
+   &#39;little_sandy_basin.cpg&#39;,
+   &#39;little_sandy_basin.dbf&#39;,
+   &#39;little_sandy_basin.prj&#39;,
+   &#39;little_sandy_basin.shp&#39;,
+   &#39;little_sandy_basin.shx&#39;,
+   &#39;little_sandy_river_main.cpg&#39;,
+   &#39;little_sandy_river_main.dbf&#39;,
+   &#39;little_sandy_river_main.prj&#39;,
+   &#39;little_sandy_river_main.shp&#39;,
+   &#39;little_sandy_river_main.shx&#39;,
+   &#39;nhd_streams.dbf&#39;,
+   &#39;nhd_streams.prj&#39;,
+   &#39;nhd_streams.shp&#39;,
+   &#39;nhd_streams.shx&#39;]),
+ (&#39;..\\part1_flopy\\data\\voronoi&#39;,
+  [&#39;grid&#39;],
+  [&#39;mfsim.lst&#39;,
+   &#39;mfsim.nam&#39;,
+   &#39;project.cbc&#39;,
+   &#39;project.chd&#39;,
+   &#39;project.disv&#39;,
+   &#39;project.disv.grb&#39;,
+   &#39;project.hds&#39;,
+   &#39;project.ic&#39;,
+   &#39;project.ims&#39;,
+   &#39;project.lst&#39;,
+   &#39;project.nam&#39;,
+   &#39;project.npf&#39;,
+   &#39;project.oc&#39;,
+   &#39;project.rcha&#39;,
+   &#39;project.sfr&#39;,
+   &#39;project.sfr.obs&#39;,
+   &#39;project.tdis&#39;,
+   &#39;project.wel&#39;,
+   &#39;sfr_obs.csv&#39;]),
+ (&#39;..\\part1_flopy\\data\\voronoi\\grid&#39;,
+  [],
+  [&#39;_triangle.0.node&#39;,
+   &#39;_triangle.0.poly&#39;,
+   &#39;_triangle.1.edge&#39;,
+   &#39;_triangle.1.ele&#39;,
+   &#39;_triangle.1.neigh&#39;,
+   &#39;_triangle.1.node&#39;,
+   &#39;_triangle.1.poly&#39;]),
+ (&#39;..\\part1_flopy\\data_project&#39;,
+  [],
+  [&#39;active_area.dbf&#39;,
+   &#39;active_area.shp&#39;,
+   &#39;active_area.shx&#39;,
+   &#39;aquifer_bottom.asc&#39;,
+   &#39;aquifer_k.asc&#39;,
+   &#39;aquifer_top.asc&#39;,
+   &#39;Flowline_river.dbf&#39;,
+   &#39;Flowline_river.prj&#39;,
+   &#39;Flowline_river.shp&#39;,
+   &#39;Flowline_river.shx&#39;,
+   &#39;inactive_area.dbf&#39;,
+   &#39;inactive_area.shp&#39;,
+   &#39;inactive_area.shx&#39;,
+   &#39;pumping_well_locations.dbf&#39;,
+   &#39;pumping_well_locations.shp&#39;,
+   &#39;pumping_well_locations.shx&#39;]),
+ (&#39;..\\part1_flopy\\solutions&#39;,
+  [],
+  [&#39;02-Building-Post-Processing-MODFLOW6__solutions.ipynb&#39;,
+   &#39;03_Loading_and_visualizing_models-solutions.ipynb&#39;,
+   &#39;04_Modelgrid_and_intersection_solution.ipynb&#39;,
+   &#39;06-Project-quadtree.ipynb&#39;,
+   &#39;06-Project-structured_completed.ipynb&#39;,
+   &#39;06-Project-voronoi.ipynb&#39;,
+   &#39;07-stream_capture_voronoi.ipynb&#39;])]
+</pre></div></div>
+</div>
+<section id="Make-a-more-readable-list-of-just-the-jupyter-notebooks">
+<h4>Make a more readable list of just the jupyter notebooks<a class="headerlink" href="#Make-a-more-readable-list-of-just-the-jupyter-notebooks" title="Link to this heading"></a></h4>
+<p>Note: the key advantage of <code class="docutils literal notranslate"><span class="pre">os.walk</span></code> over <code class="docutils literal notranslate"><span class="pre">glob</span></code> is the recursion– individual subfolder levels don’t need to be known or specified a priori.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">pth</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">filepath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">filepath</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s1">'.ipynb'</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">filepath</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+..\part0_python_intro\00_python_basics_review.ipynb
+..\part0_python_intro\03_useful-std-library-modules.ipynb
+..\part0_python_intro\05_numpy.ipynb
+..\part0_python_intro\06b_matplotlib_animation.ipynb
+..\part0_python_intro\09_a_Geopandas.ipynb
+..\part0_python_intro\10a_Rasterio_intro.ipynb
+..\part0_python_intro\10b_Rasterio_advanced.ipynb
+..\part0_python_intro\11_xarray_mt_rainier_precip.ipynb
+..\part0_python_intro\bonus_examples\Geopandas_ABQ.ipynb
+..\part0_python_intro\bonus_examples\solutions\Theis-exercise-solution.ipynb
+..\part0_python_intro\solutions\01_functions_script__solution.ipynb
+..\part0_python_intro\solutions\02_Namespace_objects_modules_packages__solution.ipynb
+..\part0_python_intro\solutions\03_useful-std-library-modules-solutions.ipynb
+..\part0_python_intro\solutions\04_files_and_strings.ipynb
+..\part0_python_intro\solutions\05_numpy__solutions.ipynb
+..\part0_python_intro\solutions\06_matplotlib__solution.ipynb
+..\part0_python_intro\solutions\08_pandas.ipynb
+..\part0_python_intro\solutions\09_Geopandas__solutions.ipynb
+..\part1_flopy\01-Flopy-intro.ipynb
+..\part1_flopy\05_Unstructured_Grid_generation.ipynb
+..\part1_flopy\08b_Modflow-setup-lgr-demo.ipynb
+..\part1_flopy\08_Modflow-setup-demo.ipynb
+..\part1_flopy\09-gwt-voronoi-demo.ipynb
+..\part1_flopy\10_prt_particle_tracking-demo.ipynb
+..\part1_flopy\bonus_examples\Modpath_particle_tracking-demo.ipynb
+..\part1_flopy\solutions\02-Building-Post-Processing-MODFLOW6__solutions.ipynb
+..\part1_flopy\solutions\03_Loading_and_visualizing_models-solutions.ipynb
+..\part1_flopy\solutions\04_Modelgrid_and_intersection_solution.ipynb
+..\part1_flopy\solutions\06-Project-quadtree.ipynb
+..\part1_flopy\solutions\06-Project-structured_completed.ipynb
+..\part1_flopy\solutions\06-Project-voronoi.ipynb
+..\part1_flopy\solutions\07-stream_capture_voronoi.ipynb
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Accessing-environmental-variables">
+<h3>Accessing environmental variables<a class="headerlink" href="#Accessing-environmental-variables" title="Link to this heading"></a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+environ{&#39;ACTIONS_ORCHESTRATION_ID&#39;: &#39;d2312a3b-6945-8cfe-b473-da3ed50e5f6d.docs.__default&#39;,
+        &#39;ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE&#39;: &#39;C:\\actionarchivecache\\&#39;,
+        &#39;ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED&#39;: &#39;1&#39;,
+        &#39;AGENT_TOOLSDIRECTORY&#39;: &#39;C:\\hostedtoolcache\\windows&#39;,
+        &#39;ALLUSERSPROFILE&#39;: &#39;C:\\ProgramData&#39;,
+        &#39;ANDROID_HOME&#39;: &#39;C:\\Android\\android-sdk&#39;,
+        &#39;ANDROID_NDK&#39;: &#39;C:\\Android\\android-sdk\\ndk\\27.3.13750724&#39;,
+        &#39;ANDROID_NDK_HOME&#39;: &#39;C:\\Android\\android-sdk\\ndk\\27.3.13750724&#39;,
+        &#39;ANDROID_NDK_LATEST_HOME&#39;: &#39;C:\\Android\\android-sdk\\ndk\\30.0.16248370&#39;,
+        &#39;ANDROID_NDK_ROOT&#39;: &#39;C:\\Android\\android-sdk\\ndk\\27.3.13750724&#39;,
+        &#39;ANDROID_SDK_ROOT&#39;: &#39;C:\\Android\\android-sdk&#39;,
+        &#39;ANT_HOME&#39;: &#39;C:\\ProgramData\\chocolatey\\lib\\ant\\tools\\apache-ant-1.10.18&#39;,
+        &#39;APPDATA&#39;: &#39;C:\\Users\\runneradmin\\AppData\\Roaming&#39;,
+        &#39;AZURE_CONFIG_DIR&#39;: &#39;C:\\azureCli&#39;,
+        &#39;AZURE_DEVOPS_CACHE_DIR&#39;: &#39;C:\\azureDevOpsCli\\cache&#39;,
+        &#39;AZURE_EXTENSION_DIR&#39;: &#39;C:\\Program Files\\Common Files\\AzureCliExtensionDirectory&#39;,
+        &#39;AZ_DEVOPS_GLOBAL_CONFIG_DIR&#39;: &#39;C:\\azureDevOpsCli&#39;,
+        &#39;CABAL_DIR&#39;: &#39;C:\\cabal&#39;,
+        &#39;CHOCOLATEYINSTALL&#39;: &#39;C:\\ProgramData\\chocolatey&#39;,
+        &#39;CHROMEWEBDRIVER&#39;: &#39;C:\\SeleniumWebDrivers\\ChromeDriver&#39;,
+        &#39;CI&#39;: &#39;true&#39;,
+        &#39;COBERTURA_HOME&#39;: &#39;C:\\cobertura-2.1.1&#39;,
+        &#39;COMMONPROGRAMFILES&#39;: &#39;C:\\Program Files\\Common Files&#39;,
+        &#39;COMMONPROGRAMFILES(X86)&#39;: &#39;C:\\Program Files (x86)\\Common Files&#39;,
+        &#39;COMMONPROGRAMW6432&#39;: &#39;C:\\Program Files\\Common Files&#39;,
+        &#39;COMPUTERNAME&#39;: &#39;runnervm8z2it&#39;,
+        &#39;COMSPEC&#39;: &#39;C:\\Windows\\system32\\cmd.exe&#39;,
+        &#39;CONDA&#39;: &#39;C:\\Miniconda&#39;,
+        &#39;CONDARC&#39;: &#39;D:\\a\\_temp\\setup-micromamba\\.condarc&#39;,
+        &#39;CONDA_DEFAULT_ENV&#39;: &#39;pyclass-docs&#39;,
+        &#39;CONDA_PREFIX&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs&#39;,
+        &#39;CONDA_PROMPT_MODIFIER&#39;: &#39;(pyclass-docs) &#39;,
+        &#39;CONDA_SHLVL&#39;: &#39;1&#39;,
+        &#39;CONFIG_SITE&#39;: &#39;C:/Program Files/Git/etc/config.site&#39;,
+        &#39;CPL_ZIP_ENCODING&#39;: &#39;UTF-8&#39;,
+        &#39;DOCUTILSCONFIG&#39;: &#39;D:\\a\\python-for-hydrology\\python-for-hydrology\\docs\\source\\docutils.conf&#39;,
+        &#39;DOTNET_MULTILEVEL_LOOKUP&#39;: &#39;0&#39;,
+        &#39;DOTNET_NOLOGO&#39;: &#39;1&#39;,
+        &#39;DOTNET_SKIP_FIRST_TIME_EXPERIENCE&#39;: &#39;1&#39;,
+        &#39;DRIVERDATA&#39;: &#39;C:\\Windows\\System32\\Drivers\\DriverData&#39;,
+        &#39;EDGEWEBDRIVER&#39;: &#39;C:\\SeleniumWebDrivers\\EdgeDriver&#39;,
+        &#39;ENABLE_RUNNER_TRACING&#39;: &#39;true&#39;,
+        &#39;GCM_INTERACTIVE&#39;: &#39;Never&#39;,
+        &#39;GDAL_DATA&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs/Library/share/gdal&#39;,
+        &#39;GDAL_DRIVER_PATH&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs/Library/lib/gdalplugins&#39;,
+        &#39;GECKOWEBDRIVER&#39;: &#39;C:\\SeleniumWebDrivers\\GeckoDriver&#39;,
+        &#39;GHCUP_INSTALL_BASE_PREFIX&#39;: &#39;C:\\&#39;,
+        &#39;GHCUP_MSYS2&#39;: &#39;C:\\msys64&#39;,
+        &#39;GITHUB_ACTION&#39;: &#39;__run_7&#39;,
+        &#39;GITHUB_ACTIONS&#39;: &#39;true&#39;,
+        &#39;GITHUB_ACTION_REF&#39;: &#39;&#39;,
+        &#39;GITHUB_ACTION_REPOSITORY&#39;: &#39;&#39;,
+        &#39;GITHUB_ACTOR&#39;: &#39;mnfienen&#39;,
+        &#39;GITHUB_ACTOR_ID&#39;: &#39;1110827&#39;,
+        &#39;GITHUB_API_URL&#39;: &#39;https://api.github.com&#39;,
+        &#39;GITHUB_ARTIFACTS&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\artifacts_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_ARTIFACTS_LIST&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\artifacts_list_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_BASE_REF&#39;: &#39;&#39;,
+        &#39;GITHUB_ENV&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\set_env_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_EVENT_NAME&#39;: &#39;push&#39;,
+        &#39;GITHUB_EVENT_PATH&#39;: &#39;D:\\a\\_temp\\_github_workflow\\event.json&#39;,
+        &#39;GITHUB_GRAPHQL_URL&#39;: &#39;https://api.github.com/graphql&#39;,
+        &#39;GITHUB_HEAD_REF&#39;: &#39;&#39;,
+        &#39;GITHUB_JOB&#39;: &#39;docs&#39;,
+        &#39;GITHUB_OUTPUT&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\set_output_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_PATH&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\add_path_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_REF&#39;: &#39;refs/heads/main&#39;,
+        &#39;GITHUB_REF_NAME&#39;: &#39;main&#39;,
+        &#39;GITHUB_REF_PROTECTED&#39;: &#39;false&#39;,
+        &#39;GITHUB_REF_TYPE&#39;: &#39;branch&#39;,
+        &#39;GITHUB_REPOSITORY&#39;: &#39;DOI-USGS/python-for-hydrology&#39;,
+        &#39;GITHUB_REPOSITORY_ID&#39;: &#39;537542085&#39;,
+        &#39;GITHUB_REPOSITORY_OWNER&#39;: &#39;DOI-USGS&#39;,
+        &#39;GITHUB_REPOSITORY_OWNER_ID&#39;: &#39;65027635&#39;,
+        &#39;GITHUB_RETENTION_DAYS&#39;: &#39;80&#39;,
+        &#39;GITHUB_RUN_ATTEMPT&#39;: &#39;1&#39;,
+        &#39;GITHUB_RUN_ID&#39;: &#39;50104051309&#39;,
+        &#39;GITHUB_RUN_NUMBER&#39;: &#39;103&#39;,
+        &#39;GITHUB_SERVER_URL&#39;: &#39;https://github.com&#39;,
+        &#39;GITHUB_SHA&#39;: &#39;ea918025910238873be4432553190ef8935b95bb&#39;,
+        &#39;GITHUB_STATE&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\save_state_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_STEP_SUMMARY&#39;: &#39;D:\\a\\_temp\\_runner_file_commands\\step_summary_98fc6919-d4cf-4948-823b-a7b819a34485&#39;,
+        &#39;GITHUB_TRIGGERING_ACTOR&#39;: &#39;mnfienen&#39;,
+        &#39;GITHUB_WORKFLOW&#39;: &#39;Publish Docs&#39;,
+        &#39;GITHUB_WORKFLOW_REF&#39;: &#39;DOI-USGS/python-for-hydrology/.github/workflows/build_docs.yaml@refs/heads/main&#39;,
+        &#39;GITHUB_WORKFLOW_SHA&#39;: &#39;ea918025910238873be4432553190ef8935b95bb&#39;,
+        &#39;GITHUB_WORKSPACE&#39;: &#39;D:\\a\\python-for-hydrology\\python-for-hydrology&#39;,
+        &#39;GOROOT_1_25_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\go\\1.25.14\\x64&#39;,
+        &#39;GOROOT_1_26_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\go\\1.26.12\\x64&#39;,
+        &#39;GOROOT_1_27_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\go\\1.27.5\\x64&#39;,
+        &#39;GRADLE_HOME&#39;: &#39;C:\\ProgramData\\chocolatey\\lib\\gradle\\tools\\gradle-9.9.3&#39;,
+        &#39;HDF5_PLUGIN_PATH&#39;: &#39;C:/Users/runneradmin/micromamba/envs/pyclass-docs/Library/lib/hdf5/plugin&#39;,
+        &#39;HOME&#39;: &#39;C:\\Users\\runneradmin&#39;,
+        &#39;HOMEDRIVE&#39;: &#39;C:&#39;,
+        &#39;HOMEPATH&#39;: &#39;\\Users\\runneradmin&#39;,
+        &#39;HOSTNAME&#39;: &#39;runnervm8z2it&#39;,
+        &#39;IEWEBDRIVER&#39;: &#39;C:\\SeleniumWebDrivers\\IEDriver&#39;,
+        &#39;IMAGEOS&#39;: &#39;win25-vs2026&#39;,
+        &#39;IMAGEVERSION&#39;: &#39;20261213.340.1&#39;,
+        &#39;INFOPATH&#39;: &#39;C:\\Program Files\\Git\\usr\\local\\info;C:\\Program Files\\Git\\usr\\share\\info;C:\\Program Files\\Git\\usr\\info;C:\\Program Files\\Git\\share\\info&#39;,
+        &#39;IPY_INTERRUPT_EVENT&#39;: &#39;1536&#39;,
+        &#39;JAVA_HOME&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64&#39;,
+        &#39;JAVA_HOME_11_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\11.0.33-100000001\\x64&#39;,
+        &#39;JAVA_HOME_17_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64&#39;,
+        &#39;JAVA_HOME_21_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64&#39;,
+        &#39;JAVA_HOME_25_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\25.0.5-100000002.0\\x64&#39;,
+        &#39;JAVA_HOME_8_X64&#39;: &#39;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\8.0.514-1\\x64&#39;,
+        &#39;JPY_INTERRUPT_EVENT&#39;: &#39;1536&#39;,
+        &#39;JPY_PARENT_PID&#39;: &#39;1552&#39;,
+        &#39;LANG&#39;: &#39;en_US.UTF-8&#39;,
+        &#39;LOCALAPPDATA&#39;: &#39;C:\\Users\\runneradmin\\AppData\\Local&#39;,
+        &#39;LOGONSERVER&#39;: &#39;\\\\runnervm8z2it&#39;,
+        &#39;M2&#39;: &#39;C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.9.16\\bin&#39;,
+        &#39;M2_REPO&#39;: &#39;C:\\ProgramData\\m2&#39;,
+        &#39;MAKEFLAGS&#39;: &#39;&#39;,
+        &#39;MAKELEVEL&#39;: &#39;1&#39;,
+        &#39;MAMBA_EXE&#39;: &#39;C:/Users/runneradmin/micromamba-bin/micromamba.exe&#39;,
+        &#39;MAMBA_ROOT_PREFIX&#39;: &#39;C:/Users/runneradmin/micromamba&#39;,
+        &#39;MANPATH&#39;: &#39;C:\\Program Files\\Git\\usr\\local\\man;C:\\Program Files\\Git\\usr\\share\\man;C:\\Program Files\\Git\\usr\\man;C:\\Program Files\\Git\\share\\man&#39;,
+        &#39;MAVEN_OPTS&#39;: &#39;-Xms256m&#39;,
+        &#39;MFLAGS&#39;: &#39;&#39;,
+        &#39;MODFLOW_BIN_PATH&#39;: &#39;C:\\Users\\runneradmin\\.local\\bin&#39;,
+        &#39;MSYSTEM&#39;: &#39;MSYS&#39;,
+        &#39;MSYSTEM_CARCH&#39;: &#39;x86_64&#39;,
+        &#39;MSYSTEM_CHOST&#39;: &#39;x86_64-pc-cygwin&#39;,
+        &#39;MSYSTEM_PREFIX&#39;: &#39;C:/Program Files/Git/usr&#39;,
+        &#39;NPM_CONFIG_PREFIX&#39;: &#39;C:\\npm\\prefix&#39;,
+        &#39;NUMBER_OF_PROCESSORS&#39;: &#39;4&#39;,
+        &#39;ORIGINAL_PATH&#39;: &#39;C:\\Users\\runneradmin\\.local\\bin;C:\\Users\\runneradmin\\micromamba-bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\MongoDB\\Server\\7.0\\bin;C:\\vcpkg;C:\\tools\\zstd;C:\\hostedtoolcache\\windows\\stack\\3.11.1\\x64;C:\\cabal\\bin;C:\\ghcup\\bin;C:\\mingw64\\bin;C:\\Program Files\\dotnet;C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin;C:\\Program Files\\R\\R-4.6.2\\bin\\x64;C:\\SeleniumWebDrivers\\GeckoDriver;C:\\SeleniumWebDrivers\\EdgeDriver;C:\\SeleniumWebDrivers\\ChromeDriver;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files (x86)\\GitHub CLI;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files (x86)\\pipx_bin;C:\\npm\\prefix;C:\\hostedtoolcache\\windows\\go\\1.26.12\\x64\\bin;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64;C:\\hostedtoolcache\\windows\\Ruby\\3.3.14\\x64\\bin;C:\\Program Files\\OpenSSL\\bin;C:\\tools\\kotlinc\\bin;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64\\bin;C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI;C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\wbin;C:\\ProgramData\\kind;C:\\ProgramData\\Chocolatey\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files\\WSL;C:\\Program Files\\PowerShell\\7;C:\\Program Files\\Microsoft\\Web Platform Installer;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn;C:\\Program Files\\dotnet;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit;C:\\Program Files (x86)\\WiX Toolset v3.14\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\140\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\150\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn;C:\\ProgramData\\chocolatey\\lib\\pulumi\\tools\\Pulumi\\bin;C:\\Program Files\\CMake\\bin;C:\\Strawberry\\c\\bin;C:\\Strawberry\\perl\\site\\bin;C:\\Strawberry\\perl\\bin;C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.9.16\\bin;C:\\Program Files\\Microsoft Service Fabric\\bin\\Fabric\\Fabric.Code;C:\\Program Files\\Microsoft SDKs\\Service Fabric\\Tools\\ServiceFabricLocalClusterManager;C:\\Program Files\\LLVM\\bin;C:\\Program Files (x86)\\LLVM\\bin;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\GitHub CLI;C:\\tools\\php;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files\\Amazon\\AWSCLIV2;C:\\Program Files\\Amazon\\SessionManagerPlugin\\bin;C:\\Program Files\\Amazon\\AWSSAMCLI\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn;C:\\Program Files\\mongosh;C:\\Users\\runneradmin\\.dotnet\\tools;C:\\Users\\runneradmin\\.cargo\\bin;C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\WindowsApps&#39;,
+        &#39;ORIGINAL_TEMP&#39;: &#39;C:/Users/RUNNER~1/AppData/Local/Temp&#39;,
+        &#39;ORIGINAL_TMP&#39;: &#39;C:/Users/RUNNER~1/AppData/Local/Temp&#39;,
+        &#39;OS&#39;: &#39;Windows_NT&#39;,
+        &#39;PATH&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Library\\mingw-w64\\bin;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Library\\usr\\bin;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Library\\bin;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Scripts;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\bin;C:\\Users\\runneradmin\\micromamba\\condabin;C:\\Users\\runneradmin\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\opt\\bin;C:\\Users\\runneradmin\\.local\\bin;C:\\Users\\runneradmin\\micromamba-bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\MongoDB\\Server\\7.0\\bin;C:\\vcpkg;C:\\tools\\zstd;C:\\hostedtoolcache\\windows\\stack\\3.11.1\\x64;C:\\cabal\\bin;C:\\ghcup\\bin;C:\\mingw64\\bin;C:\\Program Files\\dotnet;C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin;C:\\Program Files\\R\\R-4.6.2\\bin\\x64;C:\\SeleniumWebDrivers\\GeckoDriver;C:\\SeleniumWebDrivers\\EdgeDriver;C:\\SeleniumWebDrivers\\ChromeDriver;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files (x86)\\GitHub CLI;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files (x86)\\pipx_bin;C:\\npm\\prefix;C:\\hostedtoolcache\\windows\\go\\1.26.12\\x64\\bin;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\Scripts;C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64;C:\\hostedtoolcache\\windows\\Ruby\\3.3.14\\x64\\bin;C:\\Program Files\\OpenSSL\\bin;C:\\tools\\kotlinc\\bin;C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\17.0.21-100000002\\x64\\bin;C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI;C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\wbin;C:\\ProgramData\\kind;C:\\ProgramData\\Chocolatey\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files\\WSL;C:\\Program Files\\PowerShell\\7;C:\\Program Files\\Microsoft\\Web Platform Installer;C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn;C:\\Program Files\\dotnet;C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit;C:\\Program Files (x86)\\WiX Toolset v3.14\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\140\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\150\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn;C:\\Program Files\\Microsoft SQL Server\\170\\DTS\\Binn;C:\\ProgramData\\chocolatey\\lib\\pulumi\\tools\\Pulumi\\bin;C:\\Program Files\\CMake\\bin;C:\\Strawberry\\c\\bin;C:\\Strawberry\\perl\\site\\bin;C:\\Strawberry\\perl\\bin;C:\\ProgramData\\chocolatey\\lib\\maven\\apache-maven-3.9.16\\bin;C:\\Program Files\\Microsoft Service Fabric\\bin\\Fabric\\Fabric.Code;C:\\Program Files\\Microsoft SDKs\\Service Fabric\\Tools\\ServiceFabricLocalClusterManager;C:\\Program Files\\LLVM\\bin;C:\\Program Files (x86)\\LLVM\\bin;C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Git\\ucrt64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\GitHub CLI;C:\\tools\\php;C:\\Program Files (x86)\\sbt\\bin;C:\\Program Files\\Amazon\\AWSCLIV2;C:\\Program Files\\Amazon\\SessionManagerPlugin\\bin;C:\\Program Files\\Amazon\\AWSSAMCLI\\bin;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn;C:\\Program Files\\mongosh;C:\\Users\\runneradmin\\.dotnet\\tools;C:\\Users\\runneradmin\\.cargo\\bin;C:\\Users\\runneradmin\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl&#39;,
+        &#39;PATHEXT&#39;: &#39;.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC&#39;,
+        &#39;PGBIN&#39;: &#39;C:\\Program Files\\PostgreSQL\\17\\bin&#39;,
+        &#39;PGDATA&#39;: &#39;C:\\PostgreSQL\\17\\data&#39;,
+        &#39;PGPASSWORD&#39;: &#39;root&#39;,
+        &#39;PGROOT&#39;: &#39;C:\\Program Files\\PostgreSQL\\17&#39;,
+        &#39;PGUSER&#39;: &#39;postgres&#39;,
+        &#39;PHPROOT&#39;: &#39;c:\\tools\\php&#39;,
+        &#39;PIPX_BIN_DIR&#39;: &#39;C:\\Program Files (x86)\\pipx_bin&#39;,
+        &#39;PIPX_HOME&#39;: &#39;C:\\Program Files (x86)\\pipx&#39;,
+        &#39;PKG_CONFIG_PATH&#39;: &#39;C:\\Program Files\\Git\\usr\\lib\\pkgconfig;C:\\Program Files\\Git\\usr\\share\\pkgconfig;C:\\Program Files\\Git\\lib\\pkgconfig&#39;,
+        &#39;POWERSHELL_DISTRIBUTION_CHANNEL&#39;: &#39;GitHub-Actions-win25-vs2026&#39;,
+        &#39;POWERSHELL_UPDATECHECK&#39;: &#39;Off&#39;,
+        &#39;PROCESSOR_ARCHITECTURE&#39;: &#39;AMD64&#39;,
+        &#39;PROCESSOR_IDENTIFIER&#39;: &#39;AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD&#39;,
+        &#39;PROCESSOR_LEVEL&#39;: &#39;26&#39;,
+        &#39;PROCESSOR_REVISION&#39;: &#39;0201&#39;,
+        &#39;PROGRAMDATA&#39;: &#39;C:\\ProgramData&#39;,
+        &#39;PROGRAMFILES&#39;: &#39;C:\\Program Files&#39;,
+        &#39;PROGRAMFILES(X86)&#39;: &#39;C:\\Program Files (x86)&#39;,
+        &#39;PROGRAMW6432&#39;: &#39;C:\\Program Files&#39;,
+        &#39;PROJ_DATA&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs/Library/share/proj&#39;,
+        &#39;PROJ_NETWORK&#39;: &#39;ON&#39;,
+        &#39;PSMODULEANALYSISCACHEPATH&#39;: &#39;C:\\PSModuleAnalysisCachePath\\ModuleAnalysisCache&#39;,
+        &#39;PSMODULEPATH&#39;: &#39;C:\\\\Modules\\az_15.6.1;C:\\Users\\packer\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\PowerShell\\Modules\\&#39;,
+        &#39;PUBLIC&#39;: &#39;C:\\Users\\Public&#39;,
+        &#39;PWD&#39;: &#39;D:/a/python-for-hydrology/python-for-hydrology/docs&#39;,
+        &#39;PYTHONUTF8&#39;: &#39;1&#39;,
+        &#39;RTOOLS45_HOME&#39;: &#39;C:\\rtools45&#39;,
+        &#39;RUNNER_ARCH&#39;: &#39;X64&#39;,
+        &#39;RUNNER_ENVIRONMENT&#39;: &#39;github-hosted&#39;,
+        &#39;RUNNER_NAME&#39;: &#39;GitHub Actions 1000195022&#39;,
+        &#39;RUNNER_OS&#39;: &#39;Windows&#39;,
+        &#39;RUNNER_TEMP&#39;: &#39;D:\\a\\_temp&#39;,
+        &#39;RUNNER_TOOL_CACHE&#39;: &#39;C:\\hostedtoolcache\\windows&#39;,
+        &#39;RUNNER_TRACKING_ID&#39;: &#39;github_8a146f46-b043-426e-b492-f80f118477fa&#39;,
+        &#39;RUNNER_WORKSPACE&#39;: &#39;D:\\a\\python-for-hydrology&#39;,
+        &#39;SBT_HOME&#39;: &#39;C:\\Program Files (x86)\\sbt\\&#39;,
+        &#39;SELENIUM_JAR_PATH&#39;: &#39;C:\\selenium\\selenium-server.jar&#39;,
+        &#39;SHELL&#39;: &#39;C:\\Program Files\\Git\\usr\\bin\\bash.exe&#39;,
+        &#39;SHLVL&#39;: &#39;1&#39;,
+        &#39;SSL_CERT_DIR&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Library\\ssl\\certs&#39;,
+        &#39;SSL_CERT_FILE&#39;: &#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs\\Library\\ssl\\cacert.pem&#39;,
+        &#39;SYSTEMDRIVE&#39;: &#39;C:&#39;,
+        &#39;SYSTEMROOT&#39;: &#39;C:\\Windows&#39;,
+        &#39;TEMP&#39;: &#39;C:\\Users\\RUNNER~1\\AppData\\Local\\Temp&#39;,
+        &#39;TERM&#39;: &#39;xterm-color&#39;,
+        &#39;TMP&#39;: &#39;C:\\Users\\RUNNER~1\\AppData\\Local\\Temp&#39;,
+        &#39;TMPDIR&#39;: &#39;C:\\Users\\RUNNER~1\\AppData\\Local\\Temp&#39;,
+        &#39;USERDOMAIN&#39;: &#39;runnervm8z2it&#39;,
+        &#39;USERDOMAIN_ROAMINGPROFILE&#39;: &#39;runnervm8z2it&#39;,
+        &#39;USERNAME&#39;: &#39;runneradmin&#39;,
+        &#39;USERPROFILE&#39;: &#39;C:\\Users\\runneradmin&#39;,
+        &#39;VCPKG_INSTALLATION_ROOT&#39;: &#39;C:\\vcpkg&#39;,
+        &#39;WINDIR&#39;: &#39;C:\\Windows&#39;,
+        &#39;WIX&#39;: &#39;C:\\Program Files (x86)\\WiX Toolset v3.14\\&#39;,
+        &#39;XML_CATALOG_FILES&#39;: &#39;file://C:/Users/runneradmin/micromamba/envs/pyclass-docs/etc/xml/catalog file:///etc/xml/catalog&#39;,
+        &#39;_&#39;: &#39;C:/Users/runneradmin/micromamba/envs/pyclass-docs/Scripts/sphinx-build&#39;,
+        &#39;__CONDA_OPENSSL_CERT_DIR_SET&#39;: &#39;1&#39;,
+        &#39;__CONDA_OPENSSL_CERT_FILE_SET&#39;: &#39;1&#39;,
+        &#39;PYDEVD_USE_FRAME_EVAL&#39;: &#39;NO&#39;,
+        &#39;CLICOLOR&#39;: &#39;1&#39;,
+        &#39;FORCE_COLOR&#39;: &#39;1&#39;,
+        &#39;CLICOLOR_FORCE&#39;: &#39;1&#39;,
+        &#39;PAGER&#39;: &#39;cat&#39;,
+        &#39;GIT_PAGER&#39;: &#39;cat&#39;,
+        &#39;MPLBACKEND&#39;: &#39;module://matplotlib_inline.backend_inline&#39;}
+</pre></div></div>
+</div>
+<section id="Example:-get-the-location-of-the-current-python-(Conda)-environment">
+<h4>Example: get the location of the current python (Conda) environment<a class="headerlink" href="#Example:-get-the-location-of-the-current-python-(Conda)-environment" title="Link to this heading"></a></h4>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'CONDA_PREFIX'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;C:\\Users\\runneradmin\\micromamba\\envs\\pyclass-docs&#39;
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Running-system-commands">
+<h3>Running system commands<a class="headerlink" href="#Running-system-commands" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">os.system</span></code> provides a limited way to run system commands. For more flexibility, use <code class="docutils literal notranslate"><span class="pre">subprocess</span></code> (below).</p>
+<p>For example, we can run a shell command to list the contents of the current working directory.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># on Mac or Linux</span>
+<span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">'ls -l'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[51]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+0
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># on Windows</span>
+<span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">'dir'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+0
+</pre></div></div>
+</div>
+<p>Depending on your computer, this many not show any results in the notebook cell output, other than a ‘0’ to indicate successful completion of the command.</p>
+</section>
+</section>
+<section id="subprocess-—-Subprocess-management">
+<h2><code class="docutils literal notranslate"><span class="pre">subprocess</span></code> — Subprocess management<a class="headerlink" href="#subprocess-—-Subprocess-management" title="Link to this heading"></a></h2>
+<p>The subprocess module offers a way to execute system commands, for example executables like MODFLOW, or any shell command that you can type at the command line.</p>
+<p>The recommended approach to invoking subprocesses is to use the <code class="docutils literal notranslate"><span class="pre">run()</span></code> function for all use cases it can handle. For more advanced use cases, the underlying <code class="docutils literal notranslate"><span class="pre">`Popen</span></code> interface &lt;<a class="reference external" href="https://docs.python.org/3/library/subprocess.html#popen-constructor">https://docs.python.org/3/library/subprocess.html#popen-constructor</a>&gt;`__ can be used directly.</p>
+<p>Take a look at the following help descriptions for <code class="docutils literal notranslate"><span class="pre">run</span></code>.</p>
+<p>Note, that on Windows, you may have to specify <code class="docutils literal notranslate"><span class="pre">shell=True</span></code> in order to access shell commands like <code class="docutils literal notranslate"><span class="pre">dir</span></code> (to list the contents of a directory).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Help on function run in module subprocess:
+
+run(
+    *popenargs,
+    input=None,
+    capture_output=False,
+    timeout=None,
+    check=False,
+    **kwargs
+)
+    Run command with arguments and return a CompletedProcess instance.
+
+    The returned instance will have attributes args, returncode, stdout and
+    stderr. By default, stdout and stderr are not captured, and those attributes
+    will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+    or pass capture_output=True to capture both.
+
+    If check is True and the exit code was non-zero, it raises a
+    CalledProcessError. The CalledProcessError object will have the return code
+    in the returncode attribute, and output &amp; stderr attributes if those streams
+    were captured.
+
+    If timeout (seconds) is given and the process takes too long,
+     a TimeoutExpired exception will be raised.
+
+    There is an optional argument &#34;input&#34;, allowing you to
+    pass bytes or a string to the subprocess&#39;s stdin.  If you use this argument
+    you may not also use the Popen constructor&#39;s &#34;stdin&#34; argument, as
+    it will be used internally.
+
+    By default, all communication is in bytes, and therefore any &#34;input&#34; should
+    be bytes, and the stdout and stderr will be bytes. If in text mode, any
+    &#34;input&#34; should be a string, and stdout and stderr will be strings decoded
+    according to locale encoding, or by &#34;encoding&#34; if set. Text mode is
+    triggered by setting any of text, encoding, errors or universal_newlines.
+
+    The other arguments are the same as for the Popen constructor.
+
+</pre></div></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">subprocess.run</span></code> returns a <code class="docutils literal notranslate"><span class="pre">CompletedProcess</span></code> object. Similar to <code class="docutils literal notranslate"><span class="pre">os.system</span></code>, we may not see any other results in the cell output.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mac/Linux</span>
+<span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'ls'</span><span class="p">,</span> <span class="s1">'-l'</span><span class="p">])</span>
+<span class="n">process</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+CompletedProcess(args=[&#39;ls&#39;, &#39;-l&#39;], returncode=0)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[55]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Windows</span>
+<span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'dir'</span><span class="p">],</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">process</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[55]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+CompletedProcess(args=[&#39;dir&#39;], returncode=0)
+</pre></div></div>
+</div>
+<section id="Working-with-results-from-subprocess.run()">
+<h3>Working with results from <code class="docutils literal notranslate"><span class="pre">subprocess.run()</span></code><a class="headerlink" href="#Working-with-results-from-subprocess.run()" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">CompletedProcess</span></code> object allows us to inspect the results of commands and log or display screen output. For example, we can check the return code. A code of <code class="docutils literal notranslate"><span class="pre">0</span></code> means the command executed successfully. Non-zero return codes generally indicate an error.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span><span class="o">.</span><span class="n">returncode</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+0
+</pre></div></div>
+</div>
+<p>Results that you would normally see on the screen if you were working at the command line come in two streams- <code class="docutils literal notranslate"><span class="pre">stdout</span></code> (normal screen output) and <code class="docutils literal notranslate"><span class="pre">stderr</span></code> (error messages). Both streams can be “piped” to the <code class="docutils literal notranslate"><span class="pre">CompletedProcess</span></code> object with the <code class="docutils literal notranslate"><span class="pre">stdout</span></code> and <code class="docutils literal notranslate"><span class="pre">stderr</span></code> arguments, or <code class="docutils literal notranslate"><span class="pre">capture_output=True</span></code> to pipe both.</p>
+<p>Note that here we are also specifying the working directory where the command will be run, with the <code class="docutils literal notranslate"><span class="pre">cwd</span></code> argument.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[57]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'ls'</span><span class="p">,</span> <span class="s1">'-l'</span><span class="p">],</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">STDOUT</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="s1">'..'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">process</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+total 8
+drwxr-xr-x 1 runneradmin 197121 0 Dec 17 16:45 part0_python_intro
+drwxr-xr-x 1 runneradmin 197121 0 Dec 17 16:45 part1_flopy
+
+</pre></div></div>
+</div>
+<p>Or more simply</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[58]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s1">'ls'</span><span class="p">,</span> <span class="s1">'-l'</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="s1">'..'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">process</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+total 8
+drwxr-xr-x 1 runneradmin 197121 0 Dec 17 16:45 part0_python_intro
+drwxr-xr-x 1 runneradmin 197121 0 Dec 17 16:45 part1_flopy
+
+</pre></div></div>
+</div>
+<p><strong>Note:</strong> The results piped to <code class="docutils literal notranslate"><span class="pre">process.stdout</span></code> come in as a <a class="reference external" href="https://stackoverflow.com/questions/6224052/what-is-the-difference-between-a-string-and-a-byte-string">byte string</a>. We call the <code class="docutils literal notranslate"><span class="pre">.decode()</span></code> method here to decode the results into human-readable characters.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">stderr</span></code> stream for successful commands (that don’t raise any errors) is <code class="docutils literal notranslate"><span class="pre">None</span></code>. We can illustrate piping of <code class="docutils literal notranslate"><span class="pre">stderr</span></code> by running a bogus shell command. Note that we have to include <code class="docutils literal notranslate"><span class="pre">shell=True</span></code> here to avoid raising a Python <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"some_command"</span><span class="p">,</span> <span class="s2">"--that-doesn't-exist"</span><span class="p">],</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">process</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;some_command&#39; is not recognized as an internal or external command,
+operable program or batch file.
+
+</pre></div></div>
+</div>
+<p>To combine the streams:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[60]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"some_command"</span><span class="p">,</span> <span class="s2">"--that-doesn't-exist"</span><span class="p">],</span> <span class="n">stdout</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">subprocess</span><span class="o">.</span><span class="n">STDOUT</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">process</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;some_command&#39; is not recognized as an internal or external command,
+operable program or batch file.
+
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">process</span><span class="o">.</span><span class="n">returncode</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+1
+</pre></div></div>
+</div>
+<section id="About-shell=True:">
+<h4>About <code class="docutils literal notranslate"><span class="pre">shell=True</span></code>:<a class="headerlink" href="#About-shell=True:" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>By default, <code class="docutils literal notranslate"><span class="pre">subprocess.run()</span></code> tries to run an executable command that is in the system path. For example, if we tried to run <code class="docutils literal notranslate"><span class="pre">'mf6'</span></code>, it would look for an executable file named <code class="docutils literal notranslate"><span class="pre">'mf6'</span></code> (<code class="docutils literal notranslate"><span class="pre">'mf6.exe'</span></code> on Windows) and try to run it, raising a Python error if the file isn’t found.</p></li>
+<li><p>If we specify <code class="docutils literal notranslate"><span class="pre">shell=True</span></code>, the supplied command is instead passed to the system shell (usually <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> on Windows, or whatever shell is specified by the <code class="docutils literal notranslate"><span class="pre">SHELL</span></code> environmental variable on POSIX systems). No Python error is raised on failure; errors produced by the shell are instead piped to the <code class="docutils literal notranslate"><span class="pre">stderr</span></code> stream, as above.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shell=True</span></code> can potentially be dangerous, as it passes arbitrary code to be executed by the system shell without checking anything. It is only recommended if the content being passed is trusted.</p></li>
+</ul>
+<p>The shell on this system:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[62]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'SHELL'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[62]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;C:\\Program Files\\Git\\usr\\bin\\bash.exe&#39;
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+<section id="zipfile-—-Work-with-ZIP-archives">
+<h2><code class="docutils literal notranslate"><span class="pre">zipfile</span></code> — Work with ZIP archives<a class="headerlink" href="#zipfile-—-Work-with-ZIP-archives" title="Link to this heading"></a></h2>
+<section id="zip-up-one-of-the-files-in-data/">
+<h3>zip up one of the files in data/<a class="headerlink" href="#zip-up-one-of-the-files-in-data/" title="Link to this heading"></a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[63]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="s1">'junk.zip'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'data/xarray/daymet_prcp_rainier_1980-2018.nc'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="now-extract-it">
+<h3>now extract it<a class="headerlink" href="#now-extract-it" title="Link to this heading"></a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[64]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="s1">'junk.zip'</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="n">src</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s1">'data/xarray/daymet_prcp_rainier_1980-2018.nc'</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">'extracted_data'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Testing-Your-Skills-with-a-truly-awful-example:">
+<h2>Testing Your Skills with a truly awful example:<a class="headerlink" href="#Testing-Your-Skills-with-a-truly-awful-example:" title="Link to this heading"></a></h2>
+<section id="the-problem:">
+<h3>the problem:<a class="headerlink" href="#the-problem:" title="Link to this heading"></a></h3>
+<p>Pretend that the file <code class="docutils literal notranslate"><span class="pre">data/fileio/netcdf_data.zip</span></code> contains some climate data (in the NetCDF format with the <code class="docutils literal notranslate"><span class="pre">*.nc</span></code> extension) that we downloaded. If you open <code class="docutils literal notranslate"><span class="pre">data/fileio/netcdf_data.zip</span></code>, you’ll see that within a subfolder <code class="docutils literal notranslate"><span class="pre">zipped</span></code> are a bunch of additional subfolders, each for a different year. Within each subfolder is another zipfile. Within each of these zipfiles is yet another subfolder, inside of which is the actual data file we want (<code class="docutils literal notranslate"><span class="pre">prcp.nc</span></code>).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[65]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="s1">'data/netcdf_data.zip'</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">src</span><span class="o">.</span><span class="n">namelist</span><span class="p">()[:</span><span class="mi">10</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+netcdf_data/
+netcdf_data/zipped/
+netcdf_data/zipped/zipped_1991/
+netcdf_data/zipped/zipped_1991/12270_1991.zip
+netcdf_data/zipped/zipped_1996/
+netcdf_data/zipped/zipped_1996/12270_1996.zip
+netcdf_data/zipped/zipped_1998/
+netcdf_data/zipped/zipped_1998/12270_1998.zip
+netcdf_data/zipped/zipped_1999/
+netcdf_data/zipped/zipped_1999/12270_1999.zip
+</pre></div></div>
+</div>
+</section>
+<section id="the-goal:">
+<h3>the goal:<a class="headerlink" href="#the-goal:" title="Link to this heading"></a></h3>
+<p>To extract all of these <code class="docutils literal notranslate"><span class="pre">prcp.nc</span></code> files into a single folder, after renaming them with their respective years (obtained from their enclosing folders or zip files). e.g.</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>prcp_1980.nc
+prcp_1981.nc
+...
+</pre></div>
+</div>
+<p>This will allow us to open them together as a dataset in <code class="docutils literal notranslate"><span class="pre">xarray</span></code> (more on that later). Does this sound awful? I’m not making this up. This is the kind of structure you get when downloading tiles of climate data with the <a class="reference external" href="https://daymet.ornl.gov/gridded/">Daymet Tile Selection Tool</a></p>
+</section>
+<section id="hint:">
+<h3>hint:<a class="headerlink" href="#hint:" title="Link to this heading"></a></h3>
+<p>you might find these functions helpful:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ZipFile.extractall
+ZipFile.extract
+Path.glob
+Path.mkdir
+Path.stem
+Path.parent
+Path.name
+shutil.move
+Path.rmdir()
+</pre></div>
+</div>
+</section>
+<section id="hint:-start-by-using-ZipFile.extractall()-to-extract-all-of-the-individual-zip-files-from-the-main-zip-archive">
+<h3>hint: start by using <code class="docutils literal notranslate"><span class="pre">ZipFile.extractall()</span></code> to extract all of the individual zip files from the main zip archive<a class="headerlink" href="#hint:-start-by-using-ZipFile.extractall()-to-extract-all-of-the-individual-zip-files-from-the-main-zip-archive" title="Link to this heading"></a></h3>
+<p>This extracts the entire contents of the zip file to a designated folder</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[66]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">output_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'03-output'</span><span class="p">)</span>
+<span class="n">output_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="s1">'data/netcdf_data.zip'</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="n">src</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">output_folder</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Make a list of the zipfiles</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[67]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zipfiles</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">output_folder</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s1">'netcdf_data/zipped/*/*.zip'</span><span class="p">))</span>
+<span class="n">zipfiles</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[67]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1980/12270_1980.zip&#39;),
+ WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1981/12270_1981.zip&#39;),
+ WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1982/12270_1982.zip&#39;),
+ WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1983/12270_1983.zip&#39;),
+ WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1984/12270_1984.zip&#39;)]
+</pre></div></div>
+</div>
+</section>
+<section id="Part-1:-extract-with-a-single-file">
+<h3>Part 1: extract with a single file<a class="headerlink" href="#Part-1:-extract-with-a-single-file" title="Link to this heading"></a></h3>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[68]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="n">zipfiles</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">f</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[68]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+WindowsPath(&#39;03-output/netcdf_data/zipped/zipped_1980/12270_1980.zip&#39;)
+</pre></div></div>
+</div>
+<section id="1a)-Use-ZipFile.namelist()-(as-above)-list-the-contents">
+<h4>1a) Use <code class="docutils literal notranslate"><span class="pre">ZipFile.namelist()</span></code> (as above) list the contents<a class="headerlink" href="#1a)-Use-ZipFile.namelist()-(as-above)-list-the-contents" title="Link to this heading"></a></h4>
+<p>This will yield the name of the <code class="docutils literal notranslate"><span class="pre">*.nc</span></code> file that we need to extract</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1b)-Use-ZipFile.extract()-to-extract-the-*.nc-file-to-the-destination-folder">
+<h4>1b) Use <code class="docutils literal notranslate"><span class="pre">ZipFile.extract()</span></code> to extract the <code class="docutils literal notranslate"><span class="pre">*.nc</span></code> file to the destination folder<a class="headerlink" href="#1b)-Use-ZipFile.extract()-to-extract-the-*.nc-file-to-the-destination-folder" title="Link to this heading"></a></h4>
+<p>(you may need to create the destination folder first)</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1c)-Move-the-extracted-file-out-of-any-enclosing-subfolders,-and-rename-to-prcp_&lt;year&gt;.nc">
+<h4>1c) Move the extracted file out of any enclosing subfolders, and rename to <code class="docutils literal notranslate"><span class="pre">prcp_&lt;year&gt;.nc</span></code><a class="headerlink" href="#1c)-Move-the-extracted-file-out-of-any-enclosing-subfolders,-and-rename-to-prcp_<year>.nc" title="Link to this heading"></a></h4>
+<p>(so that if we repeat this for subsequent files, the extracted <code class="docutils literal notranslate"><span class="pre">*.nc</span></code> files will end up in the same place)</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="1d)-Remove-the-extra-subfolders-that-were-extracted">
+<h4>1d) Remove the extra subfolders that were extracted<a class="headerlink" href="#1d)-Remove-the-extra-subfolders-that-were-extracted" title="Link to this heading"></a></h4>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Part-2:-put-the-above-steps-together-into-a-loop-to-repeat-the-workflow-for-all-of-the-NetCDF-files">
+<h3>Part 2: put the above steps together into a loop to repeat the workflow for all of the NetCDF files<a class="headerlink" href="#Part-2:-put-the-above-steps-together-into-a-loop-to-repeat-the-workflow-for-all-of-the-NetCDF-files" title="Link to this heading"></a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Bonus-Application----Using-os-to-find-the-location-of-an-executable">
+<h2>Bonus Application – Using <code class="docutils literal notranslate"><span class="pre">os</span></code> to find the location of an executable<a class="headerlink" href="#Bonus-Application----Using-os-to-find-the-location-of-an-executable" title="Link to this heading"></a></h2>
+<p>There are often times that you run an executable that is nested somewhere deep within your system path. It can often be a good idea to know exactly where that executable is located. This might help you one day from accidentally using an older version of an executable, such as MODFLOW.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[69]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define two functions to help determine 'which' program you are using</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_exe</span><span class="p">(</span><span class="n">fpath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return True if fpath is an executable, otherwise return False</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">fpath</span><span class="p">)</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">fpath</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">which</span><span class="p">(</span><span class="n">program</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Locate the program and return its full path.  Return</span>
+<span class="sd">    None if the program cannot be located.</span>
+<span class="sd">    """</span>
+    <span class="n">fpath</span><span class="p">,</span> <span class="n">fname</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">program</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fpath</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">is_exe</span><span class="p">(</span><span class="n">program</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">program</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># test for exe in current working directory</span>
+        <span class="k">if</span> <span class="n">is_exe</span><span class="p">(</span><span class="n">program</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">program</span>
+        <span class="c1"># test for exe in path statement</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PATH"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="p">):</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span>
+            <span class="n">exe_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">program</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">is_exe</span><span class="p">(</span><span class="n">exe_file</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">exe_file</span>
+    <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[70]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">which</span><span class="p">(</span><span class="s1">'mf6'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="solutions/02_Namespace_objects_modules_packages__solution.html" class="btn btn-neutral float-left" title="02: Namespace, modules, packages, and objects" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="solutions/03_useful-std-library-modules-solutions.html" class="btn btn-neutral float-right" title="03: Solutions to Useful standard library modules exercises" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022-2026, USGS Python for Hydrology instructors.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

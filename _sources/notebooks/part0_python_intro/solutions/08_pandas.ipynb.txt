@@ -1,0 +1,1746 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "68c0d258-3054-4b82-837b-005d22bd79e9",
+   "metadata": {},
+   "source": [
+    "# 08: Introduction to python for hydrologists &mdash; pandas\n",
+    "\n",
+    "<img src = \"../data/pandas/panda.jpg\">"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7d86aade-8ae0-446f-995b-260f8c38ea21",
+   "metadata": {},
+   "source": [
+    "## Not that type of Panda -- Python's Pandas package\n",
+    "\n",
+    "Pandas is a powerful, flexible and easy to use open source data analysis and manipulation tool. Pandas is commonly used for operations that would normally be done in a spreadsheet environment and includes powerful data analysis and manipulation tools.\n",
+    "\n",
+    "Let's begin by importing the libraries and setting our data path "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e010c95e-d01a-46e5-b417-48219e1b946a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from pathlib import Path\n",
+    "import numpy as np\n",
+    "import matplotlib as mpl\n",
+    "import matplotlib.pyplot as plt\n",
+    "import pandas as pd\n",
+    "import datetime\n",
+    "from dataretrieval import waterdata\n",
+    "\n",
+    "import statsmodels.api as sm\n",
+    "from matplotlib.backends.backend_pdf import PdfPages\n",
+    "from scipy.signal import detrend\n",
+    "\n",
+    "data_path = Path(\"../data/pandas\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d072aa87-3dbb-4d5e-9426-fd7a511bd365",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "bbox = [-123.10, 38.45, -122.90, 38.55]"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0515285e-28b3-479c-9f54-bd6dafeddf20",
+   "metadata": {},
+   "source": [
+    "There are a lot of sites in this location, let's use the NWIS data retrevial tool to get info on all of them and then use this data to learn about pandas"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "27ca8b0f-1157-4809-9b7c-02041166af71",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info, metadata = waterdata.get_monitoring_locations(bbox=[str(i) for i in bbox], skip_geometry=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "653c7a21-b96f-4c1e-8240-897dff6b645a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.to_csv(data_path / \"waterdata_site_info.csv\", index=False)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "da89984a-3e49-494d-a89e-3077bccaac0e",
+   "metadata": {},
+   "source": [
+    "The data returned to us from our WDFN query `info` was returned to us as pandas `DataFrame`. We'll be working with this to start learning about the basics of pandas."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "efc98e9f-dbaa-4888-a8a0-80125e767f96",
+   "metadata": {},
+   "source": [
+    "## Viewing data in pandas\n",
+    "\n",
+    "Pandas has built in methods to inspect `DataFrame` objects. We'll look at a few handy methods:\n",
+    "\n",
+    "   - `.head()`: inspect the first few rows of data\n",
+    "   - `.tail()`: inspect the last few rows of data\n",
+    "   - `.index()`: show the row indexes\n",
+    "   - `.columns()`: show the column names\n",
+    "   - `.describe()`: statistically describe the data"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "09d43bdf-0538-48c7-939f-57bf9c3196a9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# look at the head()\n",
+    "info.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7b033ee6-a201-42c6-a26c-9f2ea5a86a31",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# look at the tail()\n",
+    "info.tail()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "856697d8-9957-4fd9-a427-fd99fd0fcd91",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# print the index names\n",
+    "print(info.index.values)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b22203f0-4585-4441-a894-780b9dbb9582",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# print column names\n",
+    "print(list(info))\n",
+    "# or\n",
+    "print(info.columns.values)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "26eb80e6-9e7d-4002-955f-192cd1a36b0b",
+   "metadata": {},
+   "source": [
+    "The `describe()` method is only useful for numerical data. This dataframe doesn't fit the bill, so we'll come back to this later."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "501af1d9-52b5-43a6-b116-ffc63dd9dbef",
+   "metadata": {},
+   "source": [
+    "## Getting data from a pandas dataframe\n",
+    "\n",
+    "There are multiple methods to get data out of a pandas dataframe as either a \"series\", numpy array, or a list\n",
+    "\n",
+    "Let's start by getting data as a series using a few methods"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f18d6e46-aac6-44e1-a35b-2a7b7084eadf",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# get a series of site numbers by key\n",
+    "info[\"monitoring_location_number\"]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c801e3cd-dd5b-43dc-9426-3ce40cad520b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# get statation names by attribute\n",
+    "info.monitoring_location_name"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "6170d5a1-abab-47e6-8af8-706be44428be",
+   "metadata": {},
+   "source": [
+    "getting data from a dataframe as an array can be accomplished by using `.values`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8b75a1da-f57f-4761-8515-208bcae939dd",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.monitoring_location_name.values"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "66b9241d168b46ce",
+   "metadata": {},
+   "source": [
+    "### Renaming columns\n",
+    "\n",
+    "Pandas allows the user to rename columns using the `.rename()` method"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f08c8a5b-0e10-4e1a-bbad-3ac86452906d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info = info.rename(\n",
+    "    columns={\n",
+    "        \"monitoring_location_number\": \"site_number\",\n",
+    "        \"monitoring_location_name\": \"site_name\",\n",
+    "    }\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "72dac6eb47ac78c5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b18bfe1537b2399d",
+   "metadata": {},
+   "source": [
+    "### Selection by position\n",
+    "\n",
+    "We can get data by position in the dataframe using the `.iloc` attribute"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2fd421cde98b0470",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.iloc[0:2, 1:6]"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9dbdb400b71ccfed",
+   "metadata": {
+    "ExecuteTime": {
+     "end_time": "2026-08-03T21:04:13.083179500Z",
+     "start_time": "2026-08-03T21:04:13.062635200Z"
+    }
+   },
+   "source": [
+    "### Selection by label\n",
+    "\n",
+    "Pandas allows the user to get data from the dataframe by index and column labels"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f7e23a3df432ca27",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.loc[1, [\"site_number\", \"site_name\", \"site_type_code\"]]"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "16f241a274c5d8cc",
+   "metadata": {},
+   "source": [
+    "### Boolean indexing\n",
+    "\n",
+    "pandas dataframes supports boolean indexing that allows a user to create a new dataframe with only the data that meets a boolean condition defined by the user.\n",
+    "\n",
+    "Let's get a dataframe of only groundwater sites from the `info` dataframe"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d8983e97c0d9e00d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfgw = info[info[\"site_type_code\"] == \"GW\"]\n",
+    "dfgw"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4c50953824ef683b",
+   "metadata": {},
+   "source": [
+    "We can also reset the column indexing using `set_index()`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7d9173954c8c64e2",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfsite = dfgw.set_index(\"site_number\")\n",
+    "dfsite.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "59206a25c40bd32f",
+   "metadata": {},
+   "source": [
+    "And create a pivot table using the `.pivot()` method. For this example we'll pivot the `info` dataframe using the site type code as an index, site number as columns, and query the Hydrologic unit code associated with it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fb970b0ecf30f055",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfsite = info.pivot(index=\"site_type_code\", columns=[\"site_number\"], values=\"hydrologic_unit_code\")\n",
+    "dfsite.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "353e316f03b6b17",
+   "metadata": {},
+   "source": [
+    "### Reading and writing data to `.csv` files\n",
+    "\n",
+    "Pandas has support to both read and write many types of files. For this example we are focusing on `.csv` files. For information on other file types that are supported see the [ten minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html#importing-and-exporting-data) tutorial documentation"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "78019233e56c694c",
+   "metadata": {
+    "SqlCellData": {
+     "variableName$1": "df_sql1"
+    }
+   },
+   "source": [
+    "For this part we'll write a new `.csv` file of the groundwater sites that we found in NWIS using `to_csv()`.\n",
+    "\n",
+    "`to_csv()` has a bunch of handy options for writing to file. For this example, I'm going to drop the index column while writing by passing `index=False`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e3112b64898aacd0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "csv_file = data_path / \"RussianRiverGWsites.csv\"\n",
+    "dfgw.to_csv(csv_file, index=False)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "253c413b0a764ea7",
+   "metadata": {},
+   "source": [
+    "Now we can load the csv file back into a pandas dataframe with the `read_csv()` method."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "79c9fac528ed12c7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfgw2 = pd.read_csv(csv_file)\n",
+    "dfgw2"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a3cbc3f273286007",
+   "metadata": {},
+   "source": [
+    "## Class exercise 1\n",
+    "\n",
+    "Using the methods presented in this notebook create a `DataFrame` of surface water sites from the `info` dataframe, write it to a csv file named `\"RussianRiverSWsites.csv\"`, and read it back in as a new `DataFrame`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b6c00a8721fd88bf",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfsw = info[info[\"site_type_code\"] == \"ST\"]\n",
+    "csv_file = data_path / \"RussianRiverSWsites.csv\"\n",
+    "dfsw.to_csv(csv_file, index=False)\n",
+    "\n",
+    "dfsw2 = pd.read_csv(csv_file)\n",
+    "dfsw2.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "660bb7f870c1cdf9",
+   "metadata": {},
+   "source": [
+    "## Get timeseries data from NWIS for surface water sites\n",
+    "\n",
+    "Now to start working with stream gage data from NWIS. We're going to send all surface water sites to NWIS and get only sites with daily discharge measurements.\n",
+    "\n",
+    "([11467000](https://waterdata.usgs.gov/nwis/inventory?agency_code=USGS&site_no=11467000))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7292fd141637569a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# filter for only SW sites\n",
+    "dfsw = info[info.site_type_code == \"ST\"]\n",
+    "\n",
+    "sites = dfsw.monitoring_location_id.to_list()\n",
+    "pcode = \"00060\"\n",
+    "start_date = \"1939-09-22\"\n",
+    "end_date = \"2026-07-31\"\n",
+    "df, metadata = waterdata.get_daily(\n",
+    "    monitoring_location_id=sites,\n",
+    "    parameter_code=pcode,\n",
+    "    time=f\"{start_date}/{end_date}\"\n",
+    ")\n",
+    "df.to_csv(data_path / \"RR_gage_data.csv\", index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8362d143bc7e61e6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df = pd.read_csv(data_path / \"RR_gage_data.csv\") # , dtype={'site_no': object})\n",
+    "df[\"datetime\"] = df[\"time\"].apply(lambda x: datetime.datetime.strptime(x, \"%Y-%m-%d\"))\n",
+    "df[\"datetime\"] = pd.to_datetime(df[\"datetime\"])\n",
+    "df = df.set_index(\"datetime\")\n",
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "52ebbc2c95f7bfef",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "unique_sites = df.monitoring_location_id.unique()\n",
+    "unique_sites"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ad7212fcb43e2640",
+   "metadata": {},
+   "source": [
+    "Awesome! There are two gages in this study area that have daily discharge data!\n",
+    "\n",
+    "We'll do some manipulation to the dataframe soon, but first let's learn a few more things about dataframes."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "30fedcbb-ae80-41c8-b5d1-5b8212dedc23",
+   "metadata": {},
+   "source": [
+    "### Adjusting a whole column of data values\n",
+    "\n",
+    "Because pandas series objects (columns) are built off of numpy, we can perform mathematical operations in place on a whole column similarly to numpy arrays"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f80a8d0b-9dfd-44bd-8b21-145b965b0fe5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# create a copy of the dataframe\n",
+    "dfadj = df.copy()\n",
+    "dfadj = dfadj[[\"monitoring_location_id\", \"value\"]]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3fc856f2-9a57-46a6-8221-5ed3225f75d3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Adding values\n",
+    "dfadj[\"value\"] += 10000\n",
+    "\n",
+    "# Subtracting values\n",
+    "dfadj[\"value\"] -= 5000\n",
+    "\n",
+    "# multiplication\n",
+    "dfadj[\"value\"] *= 5\n",
+    "\n",
+    "# division\n",
+    "dfadj[\"value\"] /= 3\n",
+    "\n",
+    "# more complex operations\n",
+    "dfadj[\"value_log\"] = np.log10(dfadj[\"value\"].values)\n",
+    "dfadj.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "27218c7c-7ef3-4ea5-af30-fd0a459a2b14",
+   "metadata": {},
+   "source": [
+    "### updating values by position\n",
+    "\n",
+    "We can update single or multiple values by their position in the dataframe using `.iloc`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "5d931e8d-d918-4186-a7c3-0e178dcde23f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfadj.iloc[0, 1] = 999\n",
+    "dfadj.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d83b84a8-ecb0-4f68-b447-acef5d2ed901",
+   "metadata": {},
+   "source": [
+    "### updating values based on location\n",
+    "\n",
+    "We can update values in the dataframe based on their index and column headers too using `.loc`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ae24cb78-ed92-49c0-96b5-912da97cafde",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfadj.loc[dfadj.index[0], 'value_log'] *= 100\n",
+    "dfadj.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "35bb1255069ccacd",
+   "metadata": {},
+   "source": [
+    "## A few minutes to explore `merge` and `concat`\n",
+    "\n",
+    "Merge and concat are very powerful and important methods for combining pandas DataFrames (and later geopandas GeoDataFrames). This section takes a moment, as an aside to explore some of the common funtions and options for performing merges and concatenation."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "bf4f3d6e64020c42",
+   "metadata": {},
+   "source": [
+    "### The `merge` method\n",
+    "\n",
+    "Pandas `merge` method allows the user to join two dataframes based on column values. There are a few methods that can be used to control the type of merge and the result.\n",
+    "\n",
+    "   - `inner`: operates as a intersection of the data and keeps rows from both dataframes if the row has a matching key in both dataframes.\n",
+    "   - `outer`: operates as a union and joins all rows from both dataframes, fills columns with nan where data is not available for a row.\n",
+    "   - `left`: keeps all rows from the 'left' dataframe and joins columns from the right\n",
+    "   - `right`: keeps all rows from the 'right' dataframe and joins columns from the left"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "368cd3a4d5dfaac7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ex0 = {\n",
+    "    \"name\": [\"josh\", \"sarah\", \"phil\"],\n",
+    "    \"childhood_dream_job\": [\"bachelor\", \"fire truck\", \"architect\"]\n",
+    "}\n",
+    "ex1 = {\n",
+    "    \"name\": [\"josh\", \"sarah\"],\n",
+    "    \"age\": [41, 36]\n",
+    "}\n",
+    "df0 = pd.DataFrame(ex0)\n",
+    "df1 = pd.DataFrame(ex1)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3fa0543bcac78762",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfinner = pd.merge(df0, df1, on=\"name\", how=\"inner\")\n",
+    "dfinner"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "563ed89e2444582d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfout = pd.merge(df0, df1, on=\"name\", how=\"outer\")\n",
+    "dfout"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f16e9a5c06dc44d9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfleft = pd.merge(df0, df1, on=\"name\", how=\"left\")\n",
+    "dfleft"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d2845a95a428c33f",
+   "metadata": {},
+   "source": [
+    "### The `concat` method\n",
+    "\n",
+    "Pandas `concat` method allows the user to concatenate dataframes together"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "53cffdbb2c7fdd09",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "gw = info[info.site_type_code == \"GW\"]\n",
+    "sw = info[info.site_type_code == \"ST\"]\n",
+    "sw = sw[list(sw)[0:8]]\n",
+    "sw.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2534f476f07963da",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfcon = pd.concat((gw, sw), ignore_index=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3d011272fa2f963a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfcon"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f5b284a47fc21fcb",
+   "metadata": {},
+   "source": [
+    "## Back to working with our daily stream gage data\n",
+    "\n",
+    "Let's do some manipulation to the dataframe so we can easily plot both of the gages"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "58cca5c188963d29",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "tdf = df[df.monitoring_location_id == unique_sites[-1]]\n",
+    "dfx = df[df.monitoring_location_id == unique_sites[0]]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4675b22ef0a9ba1f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# merge these together on the time index\n",
+    "dfm = pd.merge(dfx, tdf, how=\"outer\", left_index=True, right_index=True)\n",
+    "dfm.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "312ae1c493a61102",
+   "metadata": {},
+   "source": [
+    "### Inspect the data using `.plot()`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "15fc1aba71ddc239",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ax = dfm[[\"value_x\", \"value_y\"]].plot()\n",
+    "ax.set_ylabel(r\"cubic feet per second\")\n",
+    "ax.set_yscale(\"log\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "76e42c6406c2b177",
+   "metadata": {},
+   "source": [
+    "### Dropping columns\n",
+    "\n",
+    "We can remove columns of data from the dataframe using pandas built in `drop()` method"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2a5d5cfe-9d4a-4ea3-aa99-2116e4acace7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfm = dfm.drop(columns=[i for i in list(dfm) if not i.startswith(\"value\")])\n",
+    "dfm.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a4fc9867-1fd3-4677-ba91-ec363e71c760",
+   "metadata": {},
+   "source": [
+    "### Updating column names\n",
+    "\n",
+    "Let's update column names for these gages based on their locations instead of their USGS gage id. First we'll get name information from the `info` class and then we'll use the station name information to remap the column names.\n",
+    "\n",
+    "the `rename()` method accepts a dictionary that is formatted `{current_col_name: new_col_name}`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0e57e5f6-4473-49be-bbc0-8466c287249d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "info.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ceeb8742-f540-4999-8ea2-bb3de6325fbe",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "remap = {}\n",
+    "for ix, i in enumerate(list(dfm)):\n",
+    "    site_no = unique_sites[ix]\n",
+    "    desc = info[info.monitoring_location_id == site_no][\"site_name\"].values[0]\n",
+    "    colname = \"_\".join(desc.lower().split()[:2])\n",
+    "    remap[i] = colname\n",
+    "\n",
+    "df2 = dfm.rename(columns=remap)\n",
+    "ax = df2.plot()\n",
+    "ax.set_yscale(\"log\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b778e7a7-1c27-4995-9a67-1e16a5c616c3",
+   "metadata": {},
+   "source": [
+    "### Adding a new column of data to the dataframe\n",
+    "\n",
+    "Adding new columns of data is relatively simple in pandas. The call signature is similar to a dictionary where df[\"key\"] = \"some_array_of_values\"\n",
+    "\n",
+    "Let's add a year column (water year) to the dataframe by getting the year from the index and adjusting it using `np.where()`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "68e840a1-cff6-462a-90df-0c9909b986cf",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2['wyear'] = np.where(df2.index.month >=10, df2.index.year + 1, df2.index.year)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "97a6c749-0568-4314-96b5-c5f3dbbc1462",
+   "metadata": {},
+   "source": [
+    "### Manipulating data\n",
+    "\n",
+    "Columns in a pandas dataframe can be manipulated similarly to working with a dictionary of numpy arrays. The discharge data units are $\\frac{ft^3}{s}$, let's accumulate this to daily discharge in $\\frac {ft^3}{d}$.\n",
+    "\n",
+    "The conversion for this is:\n",
+    "\n",
+    "## $ \\frac{1 ft^3}{s} \\times \\frac{60s}{min} \\times \\frac{60min}{hour} \\times \\frac{24hours}{day} \\rightarrow \\frac{ft^3}{day} $\n",
+    "\n",
+    "and then convert that to acre-feet (1 acre-ft = 43559.9)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4ad4d736-cb49-4bbe-a1a5-540b97b1f029",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "conv = 60 * 60 * 24\n",
+    "df2[\"russian_r_cfd\"] = df2.russian_r * conv\n",
+    "df2[\"russian_r_af\"] = df2.russian_r_cfd / 43559.9\n",
+    "df2\n",
+    "\n",
+    "# now let's plot up discharge from 2018 - 2026\n",
+    "dfplt = df2[(df2[\"wyear\"] >= 2018) & (df2[\"wyear\"] <= 2026)]\n",
+    "ax = dfplt[\"russian_r_af\"].plot()\n",
+    "ax.set_yscale(\"log\")\n",
+    "ax.set_ylabel(\"Q, in acre-ft per day\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cb46c235-5dc0-4d3d-a05b-89c5ae9dd222",
+   "metadata": {},
+   "source": [
+    "## Class exercise 2:\n",
+    "\n",
+    "Using the methods described in the notebook. Convert the discharge for `\"austin_c\"` from $\\frac{ft^3}{s}$ acre-ft by adding two additional fields to `df2` named `\"austin_c_cfd\"` and `\"austin_c_af\"`. \n",
+    "\n",
+    "After these two fields have been added to df2 use boolean indexing to create a new dataframe from 2015 through 2020. Finally plot the discharge data (in acre-ft) for \"austin_cr\".\n",
+    "\n",
+    "**bonus exercise** try to plot both `\"russian_r_af\"` and `\"austin_c_af\"` on the same plot"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "72071bd5-ba03-4524-b5cb-f7e54f4e306c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2[\"austin_c_cfd\"] = df2.austin_c * conv\n",
+    "df2[\"austin_c_af\"] = df2.austin_c_cfd / 43559.9"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "425345ca-a954-4556-a0d7-0e16aff14dbd",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dftmp = df2[(df2.wyear >= 2015) & (df2.wyear <= 2020)]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0cc4cdaa-7af4-4a2a-9681-c55aa094d147",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ax = dftmp[[\"russian_r_af\", \"austin_c_af\"]].plot()\n",
+    "plt.legend(loc=0)\n",
+    "plt.yscale(\"log\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "569507cd-8fd3-4e1a-805a-84ab0149db7e",
+   "metadata": {},
+   "source": [
+    "### groupby: grouping data and performing mathematical operations on it\n",
+    "\n",
+    "`groupby()` is a powerful method that allows for performing statistical operations over a groups of \"common\" data within a dataframe. \n",
+    "\n",
+    "For this example we'll use it to get mean daily flows for the watershed. Pandas will group all common days of the year with each other and then calculate the mean value of these via the function `.mean()`. `groupby()` also supports other operations such as `.median()`, `.sum()`, `max()`, `min()`, `std()`, and other functions. "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fa91bbe0-8014-446b-9327-68b719657368",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2[\"day_of_year\"] = df2.index.day_of_year\n",
+    "df2[\"austin_c_cfd\"] = df2.austin_c * conv\n",
+    "df2[\"austin_c_af\"] = df2.austin_c_cfd / 43559.9\n",
+    "df_mean_day = df2.groupby(by=[\"day_of_year\"], as_index=False)[[\"russian_r_af\", \"austin_c_af\"]].mean()\n",
+    "ax = df_mean_day[[\"russian_r_af\", \"austin_c_af\"]].plot()\n",
+    "ax.set_yscale(\"log\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "09cca125-714c-434c-96c3-19dc7a03aeea",
+   "metadata": {},
+   "source": [
+    "We can see that around March flow starts decreasing heavily and doesn't recover until sometime in october. What's going on here? Let's load some climate data and see what's happening."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "be3b5e76-c8e8-4906-8b89-58371d65df9e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cimis_file = data_path / \"santa_rosa_CIMIS_83.csv\"\n",
+    "df_cimis = pd.read_csv(cimis_file)\n",
+    "drop_list = [i for i in list(df_cimis) if i.startswith(\"qc\")]\n",
+    "df_cimis.drop(columns=drop_list, inplace=True)\n",
+    "df_cimis.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3eaec932-6504-4f6e-a259-6470fbe6a144",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_mean_clim = df_cimis.groupby(by=[\"Jul\"], as_index=False)[[\"ETo (in)\", \"Precip (in)\"]].mean()\n",
+    "df_mean_clim = df_mean_clim.rename(columns={\"Jul\": \"day_of_year\"})\n",
+    "df_mean_clim.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9d3c262a-c4ef-4098-a641-e5ca5f64114e",
+   "metadata": {},
+   "source": [
+    "### Merging two `DataFrames` with an inner join\n",
+    "\n",
+    "Inner joins can be made in pandas with the `merge()` method. An \"inner join\" joins two dataframes on a common key or values; when a key or value exists in one dataframe, but not the other, that row of data will be excluded from the joined dataframe. \n",
+    "\n",
+    "There are a number of other ways to join dataframes in pandas. Detailed examples and discussion of the different merging methods can be found [here](https://realpython.com/pandas-merge-join-and-concat/)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1eb71e5f-03fd-444d-9cab-74fc64559feb",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_merged = pd.merge(df_mean_day, df_mean_clim, how=\"inner\", on=[\"day_of_year\",])\n",
+    "df_merged.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "22a7435c-80f8-40bd-86ad-adbc9f7eee2b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cols = [i for i in list(df_merged) if i != \"day_of_year\"]\n",
+    "ax = df_merged[cols].plot()\n",
+    "ax.set_yscale(\"log\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2d33cf3c-f31e-49ed-9810-0e1bb7a49b48",
+   "metadata": {},
+   "source": [
+    "This starts to make a little more sense! We can see that this area gets most of it's precipitation in the winter and early spring. The evapotranspiration curve shows what we'd expect: that there is more evapotranspiration in the summer than the winter. "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d0059a42-df70-46d8-becf-1c41c8db7370",
+   "metadata": {},
+   "source": [
+    "Is there anything else we can look at that might give us more insights into this basin? \n",
+    "\n",
+    "Let's try looking at long term, yearly trends to see what's there."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "26b9e925-5e6f-446a-8b2b-6c69322f2f84",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "wyear = []\n",
+    "for dstr in df_cimis.Date.values:\n",
+    "    mo, d, yr = [int(i) for i in dstr.split(\"/\")]\n",
+    "    if mo < 10:\n",
+    "        wyear.append(yr)\n",
+    "    else:\n",
+    "        wyear.append(yr + 1)\n",
+    "df_cimis[\"wyear\"] = wyear\n",
+    "df_cimis.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c1cd6b17-e8b7-4772-a357-32c432d25967",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2.head()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4a5f1f93-f494-42a2-8f48-c892cfdaa041",
+   "metadata": {},
+   "source": [
+    "### `.aggregate()`\n",
+    "\n",
+    "The pandas `.aggregate()` can be used with `.groupy()` to perform multiple statistical operations.\n",
+    "\n",
+    "Example usage could be:\n",
+    "\n",
+    "```python\n",
+    "    \n",
+    "    agdf = df2.groupby(by=[\"day_of_year\"], as_index=False)[\"austin_c_af\"].aggregate([\"min\", \"max\", \"mean\", \"std\"])\n",
+    "```\n",
+    "\n",
+    "And would return a dataframe grouped by the day of year and take the min, max, mean, and standard deviation of these data."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b4c353fe-67b4-41d0-99c3-70daab4f6177",
+   "metadata": {},
+   "source": [
+    "## Class exercise 3: groupy, aggregate, and merge\n",
+    "\n",
+    "For this exercise we need to produce yearly mean and standard deviation flows for the `russian_r_af` variable and merge the data with yearly mean precipitation and evapotranspiration  \n",
+    "\n",
+    "**Hints:**  \n",
+    "   - `df2` and `df_cimis` are the dataframes these operations should be performed on  \n",
+    "   - use `.groupby()` to group by the year and do `precip` and `ETo` in separate groupby routines\n",
+    "   - rename the columns in the ETo aggregated dataframe and the Precip dataframe to `mean_et`, `std_et`, `mean_precip`, `std_precip`\n",
+    "   - `mean` and `std` can be used to calculate mean and std flows  \n",
+    "   \n",
+    "Name your final joined dataframe `df_yearly`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6e8a6953-9954-468e-b51c-6dc69bbd47f7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfg0 = df2.groupby(by=[\"wyear\"], as_index=False)[\"russian_r_af\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfg1 = df_cimis.groupby(by=[\"wyear\"], as_index=False)[\"ETo (in)\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfg2 = df_cimis.groupby(by=[\"wyear\"], as_index=False)[\"Precip (in)\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfm1 = pd.merge(dfg0, dfg1, on=[\"wyear\"], suffixes=(None, \"_et\"))\n",
+    "df_yearly = pd.merge(dfm1, dfg2, on=[\"wyear\"], suffixes=(None, \"_precip\"))\n",
+    "df_yearly.set_index(\"wyear\", inplace=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6b00fc5b-1016-47ff-aabe-60e2552f11d4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_yearly.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f798090c-d8d5-4ab6-8f7d-ae63beecaba9",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "fa94a016-978c-4630-a391-6e3420fe30f8",
+   "metadata": {},
+   "source": [
+    "Lets examine the long term flow record for the Russian River"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "f798da64-2b6c-495d-8f99-03196721cea4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_y_flow = df2.groupby(by=[\"wyear\"], as_index=False)[\"russian_r_af\"].aggregate([\"mean\", \"std\"])\n",
+    "\n",
+    "fig = plt.figure(figsize=(12,4))\n",
+    "\n",
+    "lower_ci = df_y_flow[\"mean\"] - 2 * df_y_flow['std']\n",
+    "lower_ci = np.where(lower_ci < 0, 0, lower_ci)\n",
+    "upper_ci = df_y_flow[\"mean\"] + 2 * df_y_flow['std']\n",
+    "ax = df_y_flow[\"mean\"].plot(style=\"b.-\")\n",
+    "ax.fill_between(df_y_flow.index, lower_ci, upper_ci, color=\"b\", alpha=0.5)\n",
+    "ax.set_yscale(\"log\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "455a6105-6b05-4102-910b-5981fdfa3320",
+   "metadata": {},
+   "source": [
+    "From this plot it looks like the long term trend in yearly discharge in the Russian River has been decreasing. We will revisit and test this later. \n",
+    "\n",
+    "First let's see if there are any relationships between yearly discharge and climate"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "da466b7d-83c4-4e0a-aa54-18278fe0b46a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "dfg0 = df2.groupby(by=[\"wyear\"], as_index=False)[\"russian_r_af\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfg1 = df_cimis.groupby(by=[\"wyear\"], as_index=False)[\"ETo (in)\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfg2 = df_cimis.groupby(by=[\"wyear\"], as_index=False)[\"Precip (in)\"].aggregate([\"mean\", \"std\", \"sum\"])\n",
+    "dfm1 = pd.merge(dfg0, dfg1, on=[\"wyear\"], suffixes=(None, \"_et\"))\n",
+    "df_yearly = pd.merge(dfm1, dfg2, on=[\"wyear\"], suffixes=(None, \"_precip\"))\n",
+    "df_yearly.set_index(\"wyear\", inplace=True)\n",
+    "\n",
+    "fig = plt.figure(figsize=(12,4))\n",
+    "\n",
+    "lower_ci = df_yearly[\"mean\"] - 2 * df_yearly['std']\n",
+    "lower_ci = np.where(lower_ci < 0, 0, lower_ci)\n",
+    "upper_ci = df_yearly[\"mean\"] + 2 * df_yearly['std']\n",
+    "ax = df_yearly[\"mean\"].plot(style=\"b.-\", label=\"flow_af\")\n",
+    "ax.fill_between(df_yearly.index.values, lower_ci, upper_ci, color=\"b\", alpha=0.5)\n",
+    "ax.set_yscale(\"log\")\n",
+    "ax2 = ax.twinx()\n",
+    "ax2.plot(df_yearly.index.values, df_yearly.sum_precip.values, \"k--\", lw=1.5, label=\"Precip\")\n",
+    "ax2.plot(df_yearly.index.values, df_yearly.sum_et.values, \"r.--\", lw=1.5, label=\"ET\")\n",
+    "plt.legend()\n",
+    "plt.show();"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c64f86d5-2af1-4f36-9765-a0677b94e44d",
+   "metadata": {},
+   "source": [
+    "As expected, precipitation is the main driver of the yearly discharge regime here"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "38faf40f-0dea-482b-b48f-7c18c7ce869c",
+   "metadata": {},
+   "source": [
+    "### Baseflow separation\n",
+    "\n",
+    "Baseflow separation is a method to separate the quick response hydrograph (storm runoff) from the long term flow. We're going to go back to the complete daily dataset to perform this operation. The following cell contains a low pass filtration method that is used for digital baseflow separation. We'll use this method in our analysis"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "fec55f18-e3cb-4b4d-a176-114bf167ee6b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def _baseflow_low_pass_filter(arr, beta, enforce):\n",
+    "    \"\"\"\n",
+    "    Private method to apply digital baseflow separation filter\n",
+    "    (Lyne & Hollick, 1979; Nathan & Mcmahon, 1990;\n",
+    "    Boughton, 1993; Chapman & Maxwell, 1996).\n",
+    "\n",
+    "    This method should not be called by the user!\n",
+    "\n",
+    "    Method removes \"spikes\" which would be consistent with storm flow\n",
+    "    events from data.\n",
+    "\n",
+    "    Parameters\n",
+    "    ----------\n",
+    "    arr : np.array\n",
+    "        streamflow or municipal pumping time series\n",
+    "\n",
+    "    beta : float\n",
+    "        baseflow filtering parameter that ranges from 0 - 1\n",
+    "        values in 0.8 - 0.95 range used in literature for\n",
+    "        streamflow baseflow separation\n",
+    "\n",
+    "    enforce : bool\n",
+    "        enforce physical constraint of baseflow less than measured flow\n",
+    "\n",
+    "    Returns\n",
+    "    -------\n",
+    "        np.array of filtered data\n",
+    "    \"\"\"\n",
+    "    # prepend 10 records to data for initial spin up\n",
+    "    # these records will be dropped before returning data to user\n",
+    "    qt = np.zeros((arr.size + 10,), dtype=float)\n",
+    "    qt[0:10] = arr[0:10]\n",
+    "    qt[10:] = arr[:]\n",
+    "\n",
+    "    qdt = np.zeros((arr.size + 10,), dtype=float)\n",
+    "    qbf = np.zeros((arr.size + 10,), dtype=float)\n",
+    "\n",
+    "    y = (1. + beta) / 2.\n",
+    "\n",
+    "    for ix in range(qdt.size):\n",
+    "        if ix == 0:\n",
+    "            qbf[ix] = qt[ix]\n",
+    "            continue\n",
+    "\n",
+    "        x = beta * qdt[ix - 1]\n",
+    "        z = qt[ix] - qt[ix - 1]\n",
+    "        qdt[ix] = x + (y * z)\n",
+    "\n",
+    "        qb = qt[ix] - qdt[ix]\n",
+    "        if enforce:\n",
+    "            if qb > qt[ix]:\n",
+    "                qbf[ix] = qt[ix]\n",
+    "            else:\n",
+    "                qbf[ix] = qb\n",
+    "\n",
+    "        else:\n",
+    "            qbf[ix] = qb\n",
+    "\n",
+    "    return qbf[10:]\n",
+    "\n",
+    "\n",
+    "def baseflow_low_pass_filter(arr, beta=0.9, T=1, enforce=True):\n",
+    "    \"\"\"\n",
+    "    User method to apply digital baseflow separation filter\n",
+    "    (Lyne & Hollick, 1979; Nathan & Mcmahon, 1990;\n",
+    "    Boughton, 1993; Chapman & Maxwell, 1996).\n",
+    "\n",
+    "    Method removes \"spikes\" which would be consistent with storm flow\n",
+    "    events from data.\n",
+    "\n",
+    "    Parameters\n",
+    "    ----------\n",
+    "    arr : np.array\n",
+    "        streamflow or municipal pumping time series\n",
+    "\n",
+    "    beta : float\n",
+    "        baseflow filtering parameter that ranges from 0 - 1\n",
+    "        values in 0.8 - 0.95 range used in literature for\n",
+    "        streamflow baseflow separation\n",
+    "\n",
+    "    T : int\n",
+    "        number of filtering passes to apply to the data\n",
+    "\n",
+    "    enforce : bool\n",
+    "        enforce physical constraint of baseflow less than measured flow\n",
+    "\n",
+    "    Returns\n",
+    "    -------\n",
+    "        np.array of baseflow\n",
+    "    \"\"\"\n",
+    "    for _ in range(T):\n",
+    "        arr = _baseflow_low_pass_filter(arr, beta, enforce)\n",
+    "\n",
+    "    return arr\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "35f3dcef-e667-4997-8327-f1dd37978409",
+   "metadata": {},
+   "source": [
+    "## Class exercise 4: baseflow separation\n",
+    "\n",
+    "Using the full dataframe discharge dataframe, `df2`, get the baseflows for the Russian River (in acre-ft) and add these to the dataframe as a new column named `russian_bf_af`.\n",
+    "\n",
+    "The function `baseflow_low_pass_filter()` will be used to perform baseflow. This function takes a numpy array of stream discharge and runs a digital low pass filtration method to calculate baseflow. \n",
+    "\n",
+    "After performing baseflow separation plot both the baseflow and the total discharge for the years 2015 - 2017.\n",
+    "\n",
+    "**Hints:**\n",
+    "   - make sure to use the `.values` property when you get discharge data from the pandas dataframe\n",
+    "   - feel free to play with the input parameters `beta` and `T`. \n",
+    "      - `beta` is commonly between 0.8 - 0.95 for hydrologic problems.\n",
+    "      - `T` is the number of filter passes over the data, therefore increasing `T` will create a smoother profile. I recommend starting with a `T` value of around 5 and adjusting it to see how it changes the baseflow profile."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "aceee302-7302-42ca-9a3e-39d19c03a584",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2[\"russian_bf_af\"] = baseflow_low_pass_filter(df2[\"russian_r_af\"].values, beta=0.9, T=5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "29847ebf-4bec-4e9b-91ce-6e54c5108c92",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2[[\"russian_r_af\", \"russian_bf_af\"]].plot()\n",
+    "plt.legend(loc=0)\n",
+    "plt.yscale(\"log\");"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c0c881f2-3d71-4a8b-840f-2073485b8a22",
+   "metadata": {},
+   "source": [
+    "## Looking at trends and seasonal cycles in the data with `statsmodels`\n",
+    "\n",
+    "`statsmodels` is a Python module that provides classes and functions for the estimation of many different statistical models, as well as for conducting statistical tests, and statistical data exploration. For more information on `statsmodels` and it's many features visit [the getting started guide](https://www.statsmodels.org/dev/gettingstarted.html)\n",
+    "\n",
+    "For this example we'll be using time series analysis to perform a seasonal decomposition using moving averages. The `statsmodels` function `seasonal_decompose` will perform this analysis and return the data trend, seasonal fluctuations, and residuals."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e750aeb2-d57c-4b79-8baf-1b9a268cbc37",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df2[\"russian_bf_af\"] = baseflow_low_pass_filter(df2[\"russian_r_af\"].values, beta=0.9, T=5)\n",
+    "# drop nan values prior to running decomposition\n",
+    "dfsm = df2[df2['russian_bf_af'].notna()]\n",
+    "\n",
+    "dfsm.head()\n",
+    "# decompose\n",
+    "decomposition = sm.tsa.seasonal_decompose(dfsm[\"russian_bf_af\"], period=365, model=\"additive\")\n",
+    " \n",
+    "decomposition.plot()\n",
+    "mpl.rcParams['figure.figsize'] = [14, 14];"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d31e72d3-39c7-475d-ad95-dcb52afcefcb",
+   "metadata": {},
+   "source": [
+    "Now let's plot our baseflow trend against the baseflow we calculated "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "965f0903-db41-4c43-955c-d52ac16f75ab",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fig, ax = plt.subplots(figsize=(8, 8))\n",
+    "\n",
+    "ax = df2[\"russian_r_af\"].plot(ax=ax)\n",
+    "ax.plot(decomposition.trend.index.values, decomposition.trend.values, \"r-\", lw=1.5)\n",
+    "ax.set_yscale('log');"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "171c61cb-2b1b-427e-9c14-f5373c247200",
+   "metadata": {},
+   "source": [
+    "What's going on at the end of the 1970's? Why is the baseflow trend so low and peak flows are also low? \n",
+    "\n",
+    "From [\"California's Most Significant Droughts\"](https://cawaterlibrary.net/wp-content/uploads/2017/05/CalSignficantDroughts_v10_int.pdf), Chapter 3 \n",
+    "\n",
+    "The setting for the 1976-77 drought differed significantly from the dry times of the 1920s-30s. Although\n",
+    "only a two-year event, its hydrology was severe.\n",
+    "Based on 114 years of computed statewide runoff,\n",
+    "1977 occupies rank 114 (driest year) and 1976 is in\n",
+    "rank 104. The drought was notable for the impacts\n",
+    "experienced by water agencies that were unprepared\n",
+    "for such conditions.  One reason for the lack of\n",
+    "preparedness was the perception of relatively ample\n",
+    "water supplies in most areas of the state. "
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1dbddfd7-fc73-4308-867c-f8fd8bbe1ff4",
+   "metadata": {},
+   "source": [
+    "We can also see the analysis that there is an overall reduction in baseflow from 1940's to the 2020's"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "86337f21-b3ec-4f33-8547-24db909adb77",
+   "metadata": {},
+   "source": [
+    "### Writing yearly plots of data to a PDF document\n",
+    "\n",
+    "We can write the plots we make with pandas to a multipage pdf using matplotlib's `PdfPages`. For this example we'll make yearly plots of all of the discharge, baseflow, and baseflow trend and bundle them into a single pdf document."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1c81fa8b-2547-4e13-8354-f6cc6807e46f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# add the decomposition trend to the dataframe to make plotting easy\n",
+    "df2[\"baseflow_trend\"] = decomposition.trend\n",
+    "\n",
+    "pdf_file = data_path / \"all_water_years_russian.pdf\"\n",
+    "with PdfPages(pdf_file) as outpdf:\n",
+    "    for wyear in sorted(df2.wyear.unique()):\n",
+    "        plt.figure()\n",
+    "        tdf = df2[df2.wyear == wyear]\n",
+    "        tdf[[\"russian_r_af\", \"russian_bf_af\", \"baseflow_trend\"]].plot()\n",
+    "        plt.xlabel(\"date\")\n",
+    "        plt.ylabel(\"acre-feet\")\n",
+    "        plt.ylim([1, 300000])\n",
+    "        plt.yscale(\"log\")\n",
+    "        plt.tight_layout()\n",
+    "        outpdf.savefig()\n",
+    "        plt.close('all')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9553ecbe-14fd-4115-ac6e-80cb9f8234a7",
+   "metadata": {},
+   "source": [
+    "Go into the \"data/pandas\" directory and open up the file \"all_years_russian.pdf\" to check out the plots."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f8ab7ff6-6993-4e4b-99a1-8deae5f8d0a7",
+   "metadata": {},
+   "source": [
+    "## If time permits:\n",
+    "## Some powerful analysis using fourier analysis to extract the data's signal.\n",
+    "\n",
+    "Some background for your evening viewing: https://youtu.be/spUNpyF58BY\n",
+    "\n",
+    "We have to detrend the data for fast fourier transforms to work properly. Here's a discussion on why: \n",
+    "\n",
+    "https://groups.google.com/forum/#!topic/comp.dsp/kYDZqetr_TU\n",
+    "\n",
+    "Fortunately we can easily do this in python using scipy!\n",
+    "\n",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.detrend.html"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8c147b0e-a4e6-4e32-ac5d-12e6c6c7ce7e",
+   "metadata": {},
+   "source": [
+    "Let's create a new dataframe with only the data we're interested in analyzing."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "10f2c6ba-aa8a-4943-8742-3a7cf65bae4f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_data = df2[[\"russian_r_af\", \"wyear\"]]\n",
+    "df_data = df_data.rename(columns={\"russian_r_af\": \"Q\"})\n",
+    "df_data.describe()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "700f48d1-cd2f-48f6-8aba-c40ba3a8fac0",
+   "metadata": {},
+   "source": [
+    "#### Now we're going to detrend the data\n",
+    "\n",
+    "But first let's also set the water year by date on this dataframe and drop nan values from the dataframe"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e975de25-32d3-4e59-9fb4-16c30b278437",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df_data['water_year'] = df_data.index.shift(30+31+31,freq='d').year\n",
+    "df_data.dropna(inplace=True)\n",
+    "df_data[\"detrended\"] = detrend(df_data.Q.values)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7ac2bc83-063d-4823-a669-5c5946dbc8ca",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fig = plt.figure(figsize=(12,6))\n",
+    "ax0 = plt.subplot(3,1,1)\n",
+    "ax0.set_yscale(\"log\")\n",
+    "plt.plot(df_data.index.values, df_data.detrended.values)\n",
+    "plt.title('detrended signal')\n",
+    "\n",
+    "ax1 = plt.subplot(3,1,2)\n",
+    "ax1.set_yscale(\"log\")\n",
+    "plt.plot(df_data.index.values, df_data.Q.values)\n",
+    "plt.title('Raw Signal')\n",
+    "\n",
+    "plt.subplot(3,1,3)\n",
+    "plt.plot(df_data.index.values, df_data.Q.values - df_data.detrended.values)\n",
+    "plt.title('Difference')\n",
+    "\n",
+    "plt.tight_layout()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ecc7049a-8976-451c-b101-8bc9efab8bf0",
+   "metadata": {},
+   "source": [
+    "### Evaluate and plot the Period Spectrum to see timing of recurrence\n",
+    "\n",
+    "Here we've created a function that performs fast fourier transforms and then plot's the spectrum for signals of various lengths."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bc22f1c5-2987-4b73-ae1a-be0bdf0a0561",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def fft_and_plot(df, plot_dominant_periods=4):\n",
+    "    N = len(df)\n",
+    "    yf = np.fft.fft(df.detrended)\n",
+    "    yf = np.abs(yf[:int(N / 2)])\n",
+    "    \n",
+    "    # get the right frequency \n",
+    "    # https://docs.scipy.org/doc/numpy/reference/generated/numpy.fft.fftfreq.html#numpy.fft.fftfreq\n",
+    "    d = 1. # day\n",
+    "    f = np.fft.fftfreq(N, d)[:int(N/2)]\n",
+    "    f[0] = .00001\n",
+    "    per = 1./f # days\n",
+    "    \n",
+    "    fig = plt.figure(figsize=(12,6))\n",
+    "    ax = plt.subplot(2,1,1)\n",
+    "    plt.plot(per, yf)\n",
+    "    plt.xscale('log')\n",
+    "\n",
+    "    top=np.argsort(yf)[-plot_dominant_periods:]\n",
+    "    j=(10-plot_dominant_periods)/10\n",
+    "    for i in top:\n",
+    "        plt.plot([per[i], per[i]], [0,np.max(yf)], 'r:')\n",
+    "        plt.text(per[i], j*np.max(yf), f\"{per[i] :.2f}\")\n",
+    "        j+=0.1\n",
+    "\n",
+    "    plt.title('Period Spectrum')\n",
+    "    plt.grid()\n",
+    "    ax.set_xlabel('Period (days)')\n",
+    "    plt.xlim([1, 1e4])\n",
+    "\n",
+    "    plt.subplot(2,1,2)\n",
+    "    plt.plot(df.index.values, df.Q.values)\n",
+    "    plt.title('Raw Signal')\n",
+    "    plt.tight_layout()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d42384e1-47ab-4978-a4ef-990b43b09ddd",
+   "metadata": {},
+   "source": [
+    "### Now let's look at the whole signal"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c6c6e476-7cf6-4801-bebb-a986439cc7e9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fft_and_plot(df_data)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7b016c93-3dbd-40d0-ae95-1b154fdfb7f6",
+   "metadata": {},
+   "source": [
+    "We see a strong annual frequency that corresponds to spring snowmelt from the surrounding mountain ranges. The second strongest frequency is biannually, and is likely due to the onset of fall and winter rains"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "aee40403-7afd-400a-95fc-bf06351624b6",
+   "metadata": {},
+   "source": [
+    "### Okay, what about years before dams were installed on the Russian River.\n",
+    "\n",
+    "Let's get in the wayback machine and look at only the years prior to 1954!"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1a4b0317-28f8-4ecc-9b66-0f6277410478",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fft_and_plot(df_data[df_data.index.year < 1954])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7d173492-9c27-418b-98a0-f137ef6234fd",
+   "metadata": {},
+   "source": [
+    "The binanual and annual signals have a much wider spread, which suggests that peak runoff was a little more variable in it's timing compared to the entire data record."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "754ba4bf-c43e-4e15-bd24-a628bfa81f28",
+   "metadata": {},
+   "source": [
+    "### What if we focus in on after 1954?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "e913f0e2-926c-47a1-a468-1dcaeb072d64",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fft_and_plot(df_data[(df_data.index.year > 1954)])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e15b4c48-5d22-4065-acda-d6ca547a67b7",
+   "metadata": {},
+   "source": [
+    "It looks like flows are more controlled with a tighter periods.\n",
+    "\n",
+    "So post dam construction, flows are likely more controlled with regular seasonal release schedules. "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "7e2ece74-5424-4648-a6a6-c502b1507f43",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

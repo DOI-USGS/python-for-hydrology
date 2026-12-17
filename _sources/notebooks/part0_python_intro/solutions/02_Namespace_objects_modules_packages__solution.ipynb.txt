@@ -1,0 +1,1746 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "00aaaf25",
+   "metadata": {},
+   "source": [
+    "# 02: Namespace, modules, packages, and objects\n",
+    "\n",
+    "There are a variety of ways to import existing code into a Python script or interactive session.\n",
+    "\n",
+    "There is a lot of flexibility in how this is done, but a few suggested practices will be covered here."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "b263fdce",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The Zen of Python, by Tim Peters\n",
+      "\n",
+      "Beautiful is better than ugly.\n",
+      "Explicit is better than implicit.\n",
+      "Simple is better than complex.\n",
+      "Complex is better than complicated.\n",
+      "Flat is better than nested.\n",
+      "Sparse is better than dense.\n",
+      "Readability counts.\n",
+      "Special cases aren't special enough to break the rules.\n",
+      "Although practicality beats purity.\n",
+      "Errors should never pass silently.\n",
+      "Unless explicitly silenced.\n",
+      "In the face of ambiguity, refuse the temptation to guess.\n",
+      "There should be one-- and preferably only one --obvious way to do it.\n",
+      "Although that way may not be obvious at first unless you're Dutch.\n",
+      "Now is better than never.\n",
+      "Although never is often better than *right* now.\n",
+      "If the implementation is hard to explain, it's a bad idea.\n",
+      "If the implementation is easy to explain, it may be a good idea.\n",
+      "Namespaces are one honking great idea -- let's do more of those!\n"
+     ]
+    }
+   ],
+   "source": [
+    "import this"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "79cf8e16",
+   "metadata": {},
+   "source": [
+    "In the above Easter Egg, we can learn a couple things. First, the end line highlights that namespaces are important!\n",
+    "\n",
+    "Also, by importing `this`, it actually executed some code (printing out the Zen of Python). This means Python knew where to find a module called `this` and executed it upon import."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a79b88db-bb2a-466b-a57e-421dc70630fe",
+   "metadata": {},
+   "source": [
+    "Let's try another easter egg, just for fun."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "54de4fff-549e-4629-8530-dbde2280d27b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import antigravity"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1a40bb38-ed9d-453a-bf28-ce12147aa678",
+   "metadata": {},
+   "source": [
+    "The goal of this notebook is to provide students with the skills needed to create resuable functions, objects, and python moduldes. \n",
+    "\n",
+    "By the end of this notebook the student will have the skills required to create a complex object in a seperate python script, import it's functionality into this notebook, and be able to work with it here."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ccff90ef",
+   "metadata": {},
+   "source": [
+    "## Namespaces\n",
+    "There's a nice explanation of namespaces [here](https://realpython.com/python-namespaces-scope/). \n",
+    "\n",
+    "First, we need to understand what is a _name_ in Python. A name is a general container referencing something. Like in many languages, think of a variable:\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "90945336",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "5"
+      ]
+     },
+     "execution_count": 3,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "a=5\n",
+    "a"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "303ca9bd",
+   "metadata": {},
+   "source": [
+    "In python, we can also use a name for a function."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "1235392a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def funky(description):\n",
+    "    print (f'this {description} function is funky!')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "d40930d3",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function __main__.funky(description)>"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "funky"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "6b77b909",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "this Town function is funky!\n"
+     ]
+    }
+   ],
+   "source": [
+    "funky('Town')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "883515a7",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function __main__.funky(description)>"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "f = funky\n",
+    "f"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "289e645b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "this Skunk function is funky!\n"
+     ]
+    }
+   ],
+   "source": [
+    "f(\"Skunk\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "32d73241",
+   "metadata": {},
+   "source": [
+    "So, we assigned f to, in a sense, point to the function `funky`.\n",
+    "\n",
+    "Names (and therefore variables) can assume various types and get reused without definition."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "fe256808",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5\n",
+      "[12.3, 44.9]\n",
+      "stuff in quotes\n"
+     ]
+    }
+   ],
+   "source": [
+    "a=5\n",
+    "print (a)\n",
+    "a = [12.3, 44.9]\n",
+    "print (a)\n",
+    "a = 'stuff in quotes'\n",
+    "print (a)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f52a98da",
+   "metadata": {},
+   "source": [
+    "So, namespace is just a space containing all the names in use during a Python session. \n",
+    "\n",
+    "__An important caution with names:__\n",
+    "\n",
+    "Since you can think of a name of a variable as a tag, there is a special behavior related to lists that can cause massive grief!\n",
+    "\n",
+    "First, what happens when a single value is associated with a name (like a variable)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "4968e004",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "a=5, b=5\n",
+      "a=5, b=6\n"
+     ]
+    }
+   ],
+   "source": [
+    "a = 5\n",
+    "b = a\n",
+    "print(f\"{a=}, {b=}\")\n",
+    "b = 6\n",
+    "print(f\"{a=}, {b=}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ae30acc6",
+   "metadata": {},
+   "source": [
+    "Now what happens when we have a list and change an element in `b`..."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "ed6fe608",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "a=[1.0, 2.0, 3.5, 4.9]\n",
+      "b=[1.0, 2.0, 3.5, 4.9]\n",
+      "_______________\n",
+      "a=[1.0, 2.0, 999, 4.9]\n",
+      "b=[1.0, 2.0, 999, 4.9]\n"
+     ]
+    }
+   ],
+   "source": [
+    "a=[1.0, 2.0, 3.5, 4.9]\n",
+    "print (f'{a=}')\n",
+    "b=a\n",
+    "print (f'{b=}')\n",
+    "print ('_'*15)\n",
+    "b[2]=999\n",
+    "print (f'{a=}')\n",
+    "print (f'{b=}')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "8ba28715",
+   "metadata": {},
+   "source": [
+    "*Oh no! Changing `b` also changed `a`!* \n",
+    "\n",
+    "The reason for this is that `a` and `b` are both pointing to the same memory location that's storing the information (in this case, starting with the list `[1.0, 2.0, 3.5, 4.9]` and later becoming the list `[1.0, 2.0, 999, 4.9]`). This same behavior happens when using `numpy` arrays.\n",
+    "\n",
+    "The way around this is to make a full copy of the information (by value rather than by reference). In typical Python, this means importing a module called `copy` and using either the function `copy.copy` or `copy.deepcopy`. In `numpy`, copy is built-in."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "116318ed",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[1, 2, 3]\n",
+      "[1, 2, 99]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import copy\n",
+    "a = [1,2,3]\n",
+    "b = copy.copy(a)\n",
+    "b[2] = 99\n",
+    "print (a)\n",
+    "print (b)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "08643fe3",
+   "metadata": {},
+   "source": [
+    "### Namespaces: Global to Local\n",
+    "\n",
+    "Python contains four common namespaces. We are going to investigate the behaviour of three of these:\n",
+    "\n",
+    "**The global namespace** contains all variables that defined in the \"main\" level of the program  \n",
+    "**The enclosing namespace** contains variables that are accessible to a function/method and are also accessible to any methods defined inside this namespace  \n",
+    "**The local namespace** contains variables that are only accessible to the method that they are defined in"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "eb864332",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "global\n",
+      "enclosing\n",
+      "local\n",
+      "enclosing\n",
+      "global\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = \"global\"\n",
+    "\n",
+    "def f():\n",
+    "    x = \"enclosing\"\n",
+    "    print(x)\n",
+    "    \n",
+    "    def g():\n",
+    "        x = \"local\"\n",
+    "        print(x)\n",
+    "        \n",
+    "    g()\n",
+    "    print(x)\n",
+    "\n",
+    "print(x)\n",
+    "f()\n",
+    "print(x)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "aa14d499",
+   "metadata": {},
+   "source": [
+    "Now remove `x = \"enclosing\"` and/or `x = \"local\"` and run the code. What's happening here?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "d7fb1a05",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "global\n",
+      "global\n",
+      "local\n",
+      "global\n",
+      "global\n"
+     ]
+    }
+   ],
+   "source": [
+    "x = \"global\"\n",
+    "\n",
+    "def f():\n",
+    "    print(x)\n",
+    "    \n",
+    "    def g():\n",
+    "        x = \"local\"\n",
+    "        print(x)\n",
+    "        \n",
+    "    g()\n",
+    "    print(x)\n",
+    "\n",
+    "print(x)\n",
+    "f()\n",
+    "print(x)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c158e55b",
+   "metadata": {},
+   "source": [
+    "## Objects\n",
+    "\n",
+    "Python supports object-oriented programming. This is, in fact, *awesome*! It can, however, be confusing at first. Let's break it down...\n",
+    "\n",
+    "Staring with a few definitions. First of all, basically everything in Python is an object. You can think of the word \"object\" to mean \"thing\". Any of these things--or objects--can have both `attributes` and `methods`. \n",
+    "\n",
+    "**Attributes** are just data associated with (or stored by) an object\n",
+    "\n",
+    "**Methods** are functions that do something with that data (or with other data).\n",
+    "\n",
+    "**Properties** are special functions that do something with data, but behave like attributes.\n",
+    "\n",
+    "A **class** is a set of definitions for the data structure and methods of an object. You can think of this like a blueprint.\n",
+    "\n",
+    "An **instance** is an object using the definitions of a class. You can think of this as a building made from the blueprint.\n",
+    "\n",
+    "Let's try out some examples."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "4804faa0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def hola():\n",
+    "    print(\"hello world\")\n",
+    "    return 42, \"african or european?\""
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "bf5e893c",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function __main__.hola()>"
+      ]
+     },
+     "execution_count": 16,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "hola"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "52e2160c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "hello world\n"
+     ]
+    }
+   ],
+   "source": [
+    "meaning_of_life, sparrow_velocity = hola()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "6a79bd58",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "meaning_of_life=42, sparrow_velocity='african or european?'\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(f\"{meaning_of_life=}, {sparrow_velocity=}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "857a77e9",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "0695b1e5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Person:\n",
+    "    def __init__(self, input_name, input_fav):\n",
+    "        self.name = input_name\n",
+    "        self.fav = input_fav\n",
+    "    \n",
+    "    def introduce_yourself(self):\n",
+    "        print (f\"Hi, I'm {self.name}. I like {self.fav}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "11060bf3",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "__main__.Person"
+      ]
+     },
+     "execution_count": 20,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "Person"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "f0a43ea0",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'Fredrick'"
+      ]
+     },
+     "execution_count": 21,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "Fred = Person('Fredrick', 'beer')\n",
+    "Fred.name"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "26d2d689",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<__main__.Person at 0x20f3be6cc20>"
+      ]
+     },
+     "execution_count": 22,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "Fred"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "4f2cf35a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Hi, I'm Fredrick. I like beer\n"
+     ]
+    }
+   ],
+   "source": [
+    "Fred.introduce_yourself()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ee722b9d",
+   "metadata": {},
+   "source": [
+    "### A More Useful Class*\n",
+    "\\*marginally more useful"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "dda9b64e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Rectangle(object):\n",
+    "    \"\"\"\n",
+    "    this is a doc string\n",
+    "    \"\"\"\n",
+    "    #this is just a comment\n",
+    "    def __init__(self, x, y, ID):\n",
+    "        self.length = x\n",
+    "        self.width = y\n",
+    "        self.ID = ID"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "fb6cf5b1",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class '__main__.Rectangle'>\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(Rectangle)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "abbbfdf3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "2\n",
+      "f\n"
+     ]
+    }
+   ],
+   "source": [
+    "r1 = Rectangle(2,3,'f')\n",
+    "print(r1.length)\n",
+    "print(r1.ID)\n",
+    "r2 = Rectangle(5,5,'dd')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "id": "56464299",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "5"
+      ]
+     },
+     "execution_count": 27,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "r2.length"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "581f57ef",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "all_my_rectangles = [r1,r2]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 29,
+   "id": "54dabfbf",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "2"
+      ]
+     },
+     "execution_count": 29,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "all_my_rectangles[0].length"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 30,
+   "id": "fc69e2b8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "f\n",
+      "dd\n"
+     ]
+    }
+   ],
+   "source": [
+    "for rect in all_my_rectangles:\n",
+    "    print(rect.ID)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "78ac67c9",
+   "metadata": {},
+   "source": [
+    "Here, we've set up a class from which we can create instances later. Note that the syntax looks like a function. There are a couple strange things that deserve an explanation.\n",
+    "\n",
+    "* The argument `object` is optional and has to do with inheritance (which will only be briefly introduced in this class). \n",
+    "* It is common to include at least one method\n",
+    "* `__init__` is a special operator that initializes the class. \n",
+    "* The first argument of `__init__` and really any method of a class is `self`.\n",
+    "\n",
+    "### More about `self`\n",
+    "`self` is the instance of the class that is being operated on. One could use a different name, but it is convention (deeply seated!!) to use `self`. A nice explanation is found on [Stack Overflow](http://stackoverflow.com/questions/2709821/python-self-explained) and Guido van Rossum wrote an essay on [why explicit self can't go away](http://neopythonic.blogspot.com/2008/10/why-explicit-self-has-to-stay.html). \n",
+    "\n",
+    "Here's one more explanation of the use and need for `self` [self history](https://docs.python.org/2/faq/design.html#why-must-self-be-used-explicitly-in-method-definitions-and-calls).\n",
+    "\n",
+    "Basically, it comes down to `Explicit is better then implicit`. We want to know explicitly that we are working on an a property of the object we are defining rather than some other function or variable that might be globally defined.\n",
+    "\n",
+    "Now let's make an instance and try all this out."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 31,
+   "id": "3fae4530",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "{'length': 25, 'width': 35, 'ID': 'rectangle one'}"
+      ]
+     },
+     "execution_count": 31,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "big_rectangle = Rectangle(25, 35, 'rectangle one')\n",
+    "big_rectangle\n",
+    "vars(big_rectangle)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "id": "46662487",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "25"
+      ]
+     },
+     "execution_count": 32,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "big_rectangle.length"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "13c4b2a4",
+   "metadata": {},
+   "source": [
+    "We see now that we've made an instance and it is of the type `rectangle`. We can check out the attributes using a dot (`.`)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 33,
+   "id": "673e0f63",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "35\n",
+      "25\n",
+      "rectangle one\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(big_rectangle.width)\n",
+    "print(big_rectangle.length)\n",
+    "print(big_rectangle.ID)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "bc26bfe9",
+   "metadata": {},
+   "source": [
+    "### Test your skills\n",
+    "Can we create a list or dictionary of Rectangle objects?"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0bc550f2",
+   "metadata": {},
+   "source": [
+    "keys ---> 'R1'   'R2'"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "id": "2df1831a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "widths = [21, 10, 14]\n",
+    "heights = [5, 3, 10]\n",
+    "ids = [\"r1\", \"r2\", \"r3\"]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "id": "b4999719",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "[<__main__.Rectangle at 0x20f3be34fc0>,\n",
+       " <__main__.Rectangle at 0x20f3be350f0>,\n",
+       " <__main__.Rectangle at 0x20f3bdf5b50>]"
+      ]
+     },
+     "execution_count": 35,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# list\n",
+    "rects = []\n",
+    "for lbl, w, h in zip(ids, widths, heights):\n",
+    "    rects.append(Rectangle(w, h, lbl))\n",
+    "rects"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 36,
+   "id": "4a7f7976",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "{'r1': <__main__.Rectangle at 0x20f3be4caf0>,\n",
+       " 'r2': <__main__.Rectangle at 0x20f3be4d150>,\n",
+       " 'r3': <__main__.Rectangle at 0x20f3bc15750>}"
+      ]
+     },
+     "execution_count": 36,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# dict\n",
+    "rdict = {}\n",
+    "for lbl, w, h in zip(ids, widths, heights):\n",
+    "    rdict[lbl] = Rectangle(w, h, lbl)\n",
+    "\n",
+    "rdict"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "id": "b9e3364d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "3\n",
+      "21\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(rdict[\"r2\"].width)\n",
+    "print(rects[0].length)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e299d240",
+   "metadata": {},
+   "source": [
+    "There are advantages to both approaches. It would also be possible to define each attribute as a list or dictionary and make a single class. This is a bit more cumbersome, though, and part of the flexibility of dynamic lists and dictionaries is the ability to define multiple objects within them on the fly."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "51cd75d2",
+   "metadata": {},
+   "source": [
+    "## Methods\n",
+    "\n",
+    "Now say we want to operate on these data, like to calculate the area of each rectangle."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "id": "511f027a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Rectangle(object):\n",
+    "    \"\"\"\n",
+    "    this is a doc string\n",
+    "    \"\"\"\n",
+    "    #this is just a comment\n",
+    "    def __init__(self, x, y, ID):\n",
+    "        self.length = x\n",
+    "        self.width = y\n",
+    "        self.ID = ID\n",
+    "\n",
+    "    # live code methods\n",
+    "    def calc_area(self):\n",
+    "        return self.length * self.width"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 39,
+   "id": "1923f4e0",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "24.8"
+      ]
+     },
+     "execution_count": 39,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "r8 = Rectangle(4, 6.2, \"r8\")\n",
+    "r8.calc_area()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1590a5dd",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d2cdfcb4",
+   "metadata": {},
+   "source": [
+    "### Test your skills!!!\n",
+    "\n",
+    "build an even better `Rectangle` class that includes an `area` and `perimeter` method."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "id": "f2d88128",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Rectangle(object):\n",
+    "    \"\"\"\n",
+    "    this is a doc string\n",
+    "    \"\"\"\n",
+    "    #this is just a comment\n",
+    "    def __init__(self, x, y, ID):\n",
+    "        self.length = x\n",
+    "        self.width = y\n",
+    "        self.ID = ID\n",
+    "\n",
+    "    # live code methods\n",
+    "    def calc_area(self):\n",
+    "        return self.length * self.width\n",
+    "\n",
+    "    def calc_perimeter(self):\n",
+    "        return 2 * (self.length + self.width)\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "id": "19f66a7e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "r34 = Rectangle(3, 4.345, \"another_one\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 42,
+   "id": "acb86940",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "area=13.035, perimeter=14.69\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(f\"area={r34.calc_area()}, perimeter={r34.calc_perimeter()}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c746c5e4",
+   "metadata": {},
+   "source": [
+    "### A note on property methods\n",
+    "\n",
+    "Properties are a special method that behaves similar to an attribute. These methods allow for on the fly (\"dynamic\") calculations and variable construction among other things. \n",
+    "\n",
+    "Properties are defined with a special decorator (`@property`). Decorators are an advanced topic and won't be covered in this course. More information about decorators, how they are used, and how they work can be found [here](https://betterprogramming.pub/decorators-in-python-72a1d578eac4).\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 43,
+   "id": "e0817eca",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Rectangle(object):\n",
+    "    def __init__(self, x, y, ID):\n",
+    "        self.length = x\n",
+    "        self.width = y\n",
+    "        self.ID = ID\n",
+    "        \n",
+    "    @property\n",
+    "    def area(self):\n",
+    "        return self.length * self.width"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6a784c63",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bda89c8e",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "863db73c",
+   "metadata": {},
+   "source": [
+    "### Just for funsies, let's extend the class to check if we made a golden rectangle\n",
+    "\n",
+    "In mathematics, the golden ratio between two values occurs if their ratio is the same as the ratio of their sum over the larger of the two quantities. We can represent that as:\n",
+    "\n",
+    "$\\frac{a + b}{a} = \\frac{a}{b}$\n",
+    "\n",
+    "For a rectangle:\n",
+    "  - a = shorter side\n",
+    "  - b = longer side - shorter side\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 44,
+   "id": "c8b0994e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "class Rectangle(object):\n",
+    "    def __init__(self, x, y, ID):\n",
+    "        self.length = x\n",
+    "        self.width = y\n",
+    "        self.ID = ID\n",
+    "        \n",
+    "    @property\n",
+    "    def area(self):\n",
+    "        return self.length * self.width\n",
+    "    \n",
+    "    @property\n",
+    "    def perimeter(self):\n",
+    "        return 2 * (self.length + self.width)\n",
+    "\n",
+    "    @property\n",
+    "    def is_golden(self):\n",
+    "        if self.length > self.width:\n",
+    "            a = self.width\n",
+    "            b = self.length - self.width\n",
+    "        else:\n",
+    "            a = self.length\n",
+    "            b = self.width - self.length\n",
+    "\n",
+    "        if abs(((a + b) / a) - (a / b)) < 0.01:\n",
+    "            return True\n",
+    "        else:\n",
+    "            return False"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 45,
+   "id": "6c9ca452",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "True"
+      ]
+     },
+     "execution_count": 45,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "golden = Rectangle(18.52, 30, \"is_it_golden?\")\n",
+    "golden.is_golden"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "c808fb3a",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "b0f95e24",
+   "metadata": {},
+   "source": [
+    "## Modules, Packages, and the Standard Python Library\n",
+    "\n",
+    "The [Standard Python Library](https://docs.python.org/3/library/) is the set of functions that are part of Python by default.\n",
+    "\n",
+    "More technically, names point to \"objects\". a \"module\" is a file (with extension `.py`) that contains python code. If there are functions in that code, they can be accessed using the name of the module and a dot (`.`). \n",
+    "\n",
+    "Packages are collections of modules and are often \"installed\" to be accessible to Python from anywhere. More on that at the end of the lesson.\n",
+    "\n",
+    "Let's import a module like `random` and find a function within it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 46,
+   "id": "3917f949",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# live code example\n",
+    "import random"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 47,
+   "id": "ef083f54",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function Random.random()>"
+      ]
+     },
+     "execution_count": 47,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "random.random"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 48,
+   "id": "2a77a0ca",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "0.28743741543767465"
+      ]
+     },
+     "execution_count": 48,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "random.random()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a65f3554",
+   "metadata": {},
+   "source": [
+    "## Importing code and handling namespaces\n",
+    "There are several main ways to import a module. \n",
+    "\n",
+    "The most straightforward way is to just use `import <somepackage>` as we did above."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 49,
+   "id": "76f3cfea",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<module 'math' (built-in)>"
+      ]
+     },
+     "execution_count": 49,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "import math\n",
+    "math"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a5e8298b",
+   "metadata": {},
+   "source": [
+    "This then shows that `numpy` is a module. Whenever you want to use a function from numpy, you just use the dot like `math.sqrt`.\n",
+    "\n",
+    "The main advantage to this approach is you always know the provenance of any function. Also, you could (bad idea!) make your own functions called `sqrt`. "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 50,
+   "id": "3869cf46",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def sqrt(numb):\n",
+    "    # newton's method \n",
+    "    def f(i0, numb):\n",
+    "        return (i0 ** 2) - numb \n",
+    "    \n",
+    "    def f_prime(i0):\n",
+    "        return 2 * i0\n",
+    "    \n",
+    "    err = 100000\n",
+    "    i0 = 5\n",
+    "    while err > 0.01:\n",
+    "        i1 = i0 - f(i0, numb) / f_prime(i0)\n",
+    "        err = abs(i1 - i0)\n",
+    "        i0 = i1\n",
+    "        \n",
+    "    print (f'my complicated function estimates sqrt as--> {i1}!')\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 51,
+   "id": "8036d7bb",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function math.sqrt(x, /)>"
+      ]
+     },
+     "execution_count": 51,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "# live code example\n",
+    "math.sqrt"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 52,
+   "id": "4c3bbe5d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "my complicated function estimates sqrt as--> 2.2360688956433634!\n"
+     ]
+    }
+   ],
+   "source": [
+    "sqrt(5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 53,
+   "id": "27ba4afb",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "2.23606797749979"
+      ]
+     },
+     "execution_count": 53,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "math.sqrt(5)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "9ecc1f89",
+   "metadata": {},
+   "source": [
+    "Another option is to import only some function you need from a module like `from math import sqrt`. The problem here is, we don't necessarily know where this came from. Whichever was either imported or created most recently gets that name in the namespace. DANGER!"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 54,
+   "id": "30af8923",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function math.sqrt(x, /)>"
+      ]
+     },
+     "execution_count": 54,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "from math import sqrt\n",
+    "sqrt"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d27c277e",
+   "metadata": {},
+   "source": [
+    "You can also use an alias to import a specific function like `from math import sqrt as math_sqrt`. In this case, and in the case above, you can get the provenance from the import statements at the top of the code, but if the code gets really long, this can be hard to keep track of."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 55,
+   "id": "cead1086",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "<function math.sqrt(x, /)>"
+      ]
+     },
+     "execution_count": 55,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "from math import sqrt as math_sqrt\n",
+    "math_sqrt"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "750a627c",
+   "metadata": {},
+   "source": [
+    "Living really dangerously, you can import all functions from a module like `from math import *`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 56,
+   "id": "9b8f5cc7",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(<function math.sqrt(x, /)>,\n",
+       " <function math.log>,\n",
+       " <function math.log10(x, /)>,\n",
+       " <function math.floor(x, /)>,\n",
+       " <function math.ceil(x, /)>)"
+      ]
+     },
+     "execution_count": 56,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "from math import *\n",
+    "sqrt, log, log10, floor, ceil"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "c3a55613",
+   "metadata": {},
+   "source": [
+    "The problem here is, you now have access to all these functions, but you also don't know provenance at all. Some modules, like `numpy`, which will be covered later in this class, are large and have many functions (many of which may have common names that you might use yourself and that you might not be aware of).\n",
+    "\n",
+    "So.....really, the safest way is like the first way, but that can get long (for example, if you use `import matplotlib`, then every time you use a function from the module you have to type `matplotlib.<some function>` and that gets verbose. A compromise is importing an entire module but assigning it an alias like `import numpy as np`"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 57,
+   "id": "36d33631",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "1722398e",
+   "metadata": {},
+   "source": [
+    "There is a commonly accepted set of aliases for some common scientific computing modules that we recommend: \n",
+    "\n",
+    "* `import matplotlib.pyplot as plt`\n",
+    "* `import numpy as np`\n",
+    "* `import matplotlib as mpl`\n",
+    "* `import pandas as pd`\n",
+    "\n",
+    "In addition to keeping the provenance straight, adopting this protocol helps make your code more readable by other people. Remember the Zen of Python!!!"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 58,
+   "id": "26316c95",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "The Zen of Python, by Tim Peters\n",
+      "\n",
+      "Beautiful is better than ugly.\n",
+      "Explicit is better than implicit.\n",
+      "Simple is better than complex.\n",
+      "Complex is better than complicated.\n",
+      "Flat is better than nested.\n",
+      "Sparse is better than dense.\n",
+      "Readability counts.\n",
+      "Special cases aren't special enough to break the rules.\n",
+      "Although practicality beats purity.\n",
+      "Errors should never pass silently.\n",
+      "Unless explicitly silenced.\n",
+      "In the face of ambiguity, refuse the temptation to guess.\n",
+      "There should be one-- and preferably only one --obvious way to do it.\n",
+      "Although that way may not be obvious at first unless you're Dutch.\n",
+      "Now is better than never.\n",
+      "Although never is often better than *right* now.\n",
+      "If the implementation is hard to explain, it's a bad idea.\n",
+      "If the implementation is easy to explain, it may be a good idea.\n",
+      "Namespaces are one honking great idea -- let's do more of those!\n"
+     ]
+    }
+   ],
+   "source": [
+    "import this\n",
+    "print(\"\".join([this.d.get(c, c) for c in this.s]))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0e519863",
+   "metadata": {},
+   "source": [
+    "## Paths for importing and installation\n",
+    "\n",
+    "From the official [documentation](https://docs.python.org/3.9/tutorial/modules.html), the hierarchy of searching for modules and packages is:\n",
+    "\n",
+    "* the directory containing the input script (or the current directory).\n",
+    "* PYTHONPATH (a list of directory names, with the same syntax as the shell variable PATH).\n",
+    "* the installation-dependent default.\n",
+    "\n",
+    "The PYTHONPATH variable is a system variable on Windows and thus requires an administrative account to change/add to. You can see your search path using the built-in `sys` module."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ea1f6fde",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import sys\n",
+    "sys.path"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f1a11af7",
+   "metadata": {},
+   "source": [
+    "## Exercise: putting it all together\n",
+    "\n",
+    "In this exercise we'll create our first module and import it into this notebook.\n",
+    "\n",
+    "Open the python file \"circle_module.py\" in an IDE or text file and create a class called `Circle`. Inputs to circle should be a radius and ID. Include in the `Circle` class a way to the calculate area and the circumference. After building the class, try importing into this notebook and using the it.\n",
+    "\n",
+    "**Bonus exercise:** Find a way to make the `Circle` objects divisible and compare the difference in area between a 12\" and 14\" pizza.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 60,
+   "id": "d11191c4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from circle_module import Circle"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 61,
+   "id": "80a24c3b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0.7346938775510204\n"
+     ]
+    }
+   ],
+   "source": [
+    "med = Circle(12, 'medium')\n",
+    "large = Circle(14, \"large\")\n",
+    "\n",
+    "print(med/large)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "50e9fe66",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "190b19b2",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3971e184",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
